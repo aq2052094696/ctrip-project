@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · AI 智能行程顾问页（LLM 调用功能）
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · AI 行程顾问 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <div class="fhy-phone fhy-page" style="padding-bottom:66px;display:flex;flex-direction:column;min-height:100vh">
+    <header class="fhy-nav">
+      <a class="fhy-nav__back" href="index.html">‹</a>
+      <span class="fhy-nav__title">AI 行程顾问</span>
+      <a href="admin.html" style="font-size:16px">⚙</a>
+    </header>
+
+    <div style="padding:12px 14px">
+      <div class="fhy-card" style="padding:14px;background:linear-gradient(135deg,#0086f6,#45b0ff);color:#fff">
+        <b style="font-size:15px">✦ 小程 · AI 行程顾问</b>
+        <p style="font-size:12px;margin-top:5px;opacity:.92">告诉我目的地和天数，帮你生成一份专属行程。输入示例：三亚 3天 3000元 亲子</p>
+      </div>
+    </div>
+
+    <div id="fhy-chat" style="flex:1;padding:4px 14px;overflow-y:auto">
+      <div class="fhy-ai__bubble fhy-ai__bubble--ai">你好呀，我是小程 ✦ 想去哪儿玩？告诉我「城市 + 天数 + 预算 + 偏好」，我来帮你规划。</div>
+    </div>
+
+    <form class="fhy-ai__form" id="fhy-ai-form">
+      <input id="fhy-ai-input" placeholder="例如：成都 3天 2000元 美食" autocomplete="off">
+      <button type="submit" class="fhy-btn fhy-btn--sm" style="width:56px">发送</button>
+    </form>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    const chat = document.getElementById('fhy-chat');
+    function fhyBubble(text, who) {
+      const d = document.createElement('div');
+      d.className = 'fhy-ai__bubble fhy-ai__bubble--' + who;
+      d.textContent = text;
+      chat.appendChild(d);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    // 解析自然语言：城市 / 天数 / 预算 / 偏好（前端意图识别）
+    function fhyParse(text) {
+      const city = ['三亚', '丽江', '成都', '西安'].find(c => text.includes(c)) || '三亚';
+      const days = (text.match(/(\d+)\s*天/) || [])[1] || '3';
+      const budget = (text.match(/(\d+)\s*(元|块)/) || [])[1] || '3000';
+      const style = ['休闲', '美食', '亲子', '摄影', '冒险'].find(s => text.includes(s)) || '休闲';
+      return { city, days, budget, style };
+    }
+    document.getElementById('fhy-ai-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const input = document.getElementById('fhy-ai-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      fhyBubble(text, 'me');
+      const params = fhyParse(text);
+      fhyBubble('正在为你规划 ' + params.city + ' 的行程…', 'ai');
+      try {
+        const data = await fhyRequest('/api/ai/plan', { method: 'POST', body: params });
+        // 把最后一个"正在规划"替换成结果
+        chat.lastElementChild.textContent = data.text;
+        chat.lastElementChild.style.whiteSpace = 'pre-wrap';
+      } catch (err) {
+        chat.lastElementChild.textContent = '抱歉，规划失败了：' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

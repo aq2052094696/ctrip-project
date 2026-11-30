@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 后台管理（仪表盘 + 3 实体 CRUD + 搜索 + 分页 + 鉴权）
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 后台管理 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <!-- 未登录拦截层 -->
+  <div id="fhy-gate" class="fhy-modal is-show">
+    <div class="fhy-modal__box" style="max-width:360px">
+      <h3 class="fhy-modal__title">后台管理 · 登录验证</h3>
+      <p style="font-size:13px;color:#888;margin-bottom:14px">未登录无法访问管理接口，请先登录管理员账号。</p>
+      <div class="fhy-form__group">
+        <label class="fhy-form__label">用户名</label>
+        <input class="fhy-form__input" id="fhy-gate-user" value="618">
+      </div>
+      <div class="fhy-form__group">
+        <label class="fhy-form__label">密码</label>
+        <input class="fhy-form__input" id="fhy-gate-pass" type="password" value="123456">
+      </div>
+      <button class="fhy-btn" id="fhy-gate-btn">登录进入后台</button>
+      <a href="index.html" style="display:block;text-align:center;margin-top:12px;font-size:12px;color:#999">返回前台</a>
+    </div>
+  </div>
+
+  <div class="fhy-admin" id="fhy-admin" style="display:none">
+    <div class="fhy-admin__head">
+      <h1>携程旅行 · 管理后台</h1>
+      <div style="font-size:13px;color:#666">管理员：<b id="fhy-admin-name">—</b>
+        <a href="index.html" style="margin-left:14px;color:#0086f6">返回前台</a>
+        <a href="javascript:;" id="fhy-admin-out" style="margin-left:12px;color:#ff5b5b">退出</a></div>
+    </div>
+
+    <!-- 仪表盘 -->
+    <div class="fhy-admin__stats" id="fhy-stats"></div>
+    <div class="fhy-charts" style="margin-bottom:18px">
+      <div class="fhy-chart-box"><h3>各分类线路数量</h3><canvas id="fhy-chart-bar"></canvas></div>
+      <div class="fhy-chart-box"><h3>热销线路 TOP6</h3><canvas id="fhy-chart-pie"></canvas></div>
+    </div>
+
+    <!-- 实体管理 tab -->
+    <div class="fhy-admin__tabs" id="fhy-admin-tabs">
+      <span class="fhy-admin__tab is-active" data-panel="destinations">线路管理</span>
+      <span class="fhy-admin__tab" data-panel="orders">订单管理</span>
+      <span class="fhy-admin__tab" data-panel="users">用户管理</span>
+    </div>
+
+    <!-- 线路管理 -->
+    <div class="fhy-panel is-active" id="fhy-panel-destinations">
+      <div class="fhy-toolbar">
+        <input id="fhy-dest-kw" placeholder="搜索线路名 / 城市">
+        <button class="fhy-btn fhy-btn--sm" id="fhy-dest-search">搜索</button>
+        <button class="fhy-btn fhy-btn--sm fhy-btn--ghost" id="fhy-dest-add">+ 新增线路</button>
+      </div>
+      <table class="fhy-table">
+        <thead><tr><th>ID</th><th>图片</th><th>名称</th><th>城市</th><th>分类</th><th>价格</th><th>销量</th><th>操作</th></tr></thead>
+        <tbody id="fhy-dest-body"></tbody>
+      </table>
+      <div class="fhy-pager" id="fhy-dest-pager"></div>
+    </div>
+
+    <!-- 订单管理 -->
+    <div class="fhy-panel" id="fhy-panel-orders">
+      <div class="fhy-toolbar">
+        <input id="fhy-order-kw" placeholder="搜索线路名">
+        <button class="fhy-btn fhy-btn--sm" id="fhy-order-search">搜索</button>
+      </div>
+      <table class="fhy-table">
+        <thead><tr><th>ID</th><th>线路</th><th>用户</th><th>金额</th><th>人数</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+        <tbody id="fhy-order-body"></tbody>
+      </table>
+      <div class="fhy-pager" id="fhy-order-pager"></div>
+    </div>
+
+    <!-- 用户管理 -->
+    <div class="fhy-panel" id="fhy-panel-users">
+      <div class="fhy-toolbar">
+        <input id="fhy-user-kw" placeholder="搜索用户名">
+        <button class="fhy-btn fhy-btn--sm" id="fhy-user-search">搜索</button>
+      </div>
+      <table class="fhy-table">
+        <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody id="fhy-user-body"></tbody>
+      </table>
+      <div class="fhy-pager" id="fhy-user-pager"></div>
+    </div>
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="fhy-modal" id="fhy-modal">
+    <div class="fhy-modal__box">
+      <h3 class="fhy-modal__title" id="fhy-modal-title">新增线路</h3>
+      <div class="fhy-form__group"><label class="fhy-form__label">名称</label><input class="fhy-form__input" id="fhy-m-name"></div>
+      <div class="fhy-form__group"><label class="fhy-form__label">城市</label><input class="fhy-form__input" id="fhy-m-city" value="三亚"></div>
+      <div class="fhy-form__group"><label class="fhy-form__label">分类</label>
+        <input class="fhy-form__input" id="fhy-m-category" value="海岛" placeholder="海岛/古城/都市/山水/美食"></div>
+      <div class="fhy-form__group"><label class="fhy-form__label">价格</label><input class="fhy-form__input" id="fhy-m-price" type="number" value="1999"></div>
+      <div class="fhy-form__group"><label class="fhy-form__label">图片</label>
+        <select class="fhy-form__input" id="fhy-m-image">
+          <option value="sanya.png">sanya.png</option><option value="lijiang.png">lijiang.png</option>
+          <option value="chengdu.png">chengdu.png</option><option value="xian.png">xian.png</option>
+        </select></div>
+      <div class="fhy-form__group"><label class="fhy-form__label">标签</label><input class="fhy-form__input" id="fhy-m-tags" value="精选·含机票"></div>
+      <div class="fhy-form__group"><label class="fhy-form__label">描述</label><textarea class="fhy-form__input" id="fhy-m-desc" style="height:70px;padding:10px"></textarea></div>
+      <div style="display:flex;gap:10px">
+        <button class="fhy-btn" id="fhy-m-save">保存</button>
+        <button class="fhy-btn fhy-btn--ghost" id="fhy-m-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    // ===== 鉴权拦截：进页面先校验 token =====
+    async function fhyEnterAdmin() {
+      if (!fhyIsLogin()) { document.getElementById('fhy-gate').classList.add('is-show'); return; }
+      try {
+        await fhyRequest('/api/user/profile');   // 携带 token 校验
+        document.getElementById('fhy-gate').classList.remove('is-show');
+        document.getElementById('fhy-admin').style.display = 'block';
+        document.getElementById('fhy-admin-name').textContent = (fhyGetUser() || {}).nickname || '管理员';
+        fhyLoadStats(); fhyLoadTable('destinations', 1);
+      } catch (e) {
+        fhyRemoveToken();
+        document.getElementById('fhy-gate').classList.add('is-show');
+      }
+    }
+    document.getElementById('fhy-gate-btn').addEventListener('click', async () => {
+      try {
+        const data = await fhyRequest('/api/user/login', { method: 'POST', body: {
+          username: document.getElementById('fhy-gate-user').value.trim(),
+          password: document.getElementById('fhy-gate-pass').value,
+        }});
+        fhySetToken(data.token, data.user);
+        fhyEnterAdmin();
+      } catch (e) { fhyToast(e.message); }
+    });
+    document.getElementById('fhy-admin-out').addEventListener('click', () => {
+      fhyRemoveToken(); location.reload();
+    });
+
+    // ===== 仪表盘：数据全部来自统计接口 =====
+    async function fhyLoadStats() {
+      const s = await fhyRequest('/api/admin/stat/overview');
+      document.getElementById('fhy-stats').innerHTML = `
+        <div class="fhy-stat"><div class="fhy-stat__num">${s.totalDest}</div><div class="fhy-stat__label">线路总数</div></div>
+        <div class="fhy-stat"><div class="fhy-stat__num">${s.totalOrders}</div><div class="fhy-stat__label">订单总数</div></div>
+        <div class="fhy-stat"><div class="fhy-stat__num">${s.totalUsers}</div><div class="fhy-stat__label">注册用户</div></div>
+        <div class="fhy-stat"><div class="fhy-stat__num">¥${s.revenue}</div><div class="fhy-stat__label">订单总额</div></div>`;
+      fhyDrawBar(s.byCategory);
+      fhyDrawPie(s.topSales);
+    }
+    // Canvas 柱状图（真实接口数据驱动）
+    function fhyDrawBar(data) {
+      const c = document.getElementById('fhy-chart-bar');
+      const dpr = window.devicePixelRatio || 1;
+      c.width = c.clientWidth * dpr; c.height = 240 * dpr;
+      const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+      const W = c.clientWidth, H = 240, max = Math.max(...data.map(d => d.value), 1);
+      const gap = (W - 30) / data.length;
+      data.forEach((d, i) => {
+        const h = (d.value / max) * 165;
+        const x = 20 + i * gap + gap * .18, y = H - 34 - h;
+        const g = ctx.createLinearGradient(0, y, 0, y + h);
+        g.addColorStop(0, '#45b0ff'); g.addColorStop(1, '#0086f6');
+        ctx.fillStyle = g; ctx.fillRect(x, y, gap * .64, h);
+        ctx.fillStyle = '#333'; ctx.font = '11px Microsoft YaHei'; ctx.textAlign = 'center';
+        ctx.fillText(d.value, x + gap * .32, y - 5);
+        ctx.fillStyle = '#666'; ctx.fillText(d.name, x + gap * .32, H - 16);
+      });
+    }
+    // Canvas 横向条形图
+    function fhyDrawPie(data) {
+      const c = document.getElementById('fhy-chart-pie');
+      const dpr = window.devicePixelRatio || 1;
+      c.width = c.clientWidth * dpr; c.height = 240 * dpr;
+      const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+      const W = c.clientWidth, max = Math.max(...data.map(d => d.value), 1);
+      data.forEach((d, i) => {
+        const y = 14 + i * 38;
+        ctx.fillStyle = '#666'; ctx.font = '11px Microsoft YaHei'; ctx.textAlign = 'left';
+        ctx.fillText(d.name.slice(0, 8), 4, y + 9);
+        const barW = (W - 150) * (d.value / max);
+        ctx.fillStyle = '#eaf4ff'; ctx.fillRect(120, y, W - 150, 16);
+        const g = ctx.createLinearGradient(120, 0, 120 + barW, 0);
+        g.addColorStop(0, '#ffb457'); g.addColorStop(1, '#ff7700');
+        ctx.fillStyle = g; ctx.fillRect(120, y, barW, 16);
+        ctx.fillStyle = '#ff7700'; ctx.fillText(d.value, 126 + barW, y + 13);
+      });
+    }
+
+    // ===== 三个实体的表格：搜索 + 分页 =====
+    const fhyCfg = {
+      destinations: { api: '/api/admin/destinations', body: 'fhy-dest-body', pager: 'fhy-dest-pager', kw: 'fhy-dest-kw', size: 6 },
+      orders: { api: '/api/admin/orders', body: 'fhy-order-body', pager: 'fhy-order-pager', kw: 'fhy-order-kw', size: 6 },
+      users: { api: '/api/admin/users', body: 'fhy-user-body', pager: 'fhy-user-pager', kw: 'fhy-user-kw', size: 6 },
+    };
+    const fhyPages = { destinations: 1, orders: 1, users: 1 };
+    async function fhyLoadTable(type, page) {
+      const cfg = fhyCfg[type];
+      fhyPages[type] = page;
+      const kw = document.getElementById(cfg.kw).value.trim();
+      const data = await fhyRequest(`${cfg.api}?page=${page}&size=${cfg.size}&kw=${encodeURIComponent(kw)}`);
+      const tb = document.getElementById(cfg.body);
+      if (type === 'destinations') {
+        tb.innerHTML = data.list.map(x => `<tr>
+          <td>${x.id}</td><td><img src="images/${x.image}"></td><td>${x.name}</td><td>${x.city}</td>
+          <td>${x.category}</td><td>¥${x.price}</td><td>${x.sales}</td>
+          <td class="fhy-table__act"><a data-edit="${x.id}">编辑</a><a class="fhy-del" data-del="${x.id}">删除</a></td></tr>`).join('');
+        tb.querySelectorAll('[data-edit]').forEach(a => a.addEventListener('click', () => fhyOpenModal(data.list.find(x => x.id == a.dataset.edit))));
+        tb.querySelectorAll('[data-del]').forEach(a => a.addEventListener('click', () => fhyDelete(type, a.dataset.del)));
+      } else if (type === 'orders') {
+        tb.innerHTML = data.list.map(x => `<tr>
+          <td>${x.id}</td><td>${x.dest_name}</td><td>${x.username}</td><td>¥${x.amount}</td><td>${x.people}</td>
+          <td>${x.status}</td><td>${x.create_time.slice(0, 10)}</td>
+          <td class="fhy-table__act"><a data-status="${x.id}">完成</a><a class="fhy-del" data-del="${x.id}">删除</a></td></tr>`).join('');
+        tb.querySelectorAll('[data-status]').forEach(a => a.addEventListener('click', async () => {
+          await fhyRequest('/api/admin/orders/' + a.dataset.status, { method: 'PUT', body: { status: '已完成' } });
+          fhyToast('已标记完成'); fhyLoadTable(type, page);
+        }));
+        tb.querySelectorAll('[data-del]').forEach(a => a.addEventListener('click', () => fhyDelete(type, a.dataset.del)));
+      } else {
+        tb.innerHTML = data.list.map(x => `<tr>
+          <td>${x.id}</td><td>${x.username}</td><td>${x.nickname}</td><td>${x.phone}</td>
+          <td>${x.create_time.slice(0, 10)}</td>
+          <td class="fhy-table__act"><a class="fhy-del" data-del="${x.id}">删除</a></td></tr>`).join('');
+        tb.querySelectorAll('[data-del]').forEach(a => a.addEventListener('click', () => fhyDelete(type, a.dataset.del)));
+      }
+      const pages = Math.ceil(data.total / data.size);
+      document.getElementById(cfg.pager).innerHTML = `
+        <button ${page <= 1 ? 'disabled' : ''} data-p="${page - 1}">上一页</button>
+        <span>${page} / ${pages || 1} 页 · 共 ${data.total} 条</span>
+        <button ${page >= pages ? 'disabled' : ''} data-p="${page + 1}">下一页</button>`;
+      document.getElementById(cfg.pager).querySelectorAll('button').forEach(b =>
+        b.addEventListener('click', () => fhyLoadTable(type, Number(b.dataset.p))));
+    }
+    async function fhyDelete(type, id) {
+      if (!confirm('确定删除这条记录吗？')) return;
+      await fhyRequest(`/api/admin/${type}/${id}`, { method: 'DELETE' });
+      fhyToast('已删除'); fhyLoadTable(type, fhyPages[type]); fhyLoadStats();
+    }
+
+    // tab 切换
+    document.querySelectorAll('.fhy-admin__tab').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.fhy-admin__tab').forEach(x => x.classList.remove('is-active'));
+      document.querySelectorAll('.fhy-panel').forEach(x => x.classList.remove('is-active'));
+      t.classList.add('is-active');
+      document.getElementById('fhy-panel-' + t.dataset.panel).classList.add('is-active');
+      fhyLoadTable(t.dataset.panel, 1);
+    }));
+    ['destinations', 'orders', 'users'].forEach(type => {
+      document.getElementById('fhy-' + (type === 'destinations' ? 'dest' : type === 'orders' ? 'order' : 'user') + '-search')
+        .addEventListener('click', () => fhyLoadTable(type, 1));
+    });
+
+    // 新增/编辑弹窗
+    let fhyEditId = null;
+    function fhyOpenModal(item) {
+      fhyEditId = item ? item.id : null;
+      document.getElementById('fhy-modal-title').textContent = item ? '编辑线路' : '新增线路';
+      ['name', 'city', 'category', 'price', 'image', 'tags', 'desc'].forEach(k => {
+        const el = document.getElementById('fhy-m-' + (k === 'desc' ? 'desc' : k));
+        if (el) el.value = item ? (k === 'desc' ? item.description : item[k]) : '';
+      });
+      document.getElementById('fhy-modal').classList.add('is-show');
+    }
+    document.getElementById('fhy-dest-add').addEventListener('click', () => fhyOpenModal(null));
+    document.getElementById('fhy-m-cancel').addEventListener('click', () => document.getElementById('fhy-modal').classList.remove('is-show'));
+    document.getElementById('fhy-m-save').addEventListener('click', async () => {
+      const body = {
+        name: document.getElementById('fhy-m-name').value, city: document.getElementById('fhy-m-city').value,
+        category: document.getElementById('fhy-m-category').value, price: document.getElementById('fhy-m-price').value,
+        image: document.getElementById('fhy-m-image').value, tags: document.getElementById('fhy-m-tags').value,
+        description: document.getElementById('fhy-m-desc').value, rating: 4.8, sales: 100, days: '4天3晚',
+      };
+      if (!body.name) return fhyToast('请填写名称');
+      await fhyRequest('/api/admin/destinations' + (fhyEditId ? '/' + fhyEditId : ''), {
+        method: fhyEditId ? 'PUT' : 'POST', body,
+      });
+      document.getElementById('fhy-modal').classList.remove('is-show');
+      fhyToast('保存成功'); fhyLoadTable('destinations', 1); fhyLoadStats();
+    });
+
+    fhyEnterAdmin();
+  </script>
+</body>
+</html>
