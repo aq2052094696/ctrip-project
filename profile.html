@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 个人中心（我的）
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 我的 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <div class="fhy-phone fhy-page">
+    <header class="fhy-hero" style="border-radius:0">
+      <div class="fhy-hero__top"><span style="font-size:16px;font-weight:600">我的携程</span>
+        <a href="login.html" id="fhy-login-link" style="font-size:12px">登录 / 注册</a></div>
+      <div style="display:flex;align-items:center;margin-top:16px">
+        <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);
+                    display:flex;align-items:center;justify-content:center;font-size:26px" id="fhy-avatar">☺</div>
+        <div style="margin-left:14px">
+          <p style="font-size:17px;font-weight:600" id="fhy-nick">未登录</p>
+          <p style="font-size:12px;opacity:.9" id="fhy-sub">登录后查看订单与收藏</p>
+        </div>
+      </div>
+      <div style="display:flex;margin-top:18px;text-align:center">
+        <div style="flex:1"><b style="font-size:18px" id="fhy-cnt-order">0</b><p style="font-size:11px;opacity:.9">我的订单</p></div>
+        <div style="flex:1"><b style="font-size:18px" id="fhy-cnt-fav">0</b><p style="font-size:11px;opacity:.9">我的收藏</p></div>
+        <div style="flex:1"><b style="font-size:18px">100</b><p style="font-size:11px;opacity:.9">携程积分</p></div>
+      </div>
+    </header>
+
+    <!-- 快捷入口 -->
+    <section class="fhy-entry" style="grid-template-columns:repeat(4,1fr)">
+      <a class="fhy-entry__item" href="#fhy-orders"><img src="images/trip.png" alt="订单"><span>全部订单</span></a>
+      <a class="fhy-entry__item" href="#fhy-favs"><img src="images/ticket.png" alt="收藏"><span>我的收藏</span></a>
+      <a class="fhy-entry__item" href="ai.html"><img src="images/insure.png" alt="AI"><span>AI 顾问</span></a>
+      <a class="fhy-entry__item" href="admin.html"><img src="images/logo.png" alt="后台"><span>后台管理</span></a>
+    </section>
+
+    <section class="fhy-sec" id="fhy-orders">
+      <div class="fhy-sec__head"><h2 class="fhy-sec__title">我的订单</h2></div>
+      <div id="fhy-order-list"></div>
+    </section>
+
+    <section class="fhy-sec" id="fhy-favs">
+      <div class="fhy-sec__head"><h2 class="fhy-sec__title">我的收藏</h2></div>
+      <div id="fhy-fav-list"></div>
+    </section>
+
+    <section class="fhy-sec" style="padding-bottom:20px">
+      <button class="fhy-btn fhy-btn--ghost" id="fhy-logout">退出登录</button>
+    </section>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    async function fhyLoadProfile() {
+      if (!fhyIsLogin()) {
+        document.getElementById('fhy-order-list').innerHTML = '<p class="fhy-empty">登录后查看订单</p>';
+        document.getElementById('fhy-fav-list').innerHTML = '<p class="fhy-empty">登录后查看收藏</p>';
+        return;
+      }
+      const me = fhyGetUser() || {};
+      document.getElementById('fhy-nick').textContent = me.nickname || me.username || '携程用户';
+      document.getElementById('fhy-sub').textContent = ' accounted ' + (me.username || '') + ' · 会员';
+      document.getElementById('fhy-avatar').textContent = (me.nickname || '游').slice(0, 1);
+      document.getElementById('fhy-login-link').style.display = 'none';
+      try {
+        const p = await fhyRequest('/api/user/profile');
+        document.getElementById('fhy-cnt-order').textContent = p.orderCount;
+        document.getElementById('fhy-cnt-fav').textContent = p.favCount;
+        const orders = await fhyRequest('/api/orders/list');
+        document.getElementById('fhy-order-list').innerHTML = orders.list.length ? orders.list.map(o => `
+          <div class="fhy-list-item fhy-anim-up">
+            <img class="fhy-list-item__pic" src="${fhyImg(o.dest_image)}" alt="${o.dest_name}">
+            <div class="fhy-list-item__info">
+              <p class="fhy-list-item__name">${o.dest_name}</p>
+              <p class="fhy-list-item__sub">${o.city} · ${o.people}人 · ${o.create_time.slice(0, 10)}</p>
+              <p class="fhy-list-item__price"><b>¥${o.amount}</b></p>
+            </div>
+            <span class="fhy-list-item__tag">${o.status}</span>
+          </div>`).join('') : '<p class="fhy-empty">还没有订单，去首页逛逛吧</p>';
+        const favs = await fhyRequest('/api/favorites/list');
+        document.getElementById('fhy-fav-list').innerHTML = favs.list.length ? favs.list.map(f => `
+          <a class="fhy-list-item fhy-anim-up" href="detail.html?id=${f.id}">
+            <img class="fhy-list-item__pic" src="${fhyImg(f.image)}" alt="${f.city}">
+            <div class="fhy-list-item__info">
+              <p class="fhy-list-item__name">${f.name}</p>
+              <p class="fhy-list-item__sub">${f.city} · ★${f.rating}</p>
+              <p class="fhy-list-item__price"><b>¥${f.price}</b> 起</p>
+            </div>
+          </a>`).join('') : '<p class="fhy-empty">还没有收藏</p>';
+      } catch (e) { fhyToast(e.message); }
+    }
+    document.getElementById('fhy-logout').addEventListener('click', () => {
+      fhyRemoveToken(); localStorage.removeItem('fhy_favs');
+      fhyToast('已退出登录'); setTimeout(() => location.href = 'login.html', 600);
+    });
+    (function fhyInit() { fhyRenderTabbar('mine'); fhyLoadProfile(); })();
+  </script>
+</body>
+</html>

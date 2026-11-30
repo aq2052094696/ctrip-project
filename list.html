@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 栏目/列表页（二级页面）
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 目的地列表 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <div class="fhy-phone fhy-page">
+    <header class="fhy-nav">
+      <a class="fhy-nav__back" href="index.html">‹</a>
+      <span class="fhy-nav__title">目的地列表</span>
+      <a href="search.html" style="font-size:18px">⌕</a>
+    </header>
+
+    <!-- 分类筛选 tab -->
+    <div class="fhy-tabs" id="fhy-tabs"></div>
+
+    <!-- 排序条 -->
+    <div style="display:flex;gap:16px;padding:10px 14px;background:#fff;font-size:12px;color:#666" id="fhy-sorts">
+      <a data-sort="default" class="fhy-tabs__item is-active">综合</a>
+      <a data-sort="sales" class="fhy-tabs__item">销量</a>
+      <a data-sort="priceAsc" class="fhy-tabs__item">价格↑</a>
+      <a data-sort="priceDesc" class="fhy-tabs__item">价格↓</a>
+    </div>
+
+    <section class="fhy-sec">
+      <div class="fhy-dest-grid" id="fhy-list"></div>
+      <div class="fhy-pager" id="fhy-pager"></div>
+    </section>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    let fhyState = { category: '全部', sort: 'default', page: 1, size: 8 };
+
+    function fhyLoadCats() {
+      fhyRequest('/api/categories').then(data => {
+        const box = document.getElementById('fhy-tabs');
+        box.innerHTML = data.list.map(c =>
+          `<a class="fhy-tabs__item ${c.name === fhyState.category ? 'is-active' : ''}" data-value="${c.name}">
+             ${c.name}<span style="font-size:10px;color:#aaa">(${c.count})</span></a>`).join('');
+        fhyInitTabs(box, v => { fhyState.category = v; fhyState.page = 1; fhyLoadList(); });
+      });
+    }
+
+    function fhyLoadList() {
+      const q = new URLSearchParams({ ...fhyState });
+      document.getElementById('fhy-list').innerHTML = '<p class="fhy-loading">加载中…</p>';
+      fhyRequest('/api/destinations/list?' + q).then(data => {
+        const box = document.getElementById('fhy-list');
+        if (!data.list.length) { box.innerHTML = '<p class="fhy-empty">暂无相关目的地</p>'; }
+        else {
+          box.innerHTML = data.list.map((it, i) => `
+            <a class="fhy-dest-card fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
+              <div class="fhy-dest-card__pic">
+                <img src="${fhyImg(it.image)}" alt="${it.city}" loading="lazy">
+                <span class="fhy-dest-card__badge">${it.days || '热门'}</span>
+              </div>
+              <div class="fhy-dest-card__body">
+                <p class="fhy-dest-card__name">${it.name}</p>
+                <p class="fhy-dest-card__meta">${it.city} · ★${it.rating} · 售${it.sales}</p>
+                <p class="fhy-dest-card__price"><b>¥${it.price}</b> 起</p>
+              </div>
+            </a>`).join('');
+        }
+        // 分页
+        const pages = Math.ceil(data.total / data.size);
+        const pg = document.getElementById('fhy-pager');
+        pg.innerHTML = `
+          <button ${fhyState.page <= 1 ? 'disabled' : ''} data-p="${fhyState.page - 1}">上一页</button>
+          <span>${fhyState.page} / ${pages || 1} 页 · 共${data.total}条</span>
+          <button ${fhyState.page >= pages ? 'disabled' : ''} data-p="${fhyState.page + 1}">下一页</button>`;
+        pg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          fhyState.page = Number(b.dataset.p); fhyLoadList(); window.scrollTo(0, 0);
+        }));
+      }).catch(() => { document.getElementById('fhy-list').innerHTML = '<p class="fhy-empty">加载失败</p>'; });
+    }
+
+    // 排序切换
+    document.getElementById('fhy-sorts').querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('#fhy-sorts a').forEach(x => x.classList.remove('is-active'));
+        a.classList.add('is-active');
+        fhyState.sort = a.dataset.sort; fhyState.page = 1; fhyLoadList();
+      });
+    });
+
+    (function fhyInit() {
+      fhyRenderTabbar('explore');
+      // 支持首页金刚区传来的分类参数
+      const cat = new URLSearchParams(location.search).get('category');
+      if (cat) fhyState.category = cat;
+      fhyLoadCats();
+      fhyLoadList();
+    })();
+  </script>
+</body>
+</html>

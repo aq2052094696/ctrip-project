@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 搜索结果页
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 搜索 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <div class="fhy-phone fhy-page">
+    <header class="fhy-nav">
+      <a class="fhy-nav__back" href="index.html">‹</a>
+      <input id="fhy-kw" class="fhy-form__input" style="height:34px;flex:1;margin:0 8px" placeholder="搜索目的地 / 关键词" value="">
+      <button id="fhy-search-btn" class="fhy-btn fhy-btn--sm">搜索</button>
+    </header>
+
+    <!-- 搜索历史：本地存储 -->
+    <div id="fhy-history-wrap" class="fhy-sec" style="display:none">
+      <div class="fhy-sec__head"><h2 class="fhy-sec__title">搜索历史</h2>
+        <a class="fhy-sec__more" id="fhy-clear">清空</a></div>
+      <div id="fhy-history" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+
+    <section class="fhy-sec">
+      <div class="fhy-sec__head"><h2 class="fhy-sec__title" id="fhy-result-title">搜索结果</h2></div>
+      <div id="fhy-result"></div>
+    </section>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    function fhyRenderResult(list) {
+      if (!list.length) return '<p class="fhy-empty">没有找到相关内容，换个关键词试试</p>';
+      return list.map(it => `
+        <a class="fhy-list-item fhy-anim-up" href="detail.html?id=${it.id}">
+          <img class="fhy-list-item__pic" src="${fhyImg(it.image)}" alt="${it.city}">
+          <div class="fhy-list-item__info">
+            <p class="fhy-list-item__name">${it.name}</p>
+            <p class="fhy-list-item__sub">${it.city} · ${it.category} · ★${it.rating}</p>
+            <p class="fhy-list-item__price"><b>¥${it.price}</b> 起</p>
+          </div>
+          <span class="fhy-list-item__tag">${it.days || '精选'}</span>
+        </a>`).join('');
+    }
+    function fhyRenderHistory() {
+      const arr = fhyGetHistory();
+      const wrap = document.getElementById('fhy-history-wrap');
+      wrap.style.display = arr.length ? 'block' : 'none';
+      document.getElementById('fhy-history').innerHTML = arr.map(k =>
+        `<a class="fhy-tabs__item" data-kw="${k}" style="padding:5px 12px;background:#fff;border-radius:15px">${k}</a>`).join('');
+      document.querySelectorAll('#fhy-history a').forEach(a => a.addEventListener('click', () => {
+        document.getElementById('fhy-kw').value = a.dataset.kw; fhyDoSearch();
+      }));
+    }
+    async function fhyDoSearch() {
+      const kw = document.getElementById('fhy-kw').value.trim();
+      if (!kw) return fhyToast('请输入关键词');
+      fhySaveHistory(kw);
+      fhyRenderHistory();
+      document.getElementById('fhy-result-title').textContent = `“${kw}” 的搜索结果`;
+      document.getElementById('fhy-result').innerHTML = '<p class="fhy-loading">搜索中…</p>';
+      const data = await fhyRequest('/api/destinations/search?kw=' + encodeURIComponent(kw));
+      document.getElementById('fhy-result').innerHTML = fhyRenderResult(data.list);
+    }
+    document.getElementById('fhy-search-btn').addEventListener('click', fhyDoSearch);
+    document.getElementById('fhy-kw').addEventListener('keydown', e => { if (e.key === 'Enter') fhyDoSearch(); });
+    document.getElementById('fhy-clear').addEventListener('click', () => {
+      localStorage.removeItem('fhy_history'); fhyRenderHistory();
+    });
+    (function fhyInit() {
+      fhyRenderTabbar('explore');
+      fhyRenderHistory();
+      const kw = new URLSearchParams(location.search).get('kw');
+      if (kw) { document.getElementById('fhy-kw').value = kw; fhyDoSearch(); }
+    })();
+  </script>
+</body>
+</html>

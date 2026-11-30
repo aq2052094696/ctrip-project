@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 内容/详情页（三级页面，URL 传参按 id 加载）
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 线路详情 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <div class="fhy-phone fhy-page" style="padding-bottom:70px">
+    <header class="fhy-nav">
+      <a class="fhy-nav__back" href="javascript:history.back()">‹</a>
+      <span class="fhy-nav__title">线路详情</span>
+      <a href="index.html" style="font-size:16px">⌂</a>
+    </header>
+    <div id="fhy-detail"></div>
+    <section class="fhy-sec" id="fhy-related-wrap" style="display:none">
+      <div class="fhy-sec__head"><h2 class="fhy-sec__title">相似推荐</h2></div>
+      <div id="fhy-related"></div>
+    </section>
+  </div>
+
+  <div class="fhy-detail__bar">
+    <button class="fhy-detail__fav" id="fhy-fav" title="收藏">♡</button>
+    <a class="fhy-btn" href="login.html" id="fhy-book">立即预订</a>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    // 解析 URL 传参 id（location.search）
+    const fhyId = new URLSearchParams(location.search).get('id') || 1;
+    let fhyItem = null;
+
+    async function fhyLoadDetail() {
+      try {
+        const data = await fhyRequest('/api/destinations/detail?id=' + fhyId);
+        fhyItem = data.item;
+        document.getElementById('fhy-detail').innerHTML = `
+          <img class="fhy-detail__pic" src="${fhyImg(fhyItem.image)}" alt="${fhyItem.city}">
+          <div class="fhy-detail__body fhy-anim-up">
+            <h1 class="fhy-detail__title">${fhyItem.name}</h1>
+            <p class="fhy-detail__price"><b>¥${fhyItem.price}</b><del>¥${fhyItem.origin_price}</del>
+              <span style="font-size:12px;color:#999"> / 人起</span></p>
+            <div class="fhy-detail__tags">
+              <span>${fhyItem.city}</span><span>${fhyItem.days}</span>
+              <span>★ ${fhyItem.rating} 分</span><span>已售 ${fhyItem.sales}</span>
+            </div>
+            <p class="fhy-detail__desc">${fhyItem.description}</p>
+            <p class="fhy-detail__desc" style="border:0;padding-top:6px">
+              <b style="color:#333">行程亮点：</b>${fhyItem.tags}<br>
+              <b style="color:#333">预订须知：</b>下单后 24 小时内确认，出行前 3 天可免费取消。价格随旺季浮动，以下单时为准。
+            </p>
+          </div>`;
+        // 相似推荐（详情内容比列表更多）
+        if (data.related.length) {
+          document.getElementById('fhy-related-wrap').style.display = 'block';
+          document.getElementById('fhy-related').innerHTML = data.related.map(r => `
+            <a class="fhy-list-item fhy-anim-up" href="detail.html?id=${r.id}">
+              <img class="fhy-list-item__pic" src="${fhyImg(r.image)}" alt="${r.city}">
+              <div class="fhy-list-item__info">
+                <p class="fhy-list-item__name">${r.name}</p>
+                <p class="fhy-list-item__sub">${r.city} · ★${r.rating}</p>
+                <p class="fhy-list-item__price"><b>¥${r.price}</b> 起</p>
+              </div>
+            </a>`).join('');
+        }
+        // 收藏按钮状态：本地存储读取
+        const favs = JSON.parse(localStorage.getItem('fhy_favs') || '[]');
+        if (favs.includes(fhyItem.id)) document.getElementById('fhy-fav').classList.add('is-on');
+      } catch (e) {
+        document.getElementById('fhy-detail').innerHTML = '<p class="fhy-empty">详情加载失败</p>';
+      }
+    }
+
+    // 收藏交互：本地存储（JS 效果之一）
+    document.getElementById('fhy-fav').addEventListener('click', async () => {
+      if (!fhyIsLogin()) { fhyToast('请先登录再收藏'); return setTimeout(() => location.href = 'login.html', 700); }
+      const btn = document.getElementById('fhy-fav');
+      const favs = JSON.parse(localStorage.getItem('fhy_favs') || '[]');
+      const on = !btn.classList.contains('is-on');
+      btn.classList.toggle('is-on', on);
+      btn.textContent = on ? '♥' : '♡';
+      localStorage.setItem('fhy_favs', JSON.stringify(on ? [...favs, fhyItem.id] : favs.filter(x => x !== fhyItem.id)));
+      try {
+        await fhyRequest(on ? '/api/favorites/add' : '/api/favorites/del', {
+          method: on ? 'POST' : 'DELETE', body: { destId: fhyItem.id },
+        });
+        fhyToast(on ? '已加入收藏' : '已取消收藏');
+      } catch (e) { fhyToast(e.message); }
+    });
+
+    // 预订按钮：登录后携带金额下单
+    document.getElementById('fhy-book').addEventListener('click', async (e) => {
+      if (!fhyIsLogin()) return; // 未登录走 href
+      e.preventDefault();
+      try {
+        await fhyRequest('/api/orders/add', {
+          method: 'POST', body: { destId: fhyItem.id, amount: fhyItem.price, people: 1 },
+        });
+        fhyToast('预订成功，可在“我的-订单”查看');
+      } catch (err) { fhyToast(err.message); }
+    });
+
+    fhyLoadDetail();
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 登录页
+     姓名：樊宏宇   学号：24001010618   时间：2026-11 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 登录 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+</head>
+<body>
+  <div class="fhy-phone fhy-page">
+    <header class="fhy-nav">
+      <a class="fhy-nav__back" href="index.html">‹</a>
+      <span class="fhy-nav__title">登录</span>
+    </header>
+    <div style="text-align:center;padding:26px 0 6px">
+      <img src="images/logo.png" alt="携程旅行" style="width:64px;height:64px;margin:0 auto">
+      <p style="margin-top:8px;font-size:16px;font-weight:600;color:#0086f6">欢迎回来</p>
+    </div>
+
+    <form class="fhy-form" id="fhy-login-form" novalidate>
+      <div class="fhy-form__group">
+        <label class="fhy-form__label">用户名</label>
+        <input class="fhy-form__input" id="fhy-username" placeholder="测试账号：618" autocomplete="username">
+        <p class="fhy-form__err"></p>
+      </div>
+      <div class="fhy-form__group">
+        <label class="fhy-form__label">密码</label>
+        <input class="fhy-form__input" id="fhy-password" type="password" placeholder="测试密码：123456" autocomplete="current-password">
+        <p class="fhy-form__err"></p>
+      </div>
+      <button type="submit" class="fhy-btn">登录</button>
+      <div class="fhy-form__link">
+        <span>还没有账号？</span><a href="register.html">立即注册</a>
+      </div>
+      <p style="margin-top:16px;text-align:center;font-size:11px;color:#bbb">
+        登录状态由 token 保存在本地，7 天内免登录
+      </p>
+    </form>
+  </div>
+
+  <script src="js/fhy-common.js"></script>
+  <script>
+    document.getElementById('fhy-login-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const u = document.getElementById('fhy-username');
+      const p = document.getElementById('fhy-password');
+      // 表单校验（JS 效果之一）
+      if (!fhyValidate(u, 'username') | !fhyValidate(p, 'password')) return;
+      try {
+        const data = await fhyRequest('/api/user/login', {
+          method: 'POST', body: { username: u.value.trim(), password: p.value },
+        });
+        fhySetToken(data.token, data.user);
+        fhyToast('登录成功');
+        setTimeout(() => location.href = 'profile.html', 600);
+      } catch (err) { fhyToast(err.message); }
+    });
+
+    // 已登录直接跳个人中心
+    if (fhyIsLogin()) location.href = 'profile.html';
+  </script>
+</body>
+</html>
