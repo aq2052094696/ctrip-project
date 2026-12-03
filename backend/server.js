@@ -138,6 +138,13 @@ async function handleApi(req, res, url) {
     return send(res, 0, { list, total: list.length, kw });
   }
 
+  // ---------- 前台：公开订单列表（订单页无需登录即可查看） ----------
+  if (p === '/api/public/orders' && method === 'GET') {
+    const list = db.prepare(`SELECT o.*, d.name AS dest_name, d.image AS dest_image, d.city
+      FROM fhy_orders o JOIN fhy_destinations d ON d.id=o.dest_id ORDER BY o.id DESC`).all();
+    return send(res, 0, { list, total: list.length });
+  }
+
   // ---------- 前台：分类导航 ----------
   if (p === '/api/categories' && method === 'GET') {
     const rows = db.prepare('SELECT category AS name, COUNT(*) AS count FROM fhy_destinations GROUP BY category').all();

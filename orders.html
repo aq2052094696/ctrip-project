@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- 携程旅行 · 三级项目 · 独立订单页（公开可见，无需登录）
+     姓名：樊宏宇   学号：24001010618   时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>携程旅行 · 订单 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <style>
+    .fhy-order-tabs{display:flex;background:#fff;border-bottom:1px solid #eee;padding:0 6px}
+    .fhy-order-tabs a{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#666;position:relative}
+    .fhy-order-tabs a.is-active{color:#0086f6;font-weight:600}
+    .fhy-order-tabs a.is-active::after{content:"";position:absolute;left:30%;right:30%;bottom:0;height:2px;background:#0086f6}
+    .fhy-order-card{background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+    .fhy-order-card__head{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #f2f2f2;font-size:12px;color:#888}
+    .fhy-order-card__status{color:#ff7700;font-weight:600}
+    .fhy-order-card__status.is-done{color:#999}
+    .fhy-order-card__body{display:flex;padding:12px;gap:10px}
+    .fhy-order-card__pic{width:80px;height:80px;border-radius:8px;object-fit:cover;flex:none}
+    .fhy-order-card__info{flex:1;min-width:0}
+    .fhy-order-card__name{font-size:14px;font-weight:600;color:#222;line-height:1.4}
+    .fhy-order-card__sub{margin-top:4px;font-size:11px;color:#999}
+    .fhy-order-card__foot{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #f2f2f2}
+    .fhy-order-card__foot span{flex:1;font-size:12px;color:#999}
+    .fhy-order-card__foot b{font-size:16px;color:#ff7700}
+  </style>
+</head>
+<body>
+  <div class="fhy-phone fhy-page">
+    <header class="fhy-nav">
+      <a class="fhy-nav__back" href="index.html">‹</a>
+      <span class="fhy-nav__title">我的订单</span>
+      <a href="profile.html" style="font-size:16px">☺</a>
+    </header>
+
+    <!-- 订单状态筛选 tab（点击切换，JS 效果之一） -->
+    <div class="fhy-order-tabs" id="fhy-order-tabs">
+      <a class="is-active" data-status="全部">全部</a>
+      <a data-status="待出行">待出行</a>
+      <a data-status="已完成">已完成</a>
+    </div>
+
+    <section class="fhy-sec" style="padding-top:12px">
+      <div id="fhy-order-list"></div>
+    </section>
+  </div>
+
+  <script src="data/local-data.js"></script>
+  <script src="js/fhy-common.js"></script>
+  <script>
+    let fhyFilter = '全部';
+
+    function fhyRender(orders) {
+      const box = document.getElementById('fhy-order-list');
+      const list = fhyFilter === '全部' ? orders : orders.filter(o => o.status === fhyFilter);
+      if (!list.length) {
+        box.innerHTML = '<p class="fhy-empty">这个状态下还没有订单</p>';
+        return;
+      }
+      box.innerHTML = list.map(o => `
+        <div class="fhy-order-card fhy-anim-up">
+          <div class="fhy-order-card__head">
+            <span>订单号：CT${String(o.id).padStart(6, '0')}</span>
+            <span class="fhy-order-card__status ${o.status === '已完成' ? 'is-done' : ''}">${o.status}</span>
+          </div>
+          <div class="fhy-order-card__body">
+            <img class="fhy-order-card__pic" src="${fhyImg(o.dest_image)}" alt="${o.dest_name}">
+            <div class="fhy-order-card__info">
+              <p class="fhy-order-card__name">${o.dest_name}</p>
+              <p class="fhy-order-card__sub">${o.city} · ${o.people || 1} 人出行</p>
+              <p class="fhy-order-card__sub">下单时间：${(o.create_time || '').slice(0, 16)}</p>
+            </div>
+          </div>
+          <div class="fhy-order-card__foot">
+            <span>实付款</span><b>¥${o.amount}</b>
+            <a class="fhy-btn fhy-btn--sm fhy-btn--ghost" href="detail.html?id=${o.dest_id}">查看详情</a>
+          </div>
+        </div>`).join('');
+    }
+
+    async function fhyLoadOrders() {
+      const box = document.getElementById('fhy-order-list');
+      box.innerHTML = '<p class="fhy-loading">加载中…</p>';
+      try {
+        // 订单页公开可见：直接读数据，不强制登录
+        let data;
+        try {
+          data = await fhyRequest('/api/public/orders');
+        } catch (e) {
+          data = { list: (window.FHY_LOCAL_DATA || {}).orders || [] };
+        }
+        fhyRender(data.list || []);
+      } catch (e) {
+        // 极端兜底：从本地数据取
+        fhyRender((window.FHY_LOCAL_DATA || {}).orders || []);
+      }
+    }
+
+    document.querySelectorAll('#fhy-order-tabs a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('#fhy-order-tabs a').forEach(x => x.classList.remove('is-active'));
+        a.classList.add('is-active');
+        fhyFilter = a.dataset.status;
+        fhyLoadOrders();
+      });
+    });
+
+    (function fhyInit() {
+      fhyRenderTabbar('order');
+      fhyLoadOrders();
+    })();
+  </script>
+</body>
+</html>

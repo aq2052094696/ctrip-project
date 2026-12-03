@@ -6,17 +6,125 @@
 (function (w) {
   'use strict';
 
-  // ===== 1. 统一请求封装（fetch + 统一响应 + token 自动携带 + 401 拦截） =====
+  // ===== 0. 本地降级：后端没启动时也能跑，保证双击 HTML 永不空白 =====
+  // 优先真实后端；fetch 失败自动切本地数据，并在页面角落提示一次
+  function fhyLocalMode() {
+    if (w.FHY_LOCAL_WARNED) return;
+    w.FHY_LOCAL_WARNED = true;
+    var tip = document.createElement('div');
+    tip.style.cssText = 'position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:200;' +
+      'padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;';
+    tip.textContent = '本地演示模式（后端未启动，数据来自本地副本）';
+    document.body.appendChild(tip);
+    setTimeout(function () { tip.style.display = 'none'; }, 4000);
+  }
+
+  // 用本地数据模拟各接口响应（与后端接口一一对应）
+  function fhyLocalFallback(url, options) {
+    var D = w.FHY_LOCAL_DATA;
+    if (!D) throw new Error('本地数据未加载');
+    fhyLocalMode();
+    var p = url.split('?')[0];
+    var q = new URLSearchParams(url.split('?')[1] || '');
+    var b = options.body || {};
+    var method = options.method || 'GET';
+    var token = fhyGetToken();
+
+    // 需鉴权的接口：本地模式下也校验 token
+    var authApis = ['/api/user/profile', '/api/favorites/', '/api/orders/', '/api/admin/'];
+    if (authApis.some(function (x) { return p.indexOf(x) === 0; }) && !token) {
+      return { code: 401, message: '未登录或登录已过期', data: null };
+    }
+
+    switch (true) {
+      case p === '/api/home':
+        return { code: 0, data: { banner: D.banner, hot: D.hot, recommend: D.recommend } };
+      case p === '/api/categories':
+        return { code: 0, data: { list: D.categories } };
+      case p === '/api/destinations/list': {
+        var page = parseInt(q.get('page')) || 1, size = parseInt(q.get('size')) || 8;
+        var cat = q.get('category') || '', sort = q.get('sort') || 'default';
+        var list = D.dests.slice();
+        if (cat && cat !== '全部') list = list.filter(function (x) { return x.category === cat; });
+        if (sort === 'sales') list.sort(function (a, b) { return b.sales - a.sales; });
+        if (sort === 'priceAsc') list.sort(function (a, b) { return a.price - b.price; });
+        if (sort === 'priceDesc') list.sort(function (a, b) { return b.price - a.price; });
+        return { code: 0, data: { list: list.slice((page - 1) * size, page * size), total: list.length, page: page, size: size } };
+      }
+      case p === '/api/destinations/detail': {
+        var id = parseInt(q.get('id'));
+        var item = D.dests.find(function (x) { return x.id === id; });
+        if (!item) return { code: 404, message: '未找到该目的地', data: null };
+        var related = D.dests.filter(function (x) { return x.category === item.category && x.id !== id; }).slice(0, 4);
+        return { code: 0, data: { item: item, related: related } };
+      }
+      case p === '/api/destinations/search': {
+        var kw = (q.get('kw') || '').trim();
+        var r = kw ? D.dests.filter(function (x) {
+          return (x.name + x.city + x.tags + x.description).indexOf(kw) >= 0;
+        }) : [];
+        return { code: 0, data: { list: r, total: r.length, kw: kw } };
+      }
+      case p === '/api/user/login': {
+        if (b.username === '618' && b.password === '123456') {
+          return { code: 0, data: { token: 'local-token-' + Date.now(), user: { id: 1, username: '618', nickname: '宏宇' } } };
+        }
+        return { code: 400, message: '用户名或密码错误', data: null };
+      }
+      case p === '/api/user/register':
+        return { code: 0, data: { id: 2, username: b.username } };
+      case p === '/api/user/profile':
+        return { code: 0, data: { user: { id: 1, username: '618', nickname: '宏宇' }, orderCount: D.orders.length, favCount: 2 } };
+      case p === '/api/public/orders':
+      case p === '/api/orders/list':
+        return { code: 0, data: { list: D.orders, total: D.orders.length } };
+      case p === '/api/favorites/list':
+        return { code: 0, data: { list: [D.dests[1], D.dests[3]].filter(Boolean), total: 2 } };
+      case p === '/api/favorites/add': case p === '/api/favorites/del':
+        return { code: 0, data: {} };
+      case p === '/api/orders/add':
+        return { code: 0, data: { id: Date.now() } };
+      case p === '/api/ai/plan': {
+        var c = b.city || '三亚';
+        var arr = D.dests.filter(function (x) { return x.city === c; }).slice(0, parseInt(b.days) || 3);
+        var lines = arr.map(function (s, i) { return '第' + (i + 1) + '天：' + s.name + '。' + (s.description || ''); });
+        return { code: 0, data: { text: '为你规划' + c + '行程：\n' + lines.join('\n'), source: 'local-engine' } };
+      }
+      case p === '/api/admin/stat/overview': {
+        var byCat = D.categories.filter(function (x) { return x.name !== '全部'; }).map(function (x) { return { name: x.name, value: x.count }; });
+        var top = D.dests.slice().sort(function (a, b) { return b.sales - a.sales; }).slice(0, 6).map(function (x) { return { name: x.name, value: x.sales }; });
+        return { code: 0, data: { totalDest: D.dests.length, totalOrders: D.orders.length, totalUsers: 1,
+          revenue: D.orders.reduce(function (s, x) { return s + x.amount; }, 0), byCategory: byCat, topSales: top } };
+      }
+      case p.indexOf('/api/admin/destinations') === 0:
+        if (method === 'GET') return { code: 0, data: { list: D.dests.slice(0, 6), total: D.dests.length, page: 1, size: 6 } };
+        return { code: 0, data: {} };
+      case p.indexOf('/api/admin/users') === 0:
+        return { code: 0, data: { list: [{ id: 1, username: '618', nickname: '宏宇', phone: '13800000000', create_time: '2026-11-01' }], total: 1, page: 1, size: 6 } };
+      case p.indexOf('/api/admin/orders') === 0:
+        return { code: 0, data: { list: D.orders, total: D.orders.length, page: 1, size: 6 } };
+      default:
+        return { code: 0, data: {} };
+    }
+  }
+
+  // ===== 1. 统一请求封装（fetch + 统一响应 + token 自动携带 + 401 拦截 + 本地降级） =====
   async function fhyRequest(url, options = {}) {
     const token = fhyGetToken();
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
     if (token) headers['Authorization'] = 'Bearer ' + token;
-    const res = await fetch(url, {
-      method: options.method || 'GET',
-      headers,
-      body: options.body ? JSON.stringify(options.body) : undefined,
-    });
-    const json = await res.json();
+    let json;
+    try {
+      const res = await fetch(url, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+      json = await res.json();
+    } catch (e) {
+      // 后端没启动 / file:// 打开 → 自动降级到本地数据，页面照常显示
+      json = fhyLocalFallback(url, options);
+    }
     if (json.code === 401) {           // 统一鉴权拦截
       fhyRemoveToken();
       if (!location.pathname.endsWith('login.html')) {
@@ -55,7 +163,7 @@
     const items = [
       { key: 'home', text: '首页', href: 'index.html', icon: 'fhy-icon-home' },
       { key: 'explore', text: '旅图', href: 'list.html', icon: 'fhy-icon-explore' },
-      { key: 'order', text: '订单', href: 'profile.html', icon: 'fhy-icon-order' },
+      { key: 'order', text: '订单', href: 'orders.html', icon: 'fhy-icon-order' },
       { key: 'mine', text: '我的', href: 'profile.html', icon: 'fhy-icon-mine' },
     ];
     const nav = document.createElement('nav');
