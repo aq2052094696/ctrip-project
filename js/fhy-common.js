@@ -9,14 +9,10 @@
   // ===== 0. 本地降级：后端没启动时也能跑，保证双击 HTML 永不空白 =====
   // 优先真实后端；fetch 失败自动切本地数据，并在页面角落提示一次
   function fhyLocalMode() {
+    // 不在页面上显示提示条（会遮挡导航/标题），仅在控制台提示一次
     if (w.FHY_LOCAL_WARNED) return;
     w.FHY_LOCAL_WARNED = true;
-    var tip = document.createElement('div');
-    tip.style.cssText = 'position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:200;' +
-      'padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;';
-    tip.textContent = '本地演示模式（后端未启动，数据来自本地副本）';
-    document.body.appendChild(tip);
-    setTimeout(function () { tip.style.display = 'none'; }, 4000);
+    try { console.info('[携程旅行] 后端未启动，已自动使用本地数据副本运行。'); } catch (e) {}
   }
 
   // 用本地数据模拟各接口响应（与后端接口一一对应）
@@ -78,10 +74,28 @@
       case p === '/api/public/orders':
       case p === '/api/orders/list':
         return { code: 0, data: { list: D.orders, total: D.orders.length } };
-      case p === '/api/favorites/list':
-        return { code: 0, data: { list: [D.dests[1], D.dests[3]].filter(Boolean), total: 2 } };
-      case p === '/api/favorites/add': case p === '/api/favorites/del':
-        return { code: 0, data: {} };
+      case p === '/api/favorites/list': {
+        // 收藏以 localStorage 为准，真正反映用户的收藏操作
+        var favIds = [];
+        try { favIds = JSON.parse(localStorage.getItem('fhy_favs') || '[]'); } catch (e) {}
+        var favList = favIds.map(function (id) {
+          return D.dests.find(function (x) { return x.id === Number(id); });
+        }).filter(Boolean);
+        return { code: 0, data: { list: favList, total: favList.length } };
+      }
+      case p === '/api/favorites/add':
+      case p === '/api/favorites/del': {
+        var fid = Number(b.destId);
+        var cur = [];
+        try { cur = JSON.parse(localStorage.getItem('fhy_favs') || '[]'); } catch (e) {}
+        if (p === '/api/favorites/add') {
+          if (cur.indexOf(fid) < 0) cur.push(fid);
+        } else {
+          cur = cur.filter(function (x) { return Number(x) !== fid; });
+        }
+        localStorage.setItem('fhy_favs', JSON.stringify(cur));
+        return { code: 0, data: { destId: fid } };
+      }
       case p === '/api/orders/add':
         return { code: 0, data: { id: Date.now() } };
       case p === '/api/ai/plan': {

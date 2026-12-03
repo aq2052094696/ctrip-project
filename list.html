@@ -53,6 +53,12 @@
       document.getElementById('fhy-list').innerHTML = '<p class="fhy-loading">加载中…</p>';
       fhyRequest('/api/destinations/list?' + q).then(data => {
         const box = document.getElementById('fhy-list');
+        // 容错：若当前分类筛不出结果（如从图标误传了服务名），自动回退到"全部"
+        if (!data.list.length && fhyState.category !== '全部') {
+          fhyState.category = '全部'; fhyState.page = 1;
+          fhyLoadCats();
+          return fhyLoadList();
+        }
         if (!data.list.length) { box.innerHTML = '<p class="fhy-empty">暂无相关目的地</p>'; }
         else {
           box.innerHTML = data.list.map((it, i) => `

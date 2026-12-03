@@ -64,8 +64,9 @@
       ['bus.png', '汽车票'], ['cruise.png', '邮轮'], ['insure.png', '保险'],
       ['visa.png', '签证'],
     ];
+    // 服务入口是浏览性质，统一进入列表页（这些图标名不是线路分类，直接当分类筛选会筛出空结果）
     document.getElementById('fhy-entry').innerHTML = fhyServices.map(([img, name]) =>
-      `<a class="fhy-entry__item fhy-anim-up" href="list.html?category=${encodeURIComponent(name)}">
+      `<a class="fhy-entry__item fhy-anim-up" href="list.html" title="${name}">
          <img src="images/${img}" alt="${name}"><span>${name}</span></a>`).join('');
 
     // ===== 数据渲染 =====

@@ -50,12 +50,13 @@ button, input, textarea { font-family: inherit; outline: none; }
 .fhy-hero__city { font-size: 15px; font-weight: 600; }
 .fhy-hero__city::before { content: "⌖ "; }
 .fhy-hero__search {
-  display: flex; align-items: center; height: 40px; margin-top: 12px;
+  display: flex; align-items: center; gap: 8px; height: 40px; margin-top: 12px;
   padding: 0 14px; background: #fff; border-radius: 20px;
-  font-size: 13px; color: #9aa3ad;
+  font-size: 13px; color: #9aa3ad; white-space: nowrap;
 }
-.fhy-hero__search span { flex: 1; }
-.fhy-hero__search .fhy-search-ico { font-size: 16px; color: #0086f6; }
+.fhy-hero__search span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fhy-hero__search span:last-child { flex: none; }
+.fhy-hero__search .fhy-search-ico { flex: none; font-size: 16px; color: #0086f6; }
 .fhy-hero__slogan { margin-top: 14px; font-size: 20px; font-weight: 700; letter-spacing: .5px; }
 .fhy-hero__slogan small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; opacity: .9; }
 
@@ -232,7 +233,10 @@ button, input, textarea { font-family: inherit; outline: none; }
   display: flex; align-items: center; gap: 10px; width: 100%; max-width: 420px;
   padding: 8px 14px; background: #fff; border-top: 1px solid #eee;
 }
-.fhy-detail__bar .fhy-btn { flex: 1; }
+.fhy-detail__bar .fhy-btn {
+  flex: 1; width: auto; display: flex; align-items: center; justify-content: center;
+  height: 44px; line-height: 1; padding: 0; text-align: center;
+}
 .fhy-detail__fav { width: 44px; height: 44px; border: 1px solid #eee; border-radius: 8px; background: #fff; font-size: 20px; color: #999; }
 .fhy-detail__fav.is-on { color: #ff5b5b; border-color: #ff5b5b; }
 
