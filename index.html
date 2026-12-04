@@ -1,155 +1,229 @@
 <!DOCTYPE html>
-<!-- 携程旅行 · 三级项目 · 首页（一级页面）
-     姓名：樊宏宇   学号：24001010618   班级：计算机24006   时间：2026-11 -->
+<!-- 携程旅行 · 三级项目 · 首页（PC 端高仿）
+     姓名：樊宏宇   学号：24001010618   时间：2026-12 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>携程旅行 · 首页 - 24001010618 樊宏宇</title>
+  <title>携程旅行 - 携程在手，说走就走 - 24001010618 樊宏宇</title>
   <link rel="stylesheet" href="css/fhy.css">
 </head>
 <body>
-  <div class="fhy-phone fhy-page">
-    <!-- 顶部搜索区 -->
-    <header class="fhy-hero">
-      <canvas class="fhy-canvas" id="fhy-particles"></canvas>
-      <div class="fhy-hero__top">
-        <span class="fhy-hero__city">上海</span>
-        <span>☀ 26℃ · 适合出行</span>
+
+<!-- 顶部通栏导航 -->
+<header class="fhy-topbar">
+  <div class="fhy-topbar__inner">
+    <a class="fhy-logo" href="index.html">
+      <img src="images/logo.png" alt="携程旅行">
+      <b>携程旅行<em>Ctrip</em></b>
+    </a>
+    <form class="fhy-topsearch" id="fhy-topsearch">
+      <input id="fhy-topkw" placeholder="搜索任何旅游相关">
+      <button type="submit">⌕</button>
+    </form>
+    <nav class="fhy-topnav">
+      <a class="fhy-topnav__login" href="login.html">登录</a>
+      <a class="fhy-topnav__reg" href="register.html">注册</a>
+      <a class="fhy-topnav__order" href="orders.html">我的订单 ▾</a>
+      <a href="#">联系客服</a>
+      <a href="profile.html">☺</a>
+      <a href="profile.html">♡</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 左侧固定图标栏 -->
+<aside class="fhy-sidenav">
+  <a href="index.html" class="is-active" title="首页"><img src="images/hotel.png" alt="首页"></a>
+  <a href="list.html" title="旅游"><img src="images/trip.png" alt="旅游"></a>
+  <a href="list.html?category=机票" title="机票"><img src="images/flight.png" alt="机票"></a>
+  <a href="orders.html" title="订单"><img src="images/ticket.png" alt="订单"></a>
+  <a href="ai.html" title="AI助手"><img src="images/insure.png" alt="AI"></a>
+  <a href="admin.html" title="后台"><img src="images/car.png" alt="后台"></a>
+</aside>
+
+<div class="fhy-main">
+  <div class="fhy-container">
+    <div class="fhy-home-grid">
+      <!-- ============ 左侧主内容 ============ -->
+      <div>
+        <!-- 酒店预订卡片 -->
+        <section class="fhy-booking">
+          <canvas class="fhy-canvas" id="fhy-particles"></canvas>
+          <div class="fhy-booking__head">预订酒店<span>安心订 · 放心住</span></div>
+          <form class="fhy-booking__body" id="fhy-booking-form">
+            <div class="fhy-booking__field"><label>目的地/酒店名称</label><input value="上海" id="fhy-city"></div>
+            <div class="fhy-booking__field"><label>入住</label><input value="12月4日 (今天)" readonly></div>
+            <div class="fhy-booking__field"><label>退房</label><input value="12月5日 (明天)" readonly></div>
+            <div class="fhy-booking__field"><label>房间及住客</label><input value="1间, 1位" readonly></div>
+            <button class="fhy-booking__btn" type="submit">⌕ 搜索</button>
+          </form>
+        </section>
+
+        <!-- 广告条 -->
+        <div class="fhy-adbar">
+          <a class="fhy-adbar__item" href="list.html">
+            <img src="images/banner-sea.jpg" alt="海岛度假">
+            <div><b>海岛度假季</b><p>限时特惠 · 说走就走</p></div>
+          </a>
+          <a class="fhy-adbar__item fhy-adbar__item--ai" href="ai.html">
+            <div><b>✦ AI 行程助手</b><p>一站式搞定旅程规划</p></div>
+          </a>
+        </div>
+        <div class="fhy-adbar" style="grid-template-columns:1fr 1fr;margin-top:10px">
+          <a class="fhy-adbar__item fhy-adbar__item--map" href="list.html">
+            <div><b>◉ 旅游地图</b><p>探索 · 好去处</p></div>
+          </a>
+          <a class="fhy-adbar__item" href="list.html?category=海岛">
+            <img src="images/sanya.png" alt="三亚">
+            <div><b>三亚自由行</b><p>椰风海韵 · 亲子首选</p></div>
+          </a>
+        </div>
+
+        <!-- 酒店推荐 -->
+        <section class="fhy-sec" style="margin-top:22px">
+          <div class="fhy-sec__head">
+            <h2 class="fhy-sec__title">酒店推荐</h2>
+            <div class="fhy-city-tabs" id="fhy-city-tabs">
+              <a class="is-active" data-city="全部">上海</a>
+              <a data-city="北京">北京</a>
+              <a data-city="广州">广州</a>
+              <a data-city="三亚">三亚</a>
+              <a href="list.html">更多 ›</a>
+            </div>
+          </div>
+          <div class="fhy-card-grid" id="fhy-hotel-list"></div>
+        </section>
+
+        <!-- 热门目的地 -->
+        <section class="fhy-sec">
+          <div class="fhy-sec__head">
+            <h2 class="fhy-sec__title">热门目的地</h2>
+            <a class="fhy-sec__more" href="list.html">查看全部 ›</a>
+          </div>
+          <div class="fhy-card-grid" id="fhy-dest-list"></div>
+        </section>
       </div>
-      <a class="fhy-hero__search" href="search.html">
-        <span class="fhy-search-ico">⌕</span>
-        <span>搜索目的地 / 酒店 / 门票</span>
-        <span style="font-size:12px">搜索</span>
-      </a>
-      <h1 class="fhy-hero__slogan">携程旅行<small>携程在手，说走就走 · 24001010618 樊宏宇</small></h1>
-    </header>
 
-    <!-- 金刚区：服务入口 -->
-    <section class="fhy-entry" id="fhy-entry"></section>
-
-    <!-- 轮播图 -->
-    <div class="fhy-banner" id="fhy-banner">
-      <div class="fhy-banner__dots" id="fhy-banner-dots"></div>
+      <!-- ============ 右侧栏 ============ -->
+      <aside>
+        <div class="fhy-side-card">
+          <div class="fhy-side-card__pic">
+            <img src="images/guilin.jpg" alt="桂林山水">
+            <h3>桂林必住酒店攻略</h3>
+            <p>山水甲天下 · 入住画中</p>
+          </div>
+        </div>
+        <div class="fhy-side-card">
+          <div class="fhy-side-card__body">
+            <h4>携程榜单</h4>
+            <img src="images/banner-sea.jpg" alt="榜单">
+          </div>
+        </div>
+        <div class="fhy-side-card">
+          <div class="fhy-side-card__body">
+            <h4>携程商旅</h4>
+            <p style="font-size:12px;color:#999">差旅一站式服务平台</p>
+          </div>
+        </div>
+      </aside>
     </div>
-
-    <!-- 热门目的地 -->
-    <section class="fhy-sec">
-      <div class="fhy-sec__head">
-        <h2 class="fhy-sec__title">热门目的地</h2>
-        <a class="fhy-sec__more" href="list.html">查看全部 ›</a>
-      </div>
-      <div class="fhy-dest-grid" id="fhy-hot"></div>
-    </section>
-
-    <!-- 为你推荐 -->
-    <section class="fhy-sec">
-      <div class="fhy-sec__head">
-        <h2 class="fhy-sec__title">为你推荐</h2>
-        <a class="fhy-sec__more" href="list.html">更多 ›</a>
-      </div>
-      <div id="fhy-recommend"></div>
-    </section>
   </div>
 
-  <canvas id="fhy-hidden-canvas" style="display:none"></canvas>
+  <footer class="fhy-footer">
+    <div class="fhy-container">
+      <a href="index.html">首页</a><a href="list.html">旅游</a><a href="ai.html">AI顾问</a>
+      <a href="admin.html">后台管理</a><a href="profile.html">个人中心</a>
+      <p style="margin-top:8px">姓名：樊宏宇　学号：24001010618　《高级网页设计I》三级项目</p>
+    </div>
+  </footer>
+</div>
 
-  <script src="data/local-data.js"></script>
-  <script src="js/fhy-common.js"></script>
-  <script>
-    // ===== 金刚区数据（本地图标图标，复用四级项目素材） =====
-    const fhyServices = [
-      ['hotel.png', '酒店'], ['flight.png', '机票'], ['train.png', '火车票'],
-      ['trip.png', '旅游'], ['ticket.png', '门票'], ['car.png', '用车'],
-      ['bus.png', '汽车票'], ['cruise.png', '邮轮'], ['insure.png', '保险'],
-      ['visa.png', '签证'],
-    ];
-    // 服务入口是浏览性质，统一进入列表页（这些图标名不是线路分类，直接当分类筛选会筛出空结果）
-    document.getElementById('fhy-entry').innerHTML = fhyServices.map(([img, name]) =>
-      `<a class="fhy-entry__item fhy-anim-up" href="list.html" title="${name}">
-         <img src="images/${img}" alt="${name}"><span>${name}</span></a>`).join('');
+<script src="data/local-data.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  // 酒店推荐卡片（用真实接口数据 + 酒店配图）
+  function fhyHotelCard(it, i) {
+    return `<a class="fhy-hcard fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
+      <div class="fhy-hcard__pic"><img src="images/hotel-room.jpg" alt="${it.name}" loading="lazy"></div>
+      <div class="fhy-hcard__body">
+        <p class="fhy-hcard__name">${it.name}</p>
+        <p class="fhy-hcard__meta">${it.city} · <em>★ ${it.rating}</em> · ${it.sales} 条点评</p>
+        <p class="fhy-hcard__price"><b>¥${it.price}</b><span>起/晚</span></p>
+      </div>
+    </a>`;
+  }
+  function fhyDestCard(it, i) {
+    return `<a class="fhy-hcard fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
+      <div class="fhy-hcard__pic"><img src="${fhyImg(it.image)}" alt="${it.city}" loading="lazy"></div>
+      <div class="fhy-hcard__body">
+        <p class="fhy-hcard__name">${it.city} · ${it.days || '精选线路'}</p>
+        <p class="fhy-hcard__meta">${it.tags || it.city} · ★ ${it.rating}</p>
+        <p class="fhy-hcard__price"><b>¥${it.price}</b><span>起</span></p>
+      </div>
+    </a>`;
+  }
 
-    // ===== 数据渲染 =====
-    function fhyRenderCards(list) {
-      return list.map((it, i) => `
-        <a class="fhy-dest-card fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * 0.05}s">
-          <div class="fhy-dest-card__pic">
-            <img src="${fhyImg(it.image)}" alt="${it.city}" loading="lazy">
-            <span class="fhy-dest-card__badge">${it.days || '热门'}</span>
-          </div>
-          <div class="fhy-dest-card__body">
-            <p class="fhy-dest-card__name">${it.name}</p>
-            <p class="fhy-dest-card__meta">${it.city} · <em>★ ${it.rating}</em> · 已售${it.sales}</p>
-            <p class="fhy-dest-card__price"><b>¥${it.price}</b> 起</p>
-          </div>
-        </a>`).join('');
+  (async function fhyInit() {
+    try {
+      const data = await fhyRequest('/api/home');
+      document.getElementById('fhy-hotel-list').innerHTML = data.hot.slice(0, 6).map(fhyHotelCard).join('');
+      document.getElementById('fhy-dest-list').innerHTML = data.recommend.slice(0, 6).map(fhyDestCard).join('');
+    } catch (e) {
+      document.getElementById('fhy-hotel-list').innerHTML = '<p class="fhy-empty">数据加载失败</p>';
     }
-    function fhyRenderRecommend(list) {
-      return list.map(it => `
-        <a class="fhy-list-item fhy-anim-up" href="detail.html?id=${it.id}">
-          <img class="fhy-list-item__pic" src="${fhyImg(it.image)}" alt="${it.city}">
-          <div class="fhy-list-item__info">
-            <p class="fhy-list-item__name">${it.name}</p>
-            <p class="fhy-list-item__sub">${it.tags || it.city} · ★ ${it.rating}</p>
-            <p class="fhy-list-item__price"><b>¥${it.price}</b> 起</p>
-          </div>
-          <span class="fhy-list-item__tag">特惠</span>
-        </a>`).join('');
-    }
+    fhyInitParticles();
+  })();
 
-    (async function fhyInit() {
-      fhyRenderTabbar('home');
-      fhyInitScrollTop();
-      try {
-        const data = await fhyRequest('/api/home');
-        // 轮播
-        const banner = document.getElementById('fhy-banner');
-        banner.querySelectorAll('.fhy-banner__item').forEach(el => el.remove());
-        data.banner.forEach((it, i) => {
-          const d = document.createElement('div');
-          d.className = 'fhy-banner__item' + (i === 0 ? ' is-active' : '');
-          d.innerHTML = `<img src="${fhyImg(it.image)}" alt="${it.city}">
-            <div class="fhy-banner__mask"></div>
-            <a class="fhy-banner__text" href="detail.html?id=${it.id}">
-              <b>${it.city} · ${it.days || '精选线路'}</b><span>${it.name}</span></a>`;
-          banner.insertBefore(d, banner.firstChild);
-        });
-        const dots = document.getElementById('fhy-banner-dots');
-        dots.innerHTML = data.banner.map((_, i) =>
-          `<span class="fhy-banner__dot ${i === 0 ? 'is-active' : ''}"></span>`).join('');
-        fhyInitBanner(banner);
-        // 热门 + 推荐
-        document.getElementById('fhy-hot').innerHTML = fhyRenderCards(data.hot.slice(0, 4));
-        document.getElementById('fhy-recommend').innerHTML = fhyRenderRecommend(data.recommend.slice(0, 4));
-      } catch (e) {
-        document.getElementById('fhy-hot').innerHTML = '<p class="fhy-empty">数据加载失败，请确认后端已启动</p>';
-      }
-      fhyInitParticles();
-    })();
+  // 顶部搜索
+  document.getElementById('fhy-topsearch').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const kw = document.getElementById('fhy-topkw').value.trim();
+    location.href = kw ? 'search.html?kw=' + encodeURIComponent(kw) : 'search.html';
+  });
+  // 酒店预订搜索
+  document.getElementById('fhy-booking-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    location.href = 'search.html?kw=' + encodeURIComponent(document.getElementById('fhy-city').value.trim());
+  });
+  // 城市 tab 筛选
+  document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(x => x.classList.remove('is-active'));
+      a.classList.add('is-active');
+      const city = a.dataset.city;
+      fhyRequest('/api/destinations/list?page=1&size=6').then(data => {
+        let list = data.list;
+        if (city !== '全部') list = list.filter(x => x.city === city);
+        if (!list.length) list = data.list.slice(0, 6);
+        document.getElementById('fhy-hotel-list').innerHTML = list.map(fhyHotelCard).join('');
+      });
+    });
+  });
 
-    // ===== Canvas 粒子动画（首页头部，动画项之一） =====
-    function fhyInitParticles() {
-      const cvs = document.getElementById('fhy-particles');
-      if (!cvs) return;
-      const rect = cvs.parentElement.getBoundingClientRect();
-      cvs.width = rect.width; cvs.height = rect.height;
-      const ctx = cvs.getContext('2d');
-      const ps = Array.from({ length: 26 }, () => ({
-        x: Math.random() * cvs.width, y: Math.random() * cvs.height,
-        r: Math.random() * 2 + 1, vy: -(Math.random() * .5 + .2),
-      }));
-      function draw() {
-        ctx.clearRect(0, 0, cvs.width, cvs.height);
-        ctx.fillStyle = '#fff';
-        ps.forEach(p => {
-          p.y += p.vy;
-          if (p.y < -5) { p.y = cvs.height + 5; p.x = Math.random() * cvs.width; }
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        });
-        requestAnimationFrame(draw);
-      }
-      draw();
+  // Canvas 粒子动画
+  function fhyInitParticles() {
+    const cvs = document.getElementById('fhy-particles');
+    if (!cvs) return;
+    const rect = cvs.parentElement.getBoundingClientRect();
+    cvs.width = rect.width; cvs.height = rect.height;
+    const ctx = cvs.getContext('2d');
+    const ps = Array.from({ length: 30 }, () => ({
+      x: Math.random() * cvs.width, y: Math.random() * cvs.height,
+      r: Math.random() * 2 + 1, vy: -(Math.random() * .5 + .2),
+    }));
+    function draw() {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      ctx.fillStyle = '#fff';
+      ps.forEach(p => {
+        p.y += p.vy;
+        if (p.y < -5) { p.y = cvs.height + 5; p.x = Math.random() * cvs.width; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(draw);
     }
-  </script>
+    draw();
+  }
+</script>
 </body>
 </html>

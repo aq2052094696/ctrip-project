@@ -1,9 +1,9 @@
 @charset "utf-8";
 /* ==========================================================================
-   携程旅行 · 三级项目   公共样式 fhy.css
-   姓名：樊宏宇   学号：24001010618   班级：计算机24006   时间：2026-11
+   携程旅行 · 三级项目   公共样式 fhy.css  （PC 宽屏版 + 响应式）
+   姓名：樊宏宇   学号：24001010618   时间：2026-12
    配色：携程蓝 #0086f6   深蓝 #0a7ff0   促销橙 #ff7700   主文字 #333
-   说明：所有类名以 fhy- 开头（姓名拼音缩写），风格统一
+   说明：所有类名以 fhy- 开头；PC 主布局 + 移动端断点自适应
    ========================================================================== */
 
 /* 1. 全局重置 */
@@ -12,145 +12,221 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   font: 14px/1.6 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
   color: #333;
-  background: #eef1f5;
+  background: #f5f7fa;
   -webkit-font-smoothing: antialiased;
+  min-width: 320px;
 }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
-button, input, textarea { font-family: inherit; outline: none; }
+button, input, textarea, select { font-family: inherit; outline: none; }
+button { cursor: pointer; }
+.fhy-container { width: 1160px; max-width: 94%; margin: 0 auto; }
+.fhy-clear::after { content: ""; display: block; clear: both; }
 
-/* 2. 手机容器：移动端预览，宽屏时居中并加阴影 */
-.fhy-phone {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  min-height: 100vh;
-  margin: 0 auto;
-  background: #f5f7fa;
-  overflow: hidden;
-  padding-bottom: 62px;
+/* 2. 顶部通栏导航（PC） */
+.fhy-topbar { background: #fff; border-bottom: 1px solid #e6e6e6; }
+.fhy-topbar__inner {
+  display: flex; align-items: center; gap: 18px;
+  width: 1160px; max-width: 94%; height: 66px; margin: 0 auto;
 }
-@media (min-width: 521px) {
-  .fhy-phone { box-shadow: 0 0 40px rgba(0,0,0,.14); }
+.fhy-logo { display: flex; align-items: center; flex: none; }
+.fhy-logo img { width: 34px; height: 34px; margin-right: 7px; }
+.fhy-logo b { font-size: 19px; color: #0086f6; letter-spacing: -.5px; }
+.fhy-logo b em { font-style: normal; font-size: 12px; color: #ff7700; margin-left: 3px; }
+.fhy-topsearch {
+  display: flex; align-items: center; height: 34px; flex: 0 1 300px;
+  border: 1px solid #0086f6; border-radius: 4px; overflow: hidden;
 }
-.fhy-page { padding-bottom: 18px; }
+.fhy-topsearch input { flex: 1; height: 100%; padding: 0 10px; border: 0; font-size: 12px; }
+.fhy-topsearch button {
+  width: 44px; height: 100%; border: 0; background: #0086f6; color: #fff; font-size: 16px;
+}
+.fhy-topnav { display: flex; align-items: center; gap: 18px; margin-left: auto; font-size: 13px; color: #555; }
+.fhy-topnav a:hover { color: #0086f6; }
+.fhy-topnav__order { position: relative; }
+.fhy-topnav__login { color: #0086f6; }
+.fhy-topnav__reg { color: #ff7700; }
 
-/* 3. 顶部渐变头部（通用） */
-.fhy-hero {
-  padding: 16px 16px 20px;
-  background: linear-gradient(135deg, #0a7ff0 0%, #45b0ff 100%);
-  color: #fff;
-  border-radius: 0 0 18px 18px;
+/* 3. 左侧固定图标栏 */
+.fhy-sidenav {
+  position: fixed; left: 0; top: 66px; bottom: 0; z-index: 15;
+  width: 48px; background: #fff; border-right: 1px solid #eee;
+  padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
-.fhy-hero__top {
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 13px; opacity: .95;
+.fhy-sidenav a {
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; color: #0086f6; font-size: 16px; transition: background .2s;
 }
-.fhy-hero__city { font-size: 15px; font-weight: 600; }
-.fhy-hero__city::before { content: "⌖ "; }
-.fhy-hero__search {
-  display: flex; align-items: center; gap: 8px; height: 40px; margin-top: 12px;
-  padding: 0 14px; background: #fff; border-radius: 20px;
-  font-size: 13px; color: #9aa3ad; white-space: nowrap;
-}
-.fhy-hero__search span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fhy-hero__search span:last-child { flex: none; }
-.fhy-hero__search .fhy-search-ico { flex: none; font-size: 16px; color: #0086f6; }
-.fhy-hero__slogan { margin-top: 14px; font-size: 20px; font-weight: 700; letter-spacing: .5px; }
-.fhy-hero__slogan small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; opacity: .9; }
+.fhy-sidenav a:hover, .fhy-sidenav a.is-active { background: #eaf4ff; }
+.fhy-sidenav a img { width: 22px; height: 22px; object-fit: contain; }
 
-/* 4. 区块通用 */
-.fhy-sec { padding: 16px 14px 0; }
-.fhy-sec__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.fhy-sec__title { font-size: 16px; font-weight: 700; color: #222; }
+/* 4. 主体区（左侧留出图标栏） */
+.fhy-main { margin-left: 48px; padding: 18px 0 40px; min-height: calc(100vh - 66px); }
+
+/* 5. 通用区块 */
+.fhy-sec { margin-bottom: 18px; }
+.fhy-sec__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.fhy-sec__title { font-size: 19px; font-weight: 700; color: #222; }
 .fhy-sec__title::before {
-  content: ""; display: inline-block; width: 4px; height: 15px; margin-right: 7px;
+  content: ""; display: inline-block; width: 4px; height: 17px; margin-right: 8px;
   vertical-align: -2px; border-radius: 2px; background: #0086f6;
 }
-.fhy-sec__more { font-size: 12px; color: #999; }
+.fhy-sec__more { font-size: 13px; color: #999; }
 .fhy-sec__more:hover { color: #0086f6; }
-.fhy-card { background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.fhy-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
 
-/* 5. 金刚区：服务入口 */
-.fhy-entry {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 4px;
-  margin: -6px 8px 0; padding: 18px 8px; position: relative; z-index: 2;
-}
-.fhy-entry__item { text-align: center; }
-.fhy-entry__item img {
-  width: 44px; height: 44px; margin: 0 auto 5px; object-fit: contain;
-  transition: transform .3s ease;
-}
-.fhy-entry__item:active img { transform: scale(.9); }
-.fhy-entry__item span { font-size: 12px; color: #333; }
+/* 6. 首页两栏布局：左主 + 右侧栏 */
+.fhy-home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
 
-/* 6. 轮播图 */
-.fhy-banner { position: relative; margin: 4px 14px 0; height: 150px; border-radius: 12px; overflow: hidden; }
-.fhy-banner__item { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
-.fhy-banner__item.is-active { opacity: 1; }
-.fhy-banner__item img { width: 100%; height: 100%; object-fit: cover; }
-.fhy-banner__mask {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0));
+/* 7. 酒店预订卡片 */
+.fhy-booking { border-radius: 8px; overflow: hidden; background: linear-gradient(120deg, #e8f4ff, #cfe8ff); }
+.fhy-booking__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px 6px; font-size: 18px; font-weight: 700; color: #0a6fd0;
 }
-.fhy-banner__text { position: absolute; left: 14px; bottom: 18px; color: #fff; }
-.fhy-banner__text b { font-size: 17px; }
-.fhy-banner__text span { display: block; margin-top: 3px; font-size: 12px; opacity: .9; }
-.fhy-banner__dots { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 5px; }
-.fhy-banner__dot {
-  width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.6);
-  transition: width .3s ease, background .3s ease;
+.fhy-booking__head span { font-size: 12px; font-weight: 400; color: #0a6fd0; }
+.fhy-booking__body { padding: 10px 18px 18px; display: grid; grid-template-columns: repeat(4, 1fr) 110px; gap: 8px; align-items: end; }
+.fhy-booking__field label { display: block; font-size: 11px; color: #666; margin-bottom: 4px; }
+.fhy-booking__field input, .fhy-booking__field select {
+  width: 100%; height: 38px; padding: 0 10px; border: 1px solid #d6e6f7;
+  border-radius: 4px; background: #fff; font-size: 13px;
 }
-.fhy-banner__dot.is-active { width: 16px; background: #fff; }
+.fhy-booking__btn {
+  height: 38px; border: 0; border-radius: 4px; background: #0086f6; color: #fff;
+  font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.fhy-booking__btn:hover { background: #0a7ff0; }
 
-/* 7. 目的地卡片：两列 */
-.fhy-dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.fhy-dest-card { overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
-.fhy-dest-card__pic { position: relative; height: 118px; overflow: hidden; }
-.fhy-dest-card__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.fhy-dest-card:hover .fhy-dest-card__pic img { transform: scale(1.06); }
-.fhy-dest-card__badge {
-  position: absolute; left: 8px; top: 8px; padding: 2px 7px;
-  background: rgba(255,119,0,.92); color: #fff; border-radius: 4px; font-size: 10px;
+/* 8. 广告条 */
+.fhy-adbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.fhy-adbar__item {
+  height: 92px; border-radius: 8px; overflow: hidden; position: relative;
+  background: #fff; display: flex; align-items: center; padding: 0 16px;
 }
-.fhy-dest-card__body { padding: 8px 10px 10px; }
-.fhy-dest-card__name { font-size: 13px; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fhy-dest-card__meta { margin-top: 3px; font-size: 11px; color: #999; }
-.fhy-dest-card__meta em { font-style: normal; color: #f60; }
-.fhy-dest-card__price { margin-top: 5px; font-size: 11px; color: #ff7700; }
-.fhy-dest-card__price b { font-size: 16px; }
+.fhy-adbar__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.fhy-adbar__item div { position: relative; z-index: 1; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.fhy-adbar__item b { font-size: 17px; }
+.fhy-adbar__item p { font-size: 12px; margin-top: 4px; }
+.fhy-adbar__item--ai { background: linear-gradient(120deg, #eef3ff, #dfeaff); color: #2b5bd0; }
+.fhy-adbar__item--map { background: linear-gradient(120deg, #fff3e8, #ffe3c2); color: #c96a00; }
+.fhy-adbar__item--ai div, .fhy-adbar__item--map div { text-shadow: none; }
 
-/* 8. 横向列表项（推荐/订单） */
+/* 9. 酒店/目的地卡片网格（PC 三列） */
+.fhy-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fhy-hcard { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,.05); transition: transform .3s, box-shadow .3s; }
+.fhy-hcard:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.fhy-hcard__pic { height: 150px; overflow: hidden; }
+.fhy-hcard__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.fhy-hcard:hover .fhy-hcard__pic img { transform: scale(1.05); }
+.fhy-hcard__body { padding: 11px 12px 13px; }
+.fhy-hcard__name { font-size: 14px; font-weight: 600; color: #222; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fhy-hcard__meta { margin-top: 5px; font-size: 11px; color: #999; }
+.fhy-hcard__meta em { font-style: normal; color: #f60; }
+.fhy-hcard__price { margin-top: 8px; display: flex; align-items: baseline; justify-content: space-between; }
+.fhy-hcard__price b { font-size: 18px; color: #ff7700; }
+.fhy-hcard__price span { font-size: 11px; color: #bbb; }
+
+/* 10. 城市筛选 tab */
+.fhy-city-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.fhy-city-tabs a { padding: 4px 12px; border-radius: 4px; font-size: 12px; color: #666; background: #f5f7fa; }
+.fhy-city-tabs a.is-active, .fhy-city-tabs a:hover { background: #0086f6; color: #fff; }
+
+/* 11. 右侧栏 */
+.fhy-side-card { background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.fhy-side-card__pic { position: relative; height: 300px; }
+.fhy-side-card__pic img { width: 100%; height: 100%; object-fit: cover; }
+.fhy-side-card__pic h3 {
+  position: absolute; left: 12px; bottom: 40px; color: #fff; font-size: 17px;
+  text-shadow: 0 1px 5px rgba(0,0,0,.6);
+}
+.fhy-side-card__pic p { position: absolute; left: 12px; bottom: 12px; color: #fff; font-size: 11px; opacity: .9; }
+.fhy-side-card__body { padding: 14px; }
+.fhy-side-card__body h4 { font-size: 14px; margin-bottom: 8px; }
+.fhy-side-card__body img { width: 100%; border-radius: 6px; }
+
+/* 12. 分类 tab（列表页） */
+.fhy-tabs { display: flex; gap: 22px; padding: 12px 0; background: #fff; border-bottom: 1px solid #eee; overflow-x: auto; white-space: nowrap; }
+.fhy-tabs__item { font-size: 14px; color: #666; padding-bottom: 8px; border-bottom: 2px solid transparent; cursor: pointer; }
+.fhy-tabs__item.is-active, .fhy-tabs__item:hover { color: #0086f6; font-weight: 600; border-color: #0086f6; }
+
+/* 13. 列表项（横向） */
 .fhy-list-item {
-  display: flex; align-items: center; padding: 10px; margin-bottom: 10px;
-  background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,.05);
+  display: flex; align-items: center; padding: 12px; margin-bottom: 10px;
+  background: #fff; border-radius: 8px; box-shadow: 0 1px 8px rgba(0,0,0,.05);
 }
-.fhy-list-item__pic { width: 76px; height: 66px; border-radius: 8px; object-fit: cover; flex: none; }
-.fhy-list-item__info { flex: 1; min-width: 0; padding: 0 10px; }
-.fhy-list-item__name { font-size: 13px; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fhy-list-item__sub { margin-top: 3px; font-size: 11px; color: #999; }
-.fhy-list-item__price { margin-top: 5px; font-size: 12px; color: #ff7700; }
-.fhy-list-item__price b { font-size: 16px; }
-.fhy-list-item__tag {
-  flex: none; padding: 2px 6px; background: #fff3e8; color: #ff7700;
-  border-radius: 4px; font-size: 10px; align-self: flex-start;
-}
+.fhy-list-item__pic { width: 110px; height: 82px; border-radius: 6px; object-fit: cover; flex: none; }
+.fhy-list-item__info { flex: 1; min-width: 0; padding: 0 14px; }
+.fhy-list-item__name { font-size: 15px; color: #222; font-weight: 600; }
+.fhy-list-item__sub { margin-top: 4px; font-size: 12px; color: #999; }
+.fhy-list-item__price { margin-top: 6px; font-size: 13px; color: #ff7700; }
+.fhy-list-item__price b { font-size: 18px; }
+.fhy-list-item__tag { flex: none; padding: 2px 8px; background: #fff3e8; color: #ff7700; border-radius: 4px; font-size: 11px; }
 
-/* 9. 底部导航 */
-.fhy-tabbar {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 20;
-  display: flex; width: 100%; max-width: 420px; height: 56px;
-  background: #fff; border-top: 1px solid #eee; box-shadow: 0 -1px 10px rgba(0,0,0,.06);
-}
-.fhy-tabbar__item {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: #999; transition: color .2s;
-}
-.fhy-tabbar__item.is-active, .fhy-tabbar__item:hover { color: #0086f6; }
-.fhy-tabbar__text { margin-top: 3px; font-size: 11px; }
+/* 14. 详情页（PC） */
+.fhy-detail-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.fhy-detail__pic { width: 100%; height: 380px; object-fit: cover; border-radius: 8px; }
+.fhy-detail__body { padding: 20px; background: #fff; border-radius: 8px; margin-top: 14px; }
+.fhy-detail__title { font-size: 22px; font-weight: 700; line-height: 1.4; }
+.fhy-detail__price { margin-top: 10px; color: #ff7700; }
+.fhy-detail__price b { font-size: 28px; }
+.fhy-detail__price del { margin-left: 10px; font-size: 13px; color: #bbb; }
+.fhy-detail__tags { margin-top: 10px; }
+.fhy-detail__tags span { display: inline-block; margin-right: 8px; padding: 3px 10px; background: #eaf4ff; color: #0086f6; border-radius: 4px; font-size: 12px; }
+.fhy-detail__desc { margin-top: 14px; padding-top: 14px; border-top: 1px solid #eee; font-size: 14px; color: #666; line-height: 2; }
+.fhy-detail__fav { padding: 10px 18px; border: 1px solid #ddd; border-radius: 6px; background: #fff; font-size: 15px; color: #999; }
+.fhy-detail__fav.is-on { color: #ff5b5b; border-color: #ff5b5b; }
+.fhy-side-book { position: sticky; top: 18px; padding: 20px; background: #fff; border-radius: 8px; }
+.fhy-side-book__price { font-size: 13px; color: #666; }
+.fhy-side-book__price b { display: block; font-size: 30px; color: #ff7700; margin-top: 2px; }
+.fhy-side-book .fhy-btn { margin-top: 16px; }
 
-/* 10. 字体图标（本地 iconfont，非 CDN） */
+/* 15. 表单（登录/注册/后台） */
+.fhy-auth-wrap { max-width: 420px; margin: 40px auto; background: #fff; border-radius: 8px; padding: 28px; box-shadow: 0 2px 14px rgba(0,0,0,.07); }
+.fhy-auth-wrap h1 { font-size: 22px; text-align: center; margin-bottom: 22px; color: #222; }
+.fhy-form__group { margin-bottom: 16px; }
+.fhy-form__label { display: block; margin-bottom: 6px; font-size: 13px; color: #555; }
+.fhy-form__input {
+  width: 100%; height: 42px; padding: 0 13px; border: 1px solid #dfe3e8;
+  border-radius: 6px; background: #fff; font-size: 14px; transition: border-color .2s, box-shadow .2s;
+}
+.fhy-form__input:focus { border-color: #0086f6; box-shadow: 0 0 0 3px rgba(0,134,246,.12); }
+.fhy-form__input.is-error { border-color: #ff5b5b; }
+.fhy-form__err { min-height: 16px; margin-top: 4px; font-size: 11px; color: #ff5b5b; }
+.fhy-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 42px;
+  border: 0; border-radius: 6px; background: linear-gradient(90deg, #0a7ff0, #45b0ff); color: #fff;
+  font-size: 15px; font-weight: 600; transition: opacity .2s, transform .15s;
+}
+.fhy-btn:hover { opacity: .92; }
+.fhy-btn:active { transform: scale(.98); }
+.fhy-btn--ghost { background: #fff; color: #0086f6; border: 1px solid #0086f6; }
+.fhy-btn--sm { width: auto; height: 32px; padding: 0 16px; font-size: 13px; display: inline-flex; }
+.fhy-form__link { display: flex; justify-content: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #0086f6; }
+
+/* 16. 个人中心（PC） */
+.fhy-profile-head {
+  display: flex; align-items: center; gap: 18px; padding: 24px;
+  background: linear-gradient(120deg, #0a7ff0, #45b0ff); color: #fff; border-radius: 8px; margin-bottom: 18px;
+}
+.fhy-profile-head__avatar { width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.fhy-profile-head__name { font-size: 21px; font-weight: 700; }
+.fhy-profile-head__sub { font-size: 12px; opacity: .9; margin-top: 4px; }
+.fhy-profile-stats { display: flex; gap: 40px; margin-left: auto; text-align: center; }
+.fhy-profile-stats b { display: block; font-size: 24px; }
+.fhy-profile-stats span { font-size: 12px; opacity: .9; }
+
+/* 17. 空状态 / 加载 / 提示 */
+.fhy-empty { padding: 60px 0; text-align: center; color: #bbb; font-size: 14px; }
+.fhy-loading { padding: 40px 0; text-align: center; color: #999; font-size: 14px; }
+.fhy-toast {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 200;
+  padding: 10px 18px; border-radius: 8px; background: rgba(0,0,0,.75); color: #fff;
+  font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+.fhy-toast.is-show { opacity: 1; }
+
+/* 18. 字体图标（本地 iconfont） */
 @font-face {
   font-family: "fhyicon";
   src: url("../fonts/iconfont.woff2") format("woff2"),
@@ -158,129 +234,147 @@ button, input, textarea { font-family: inherit; outline: none; }
        url("../fonts/iconfont.ttf") format("truetype");
   font-weight: normal; font-style: normal;
 }
-.fhy-icon { font-family: "fhyicon" !important; font-size: 22px; font-style: normal; line-height: 1; -webkit-font-smoothing: antialiased; }
+.fhy-icon { font-family: "fhyicon" !important; font-size: 20px; font-style: normal; line-height: 1; -webkit-font-smoothing: antialiased; }
 .fhy-icon-home::before { content: "\e600"; }
 .fhy-icon-explore::before { content: "\e601"; }
 .fhy-icon-order::before { content: "\e602"; }
 .fhy-icon-mine::before { content: "\e603"; }
 
-/* 11. 通用头部（内页） */
-.fhy-nav {
-  position: sticky; top: 0; z-index: 15; display: flex; align-items: center;
-  height: 48px; padding: 0 14px; background: #fff; border-bottom: 1px solid #eee;
-}
-.fhy-nav__back { width: 28px; font-size: 20px; color: #333; }
-.fhy-nav__title { flex: 1; text-align: center; font-size: 16px; font-weight: 600; margin-right: 28px; }
-
-/* 12. 表单（登录/注册/后台） */
-.fhy-form { padding: 18px 16px; }
-.fhy-form__group { margin-bottom: 16px; }
-.fhy-form__label { display: block; margin-bottom: 6px; font-size: 13px; color: #555; }
-.fhy-form__input {
-  width: 100%; height: 44px; padding: 0 13px; border: 1px solid #dfe3e8;
-  border-radius: 8px; background: #fff; font-size: 14px; transition: border-color .2s, box-shadow .2s;
-}
-.fhy-form__input:focus { border-color: #0086f6; box-shadow: 0 0 0 3px rgba(0,134,246,.12); }
-.fhy-form__input.is-error { border-color: #ff5b5b; }
-.fhy-form__err { min-height: 16px; margin-top: 4px; font-size: 11px; color: #ff5b5b; }
-.fhy-btn {
-  width: 100%; height: 44px; border: 0; border-radius: 22px;
-  background: linear-gradient(90deg, #0a7ff0, #45b0ff); color: #fff;
-  font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity .2s, transform .15s;
-}
-.fhy-btn:hover { opacity: .92; }
-.fhy-btn:active { transform: scale(.98); }
-.fhy-btn--ghost { background: #fff; color: #0086f6; border: 1px solid #0086f6; }
-.fhy-btn--sm { width: auto; height: 30px; padding: 0 14px; font-size: 12px; border-radius: 15px; }
-.fhy-form__link { display: flex; justify-content: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #0086f6; }
-
-/* 13. 分类筛选条 */
-.fhy-tabs {
-  display: flex; gap: 18px; padding: 12px 14px; overflow-x: auto;
-  background: #fff; white-space: nowrap; scrollbar-width: none;
-}
-.fhy-tabs::-webkit-scrollbar { display: none; }
-.fhy-tabs__item { font-size: 14px; color: #666; padding-bottom: 6px; border-bottom: 2px solid transparent; }
-.fhy-tabs__item.is-active { color: #0086f6; font-weight: 600; border-color: #0086f6; }
-
-/* 14. 空状态 / 加载 */
-.fhy-empty { padding: 50px 0; text-align: center; color: #bbb; font-size: 13px; }
-.fhy-loading { padding: 30px 0; text-align: center; color: #999; font-size: 13px; }
-.fhy-toast {
-  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 99;
-  padding: 10px 18px; border-radius: 8px; background: rgba(0,0,0,.75); color: #fff;
-  font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none;
-}
-.fhy-toast.is-show { opacity: 1; }
-
-/* 15. 动画关键帧 */
+/* 19. 动画 */
 @keyframes fhy-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes fhy-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 .fhy-anim-up { animation: fhy-fade-up .45s ease both; }
 
-/* 16. 详情页 */
-.fhy-detail__pic { width: 100%; height: 230px; object-fit: cover; }
-.fhy-detail__body { padding: 14px; background: #fff; }
-.fhy-detail__title { font-size: 18px; font-weight: 700; line-height: 1.4; }
-.fhy-detail__price { margin-top: 8px; color: #ff7700; }
-.fhy-detail__price b { font-size: 24px; }
-.fhy-detail__price del { margin-left: 8px; font-size: 12px; color: #bbb; }
-.fhy-detail__tags { margin-top: 8px; }
-.fhy-detail__tags span { display: inline-block; margin-right: 6px; padding: 2px 8px; background: #eaf4ff; color: #0086f6; border-radius: 4px; font-size: 11px; }
-.fhy-detail__desc { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; font-size: 13px; color: #666; line-height: 1.9; }
-.fhy-detail__bar {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 20;
-  display: flex; align-items: center; gap: 10px; width: 100%; max-width: 420px;
-  padding: 8px 14px; background: #fff; border-top: 1px solid #eee;
-}
-.fhy-detail__bar .fhy-btn {
-  flex: 1; width: auto; display: flex; align-items: center; justify-content: center;
-  height: 44px; line-height: 1; padding: 0; text-align: center;
-}
-.fhy-detail__fav { width: 44px; height: 44px; border: 1px solid #eee; border-radius: 8px; background: #fff; font-size: 20px; color: #999; }
-.fhy-detail__fav.is-on { color: #ff5b5b; border-color: #ff5b5b; }
+/* 20. 轮播图 */
+.fhy-banner { position: relative; height: 200px; border-radius: 8px; overflow: hidden; }
+.fhy-banner__item { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.fhy-banner__item.is-active { opacity: 1; }
+.fhy-banner__item img { width: 100%; height: 100%; object-fit: cover; }
+.fhy-banner__mask { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+.fhy-banner__text { position: absolute; left: 20px; bottom: 24px; color: #fff; }
+.fhy-banner__text b { font-size: 22px; }
+.fhy-banner__text span { display: block; margin-top: 5px; font-size: 13px; opacity: .9; }
+.fhy-banner__dots { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 6px; }
+.fhy-banner__dot { width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.6); transition: width .3s, background .3s; }
+.fhy-banner__dot.is-active { width: 18px; background: #fff; }
 
-/* 17. Canvas 背景（首页粒子） */
-.fhy-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .35; }
+/* 21. Canvas 背景 */
+.fhy-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .3; }
 
-/* 18. AI 顾问 */
-.fhy-ai__bubble { max-width: 85%; padding: 10px 13px; margin-bottom: 12px; border-radius: 12px; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
-.fhy-ai__bubble--me { margin-left: auto; background: #0086f6; color: #fff; border-bottom-right-radius: 2px; }
-.fhy-ai__bubble--ai { background: #fff; color: #333; border-bottom-left-radius: 2px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
-.fhy-ai__form { display: flex; gap: 8px; padding: 10px 14px; background: #fff; border-top: 1px solid #eee; }
-.fhy-ai__form input { flex: 1; height: 40px; padding: 0 12px; border: 1px solid #dfe3e8; border-radius: 20px; font-size: 13px; }
+/* 22. AI 顾问 */
+.fhy-ai-wrap { max-width: 820px; margin: 24px auto; }
+.fhy-ai__bubble { max-width: 80%; padding: 12px 15px; margin-bottom: 14px; border-radius: 10px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+.fhy-ai__bubble--me { margin-left: auto; background: #0086f6; color: #fff; }
+.fhy-ai__bubble--ai { background: #fff; color: #333; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.fhy-ai__form { display: flex; gap: 8px; margin-top: 14px; }
+.fhy-ai__form input { flex: 1; height: 44px; padding: 0 14px; border: 1px solid #dfe3e8; border-radius: 6px; font-size: 14px; }
 
-/* 19. 后台管理（宽屏适配） */
-.fhy-admin { max-width: 1100px; margin: 0 auto; padding: 16px; }
+/* 23. 后台管理 */
+.fhy-admin { max-width: 1160px; margin: 0 auto; padding: 18px; }
 .fhy-admin__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.fhy-admin__head h1 { font-size: 22px; color: #222; }
+.fhy-admin__head h1 { font-size: 22px; }
 .fhy-admin__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-.fhy-stat { padding: 18px; background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
-.fhy-stat__num { font-size: 28px; font-weight: 700; color: #0086f6; }
+.fhy-stat { padding: 18px; background: #fff; border-radius: 8px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.fhy-stat__num { font-size: 30px; font-weight: 700; color: #0086f6; }
 .fhy-stat__label { margin-top: 4px; font-size: 13px; color: #888; }
 .fhy-admin__tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-.fhy-admin__tab { padding: 8px 18px; border-radius: 18px; background: #fff; color: #666; font-size: 14px; cursor: pointer; }
+.fhy-admin__tab { padding: 8px 18px; border-radius: 5px; background: #fff; color: #666; font-size: 14px; cursor: pointer; }
 .fhy-admin__tab.is-active { background: #0086f6; color: #fff; }
-.fhy-panel { display: none; padding: 16px; background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.fhy-panel { display: none; padding: 18px; background: #fff; border-radius: 8px; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
 .fhy-panel.is-active { display: block; }
 .fhy-toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
-.fhy-toolbar input { height: 34px; padding: 0 10px; border: 1px solid #dfe3e8; border-radius: 6px; font-size: 13px; }
+.fhy-toolbar input { height: 34px; padding: 0 10px; border: 1px solid #dfe3e8; border-radius: 5px; font-size: 13px; }
 .fhy-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.fhy-table th, .fhy-table td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+.fhy-table th, .fhy-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #f0f0f0; }
 .fhy-table th { background: #f7f9fc; color: #666; font-weight: 600; }
-.fhy-table td img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; }
+.fhy-table td img { width: 42px; height: 42px; border-radius: 5px; object-fit: cover; }
 .fhy-table__act a { margin-right: 10px; color: #0086f6; cursor: pointer; }
 .fhy-table__act a.fhy-del { color: #ff5b5b; }
 .fhy-pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #666; }
-.fhy-pager button { padding: 4px 12px; border: 1px solid #dfe3e8; border-radius: 5px; background: #fff; cursor: pointer; }
-.fhy-pager button:disabled { opacity: .4; cursor: not-allowed; }
+.fhy-pager button { padding: 4px 12px; border: 1px solid #dfe3e8; border-radius: 5px; background: #fff; }
+.fhy-pager button:disabled { opacity: .4; }
 .fhy-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.fhy-chart-box { padding: 16px; background: #fff; border-radius: 12px; }
+.fhy-chart-box { padding: 16px; background: #fff; border-radius: 8px; }
 .fhy-chart-box h3 { margin-bottom: 10px; font-size: 15px; }
 .fhy-chart-box canvas { width: 100%; height: 240px; }
 
-/* 20. 弹窗（新增/编辑） */
-.fhy-modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+/* 24. 弹窗 */
+.fhy-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
 .fhy-modal.is-show { display: flex; }
-.fhy-modal__box { width: 92%; max-width: 420px; max-height: 86vh; overflow: auto; padding: 20px; background: #fff; border-radius: 12px; }
+.fhy-modal__box { width: 92%; max-width: 460px; max-height: 86vh; overflow: auto; padding: 22px; background: #fff; border-radius: 8px; }
 .fhy-modal__title { margin-bottom: 14px; font-size: 17px; font-weight: 700; }
+
+/* 25. 页脚 */
+.fhy-footer { margin-top: 30px; padding: 24px 0; background: #fff; border-top: 1px solid #eee; text-align: center; color: #999; font-size: 12px; }
+.fhy-footer a { margin: 0 10px; }
+.fhy-footer a:hover { color: #0086f6; }
+
+/* 25.1 登录/注册表单限宽居中 */
+.fhy-page-login .fhy-form, .fhy-page-register .fhy-form {
+  max-width: 420px; margin: 10px auto 30px; padding: 28px;
+  background: #fff; border-radius: 8px; box-shadow: 0 2px 14px rgba(0,0,0,.07);
+}
+.fhy-page-login .fhy-logo, .fhy-page-register .fhy-logo { justify-content: center; margin-bottom: 10px; }
+.fhy-page-login .fhy-logo img, .fhy-page-register .fhy-logo img { width: 56px; height: 56px; }
+
+/* 26. 兼容类名：列表页等沿用的旧类（PC 宽屏适配） */
+.fhy-dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fhy-dest-card {
+  display: block; overflow: hidden; background: #fff; border-radius: 8px;
+  box-shadow: 0 1px 8px rgba(0,0,0,.05); transition: transform .3s, box-shadow .3s;
+}
+.fhy-dest-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.fhy-dest-card__pic { position: relative; height: 160px; overflow: hidden; }
+.fhy-dest-card__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.fhy-dest-card:hover .fhy-dest-card__pic img { transform: scale(1.05); }
+.fhy-dest-card__badge { position: absolute; left: 8px; top: 8px; padding: 2px 8px; background: rgba(255,119,0,.92); color: #fff; border-radius: 4px; font-size: 11px; }
+.fhy-dest-card__body { padding: 11px 12px 13px; }
+.fhy-dest-card__name { font-size: 14px; font-weight: 600; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fhy-dest-card__meta { margin-top: 5px; font-size: 11px; color: #999; }
+.fhy-dest-card__meta em { font-style: normal; color: #f60; }
+.fhy-dest-card__price { margin-top: 8px; font-size: 12px; color: #ff7700; }
+.fhy-dest-card__price b { font-size: 18px; }
+/* 订单页卡片 */
+.fhy-order-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.fhy-order-tabs a { padding: 8px 20px; border-radius: 5px; background: #fff; color: #666; font-size: 14px; }
+.fhy-order-tabs a.is-active { background: #0086f6; color: #fff; }
+.fhy-order-card { background: #fff; border-radius: 8px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.fhy-order-card__head { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #f2f2f2; font-size: 12px; color: #888; }
+.fhy-order-card__status { color: #ff7700; font-weight: 600; }
+.fhy-order-card__status.is-done { color: #999; }
+.fhy-order-card__body { display: flex; padding: 14px 16px; gap: 14px; }
+.fhy-order-card__pic { width: 92px; height: 92px; border-radius: 6px; object-fit: cover; flex: none; }
+.fhy-order-card__info { flex: 1; }
+.fhy-order-card__name { font-size: 15px; font-weight: 600; }
+.fhy-order-card__sub { margin-top: 4px; font-size: 12px; color: #999; }
+.fhy-order-card__foot { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #f2f2f2; }
+.fhy-order-card__foot span:first-child { flex: 1; font-size: 12px; color: #999; }
+.fhy-order-card__foot b { font-size: 18px; color: #ff7700; }
+/* 内页通用标题条 */
+.fhy-page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.fhy-page-head h1 { font-size: 22px; }
+.fhy-page-head a { color: #0086f6; font-size: 13px; }
+
+/* ==========================================================================
+   响应式适配：窄屏（考试大纲要求，避免扣 1 分）
+   ========================================================================== */
+@media (max-width: 900px) {
+  .fhy-home-grid, .fhy-detail-wrap { grid-template-columns: 1fr; }
+  .fhy-sidenav { display: none; }
+  .fhy-main { margin-left: 0; }
+  .fhy-card-grid, .fhy-dest-grid { grid-template-columns: repeat(2, 1fr); }
+  .fhy-booking__body { grid-template-columns: repeat(2, 1fr); }
+  .fhy-topnav { gap: 10px; font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .fhy-topbar__inner { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 10px; }
+  .fhy-topsearch { flex: 1 1 100%; order: 3; }
+  .fhy-topnav { gap: 8px; }
+  .fhy-card-grid, .fhy-dest-grid { grid-template-columns: 1fr; }
+  .fhy-booking__body { grid-template-columns: 1fr; }
+  .fhy-adbar { grid-template-columns: 1fr; }
+  .fhy-detail__pic { height: 220px; }
+  .fhy-profile-stats { gap: 16px; }
+  .fhy-list-item__pic { width: 84px; height: 68px; }
+  .fhy-charts { grid-template-columns: 1fr; }
+  .fhy-admin__stats { grid-template-columns: repeat(2, 1fr); }
+}

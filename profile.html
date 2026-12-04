@@ -9,8 +9,32 @@
   <link rel="stylesheet" href="css/fhy.css">
 </head>
 <body>
-  <div class="fhy-phone fhy-page">
-    <header class="fhy-hero" style="border-radius:0">
+<!-- 顶部通栏导航 -->
+<header class="fhy-topbar">
+  <div class="fhy-topbar__inner">
+    <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+    <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+    <nav class="fhy-topnav">
+      <a class="fhy-topnav__login" href="login.html">登录</a>
+      <a class="fhy-topnav__reg" href="register.html">注册</a>
+      <a href="orders.html">我的订单 ▾</a><a href="#">联系客服</a>
+      <a href="profile.html">☺</a><a href="profile.html">♡</a>
+    </nav>
+  </div>
+</header>
+<aside class="fhy-sidenav">
+  <a href="index.html" title="首页"><img src="images/hotel.png" alt="首页"></a>
+  <a href="list.html" class="is-active" title="旅游"><img src="images/trip.png" alt="旅游"></a>
+  <a href="list.html" title="机票"><img src="images/flight.png" alt="机票"></a>
+  <a href="orders.html" title="订单"><img src="images/ticket.png" alt="订单"></a>
+  <a href="ai.html" title="AI"><img src="images/insure.png" alt="AI"></a>
+  <a href="admin.html" title="后台"><img src="images/car.png" alt="后台"></a>
+</aside>
+<div class="fhy-main"><div class="fhy-container">
+
+  <div class="fhy-page-head"><h1>个人中心</h1><a href="index.html">‹ 返回首页</a></div>
+
+<header class="fhy-hero" style="border-radius:0">
       <div class="fhy-hero__top"><span style="font-size:16px;font-weight:600">我的携程</span>
         <a href="login.html" id="fhy-login-link" style="font-size:12px">登录 / 注册</a></div>
       <div style="display:flex;align-items:center;margin-top:16px">
@@ -49,11 +73,29 @@
     <section class="fhy-sec" style="padding-bottom:20px">
       <button class="fhy-btn fhy-btn--ghost" id="fhy-logout">退出登录</button>
     </section>
-  </div>
+
+  
+  <footer class="fhy-footer">
+    <a href="index.html">首页</a><a href="list.html">旅游</a><a href="ai.html">AI顾问</a>
+    <a href="orders.html">订单</a><a href="admin.html">后台管理</a>
+    <p style="margin-top:8px">姓名：樊宏宇　学号：24001010618　《高级网页设计I》三级项目</p>
+  </footer>
+</div></div>
 
   <script src="data/local-data.js"></script>
   <script src="js/fhy-common.js"></script>
   <script>
+
+  // 顶部搜索框
+  (function(){
+    var f = document.getElementById('fhy-topsearch');
+    if (f) f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var kw = document.getElementById('fhy-topkw').value.trim();
+      location.href = kw ? 'search.html?kw=' + encodeURIComponent(kw) : 'search.html';
+    });
+  })();
+
     async function fhyLoadProfile() {
       if (!fhyIsLogin()) {
         document.getElementById('fhy-order-list').innerHTML = '<p class="fhy-empty">登录后查看订单</p>';
@@ -96,7 +138,7 @@
       fhyRemoveToken(); localStorage.removeItem('fhy_favs');
       fhyToast('已退出登录'); setTimeout(() => location.href = 'login.html', 600);
     });
-    (function fhyInit() { fhyRenderTabbar('mine'); fhyLoadProfile(); })();
+    (function fhyInit() { fhyLoadProfile(); })();
   </script>
 </body>
 </html>

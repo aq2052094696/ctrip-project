@@ -9,6 +9,18 @@
   <link rel="stylesheet" href="css/fhy.css">
 </head>
 <body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+      <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+      <nav class="fhy-topnav"><a href="index.html">返回前台</a><a href="orders.html">订单</a><a href="profile.html">个人中心</a></nav>
+    </div></header>
+    <aside class="fhy-sidenav">
+      <a href="index.html" title="首页"><img src="images/hotel.png" alt="首页"></a>
+      <a href="list.html" title="旅游"><img src="images/trip.png" alt="旅游"></a>
+      <a href="orders.html" title="订单"><img src="images/ticket.png" alt="订单"></a>
+      <a href="ai.html" title="AI"><img src="images/insure.png" alt="AI"></a>
+      <a href="admin.html" class="is-active" title="后台"><img src="images/car.png" alt="后台"></a>
+    </aside>
+    <div class="fhy-main">
   <!-- 未登录拦截层 -->
   <div id="fhy-gate" class="fhy-modal is-show">
     <div class="fhy-modal__box" style="max-width:360px">
@@ -113,6 +125,7 @@
     </div>
   </div>
 
+  </div>
   <script src="data/local-data.js"></script>
   <script src="js/fhy-common.js"></script>
   <script>
