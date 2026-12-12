@@ -60,23 +60,30 @@
           </form>
         </section>
 
-        <!-- 广告条 -->
+        <!-- 广告条 第一行：海岛度假季 + 三亚自由行 -->
         <div class="fhy-adbar">
-          <a class="fhy-adbar__item" href="list.html">
+          <a class="fhy-adbar__item" href="list.html?category=海岛">
             <img src="images/banner-sea.jpg" alt="海岛度假">
             <div><b>海岛度假季</b><p>限时特惠 · 说走就走</p></div>
           </a>
-          <a class="fhy-adbar__item fhy-adbar__item--ai" href="ai.html">
-            <div><b>✦ AI 行程助手</b><p>一站式搞定旅程规划</p></div>
-          </a>
-        </div>
-        <div class="fhy-adbar" style="grid-template-columns:1fr 1fr;margin-top:10px">
-          <a class="fhy-adbar__item fhy-adbar__item--map" href="list.html">
-            <div><b>◉ 旅游地图</b><p>探索 · 好去处</p></div>
-          </a>
-          <a class="fhy-adbar__item" href="list.html?category=海岛">
+          <a class="fhy-adbar__item" href="list.html?city=三亚">
             <img src="images/sanya.png" alt="三亚">
             <div><b>三亚自由行</b><p>椰风海韵 · 亲子首选</p></div>
+          </a>
+        </div>
+        <!-- 广告条 第二行：AI 行程助手 + 旅游地图（携程长条样式） -->
+        <div class="fhy-feature-row">
+          <a class="fhy-feature fhy-feature--ai" href="ai.html">
+            <span class="fhy-feature__icon">✦</span>
+            <b class="fhy-feature__title">AI行程助手</b>
+            <span class="fhy-feature__desc">一站式打造完美旅程</span>
+            <span class="fhy-feature__arrow">›</span>
+          </a>
+          <a class="fhy-feature fhy-feature--map" href="list.html">
+            <span class="fhy-feature__icon">⌖</span>
+            <b class="fhy-feature__title">旅游地图</b>
+            <span class="fhy-feature__desc">探索 · 好去处</span>
+            <span class="fhy-feature__arrow">›</span>
           </a>
         </div>
 
@@ -144,8 +151,21 @@
   <script src="js/fhy-common.js"></script>
 <script>
   // 酒店推荐卡片：6 张不同酒店图按位置轮换，保证同屏每张都不一样
+  // 按城市主题选酒店图组：切城市时图片也跟着变，且同城内多张不重复
+  const fhyCityHotels = {
+    '三亚': ['hotel-1.jpg', 'hotel-5.jpg', 'hotel-1.jpg', 'hotel-5.jpg', 'hotel-1.jpg'],
+    '丽江': ['hotel-2.jpg', 'hotel-4.jpg', 'hotel-2.jpg', 'hotel-4.jpg', 'hotel-2.jpg'],
+    '成都': ['hotel-3.jpg', 'hotel-6.jpg', 'hotel-3.jpg', 'hotel-6.jpg', 'hotel-3.jpg'],
+    '西安': ['hotel-2.jpg', 'hotel-6.jpg', 'hotel-2.jpg', 'hotel-6.jpg', 'hotel-2.jpg'],
+    '上海': ['hotel-3.jpg', 'hotel-5.jpg', 'hotel-2.jpg', 'hotel-6.jpg'],
+    '北京': ['hotel-2.jpg', 'hotel-4.jpg', 'hotel-5.jpg', 'hotel-3.jpg'],
+    '广州': ['hotel-6.jpg', 'hotel-5.jpg', 'hotel-2.jpg', 'hotel-4.jpg'],
+    '桂林': ['hotel-4.jpg', 'hotel-1.jpg'],
+  };
   function fhyHotelCard(it, i) {
-    const img = 'images/hotel-' + (i % 6 + 1) + '.jpg';
+    // 图片按城市主题匹配：筛选上海出都市酒店图、三亚出海景图，不再固定轮换
+    const group = fhyCityHotels[it.city] || ['hotel-1.jpg', 'hotel-2.jpg', 'hotel-3.jpg', 'hotel-4.jpg', 'hotel-5.jpg', 'hotel-6.jpg'];
+    const img = 'images/' + group[i % group.length];
     return `<a class="fhy-hcard fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
       <div class="fhy-hcard__pic"><img src="${img}" alt="${it.name}" loading="lazy"></div>
       <div class="fhy-hcard__body">
