@@ -34,6 +34,11 @@
 
   <div class="fhy-page-head"><h1>搜索结果</h1><a href="index.html">‹ 返回首页</a></div>
 
+    <!-- 页内搜索框（PC） -->
+    <form id="fhy-search-form" style="display:flex;gap:8px;margin-bottom:16px;max-width:640px">
+      <input id="fhy-kw" class="fhy-form__input" style="flex:1" placeholder="搜索目的地 / 线路 / 关键词">
+      <button type="submit" class="fhy-btn fhy-btn--sm" id="fhy-search-btn" style="height:42px;width:80px">搜索</button>
+    </form>
 
     <!-- 搜索历史：本地存储 -->
     <div id="fhy-history-wrap" class="fhy-sec" style="display:none">
@@ -102,8 +107,9 @@
       const data = await fhyRequest('/api/destinations/search?kw=' + encodeURIComponent(kw));
       document.getElementById('fhy-result').innerHTML = fhyRenderResult(data.list);
     }
-    document.getElementById('fhy-search-btn').addEventListener('click', fhyDoSearch);
-    document.getElementById('fhy-kw').addEventListener('keydown', e => { if (e.key === 'Enter') fhyDoSearch(); });
+    document.getElementById('fhy-search-form').addEventListener('submit', function (e) {
+      e.preventDefault(); fhyDoSearch();
+    });
     document.getElementById('fhy-clear').addEventListener('click', () => {
       localStorage.removeItem('fhy_history'); fhyRenderHistory();
     });

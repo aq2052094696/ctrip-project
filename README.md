@@ -47,6 +47,22 @@
 共 20+ 个 RESTful 接口，统一前缀 `/api/`。完整清单与请求/响应示例见
 `24001010618-fhy-interface.md`。
 
+## 五（补充）、发布链接
+
+> ⚠️ 待本人推送到 GitHub / Gitee 公开仓库后，把地址填到下面两处（提交清单第 9 项要求）：
+
+- **Git 仓库地址**：`【待填写，例如 https://gitee.com/fhy/ctrip-project】`
+- **在线访问地址**：`【待填写，若部署到网络平台】`
+
+推送命令：
+```bash
+cd ctrip-project
+git remote add origin https://gitee.com/你的用户名/ctrip-project.git
+git push -u origin main
+```
+仓库须设为 **Public（公开）**，提交历史 ≥ 3 次（当前已有 10+ 次规范提交）。
+填好后同步写入项目报告的「发布地址」栏。
+
 ## 六、AI 使用说明
 
 本项目的 AI 使用分为两部分：

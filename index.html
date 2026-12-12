@@ -85,10 +85,12 @@
           <div class="fhy-sec__head">
             <h2 class="fhy-sec__title">酒店推荐</h2>
             <div class="fhy-city-tabs" id="fhy-city-tabs">
-              <a class="is-active" data-city="全部">上海</a>
+              <a class="is-active" data-city="全部">全部</a>
+              <a data-city="上海">上海</a>
               <a data-city="北京">北京</a>
               <a data-city="广州">广州</a>
               <a data-city="三亚">三亚</a>
+              <a data-city="桂林">桂林</a>
               <a href="list.html">更多 ›</a>
             </div>
           </div>
@@ -123,7 +125,14 @@
         <div class="fhy-side-card">
           <div class="fhy-side-card__body">
             <h4>携程商旅</h4>
-            <p style="font-size:12px;color:#999">差旅一站式服务平台</p>
+            <p style="font-size:12px;color:#999;margin-bottom:10px">企业差旅一站式服务平台</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+              <a href="list.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">订机票</a>
+              <a href="list.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">订酒店</a>
+              <a href="orders.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">订单管理</a>
+              <a href="ai.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">行程助手</a>
+            </div>
+            <a href="admin.html" class="fhy-btn fhy-btn--sm" style="justify-content:center">进入企业后台 ›</a>
           </div>
         </div>
       </aside>
@@ -142,10 +151,11 @@
 <script src="data/local-data.js"></script>
 <script src="js/fhy-common.js"></script>
 <script>
-  // 酒店推荐卡片（用真实接口数据 + 酒店配图）
+  // 酒店推荐卡片：6 张不同酒店图按位置轮换，保证同屏每张都不一样
   function fhyHotelCard(it, i) {
+    const img = 'images/hotel-' + (i % 6 + 1) + '.jpg';
     return `<a class="fhy-hcard fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
-      <div class="fhy-hcard__pic"><img src="images/hotel-room.jpg" alt="${it.name}" loading="lazy"></div>
+      <div class="fhy-hcard__pic"><img src="${img}" alt="${it.name}" loading="lazy"></div>
       <div class="fhy-hcard__body">
         <p class="fhy-hcard__name">${it.name}</p>
         <p class="fhy-hcard__meta">${it.city} · <em>★ ${it.rating}</em> · ${it.sales} 条点评</p>
@@ -186,18 +196,21 @@
     e.preventDefault();
     location.href = 'search.html?kw=' + encodeURIComponent(document.getElementById('fhy-city').value.trim());
   });
-  // 城市 tab 筛选
+  // 城市 tab 筛选：直接取本地全量数据（34 条，含上海/北京/广州/桂林），按城市过滤
+  function fhyGetAllDests() {
+    return (window.FHY_LOCAL_DATA || {}).dests || [];
+  }
   document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(a => {
     a.addEventListener('click', () => {
       document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(x => x.classList.remove('is-active'));
       a.classList.add('is-active');
       const city = a.dataset.city;
-      fhyRequest('/api/destinations/list?page=1&size=6').then(data => {
-        let list = data.list;
-        if (city !== '全部') list = list.filter(x => x.city === city);
-        if (!list.length) list = data.list.slice(0, 6);
-        document.getElementById('fhy-hotel-list').innerHTML = list.map(fhyHotelCard).join('');
-      });
+      const pool = fhyGetAllDests();
+      let list = city === '全部'
+        ? pool.slice().sort((x, y) => y.sales - x.sales)
+        : pool.filter(x => x.city === city);
+      document.getElementById('fhy-hotel-list').innerHTML =
+        (list.length ? list.slice(0, 6) : pool.slice(0, 6)).map(fhyHotelCard).join('');
     });
   });
 
