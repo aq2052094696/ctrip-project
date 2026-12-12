@@ -48,21 +48,43 @@ button { cursor: pointer; }
 .fhy-topnav__login { color: #0086f6; }
 .fhy-topnav__reg { color: #ff7700; }
 
-/* 3. 左侧固定图标栏 */
+/* 3. 左侧固定带文字导航（携程风格） */
 .fhy-sidenav {
   position: fixed; left: 0; top: 66px; bottom: 0; z-index: 15;
-  width: 48px; background: #fff; border-right: 1px solid #eee;
-  padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 184px; background: #fff; border-right: 1px solid #eee;
+  padding: 6px 0 20px; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; align-items: stretch; gap: 1px;
+}
+.fhy-sidenav::-webkit-scrollbar { width: 0; }
+.fhy-sidenav__burger {
+  height: 36px; display: flex; align-items: center; padding: 0 18px;
+  font-size: 18px; color: #666; margin-bottom: 4px;
 }
 .fhy-sidenav a {
-  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-  border-radius: 8px; color: #0086f6; font-size: 16px; transition: background .2s;
+  position: relative; display: flex; align-items: center; gap: 10px;
+  height: 38px; padding: 0 16px; margin: 0 10px; border-radius: 20px;
+  color: #555; font-size: 13px; white-space: nowrap; transition: background .2s, color .2s;
 }
-.fhy-sidenav a:hover, .fhy-sidenav a.is-active { background: #eaf4ff; }
-.fhy-sidenav a img { width: 22px; height: 22px; object-fit: contain; }
+.fhy-sidenav a:hover { background: #f4f8ff; color: #0086f6; }
+.fhy-sidenav a.is-active { background: #0086f6; color: #fff; font-weight: 600; }
+.fhy-sidenav a img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.fhy-sidenav a.fhy-sidenav__sep { margin-top: 14px; }
+.fhy-sidenav a.fhy-sidenav__sep::before {
+  content: ""; position: absolute; top: -8px; left: 10px; right: 10px; height: 1px; background: #eee;
+}
+.fhy-sidenav__badge {
+  position: absolute; right: 12px; top: 2px; padding: 0 5px; border-radius: 8px;
+  background: #ff5b5b; color: #fff; font-size: 9px; line-height: 14px;
+}
+.fhy-sidenav__arrow {
+  position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 48px; border-radius: 0 24px 24px 0;
+  background: #f0f2f5; color: #999; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
 
-/* 4. 主体区（左侧留出图标栏） */
-.fhy-main { margin-left: 48px; padding: 18px 0 40px; min-height: calc(100vh - 66px); }
+/* 4. 主体区（左侧留出带文字导航） */
+.fhy-main { margin-left: 184px; padding: 18px 0 40px; min-height: calc(100vh - 66px); }
 
 /* 5. 通用区块 */
 .fhy-sec { margin-bottom: 18px; }
@@ -108,9 +130,21 @@ button { cursor: pointer; }
 .fhy-adbar__item div { position: relative; z-index: 1; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
 .fhy-adbar__item b { font-size: 17px; }
 .fhy-adbar__item p { font-size: 12px; margin-top: 4px; }
-.fhy-adbar__item--ai { background: linear-gradient(120deg, #eef3ff, #dfeaff); color: #2b5bd0; }
-.fhy-adbar__item--map { background: linear-gradient(120deg, #fff3e8, #ffe3c2); color: #c96a00; }
-.fhy-adbar__item--ai div, .fhy-adbar__item--map div { text-shadow: none; }
+.fhy-adbar__item--ai {
+  background: linear-gradient(120deg, #4a7cf6 0%, #6aa8ff 100%); color: #fff;
+}
+.fhy-adbar__item--map {
+  background: linear-gradient(120deg, #ff9a3c 0%, #ffc46b 100%); color: #fff;
+}
+.fhy-adbar__item--ai div, .fhy-adbar__item--map div { text-shadow: 0 1px 4px rgba(0,0,0,.25); }
+/* 装饰大图标（右下角半透明） */
+.fhy-adbar__item--ai::after, .fhy-adbar__item--map::after {
+  position: absolute; right: 14px; bottom: -16px; z-index: 0;
+  font-size: 82px; line-height: 1; opacity: .22;
+}
+.fhy-adbar__item--ai::after { content: "✦"; }
+.fhy-adbar__item--map::after { content: "◉"; }
+.fhy-adbar__item--ai b, .fhy-adbar__item--map b { text-shadow: 0 1px 5px rgba(0,0,0,.3); }
 
 /* 9. 酒店/目的地卡片网格（PC 三列） */
 .fhy-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -144,6 +178,61 @@ button { cursor: pointer; }
 .fhy-side-card__body { padding: 14px; }
 .fhy-side-card__body h4 { font-size: 14px; margin-bottom: 8px; }
 .fhy-side-card__body img { width: 100%; border-radius: 6px; }
+
+/* 11.1 右侧：桂林山水大图卡（携程风格，叠加酒店小卡片） */
+.fhy-guilin {
+  position: relative; border-radius: 8px; overflow: hidden; margin-bottom: 14px;
+  height: 470px; box-shadow: 0 2px 14px rgba(0,0,0,.1);
+}
+.fhy-guilin > img { width: 100%; height: 100%; object-fit: cover; }
+.fhy-guilin__title {
+  position: absolute; left: 14px; top: 14px; z-index: 2; color: #fff;
+  font-size: 15px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.7);
+}
+.fhy-guilin__dots {
+  position: absolute; left: 14px; top: 44px; z-index: 2; display: flex; gap: 5px;
+}
+.fhy-guilin__dots i {
+  width: 12px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.6);
+}
+.fhy-guilin__dots i:first-child { background: #fff; width: 18px; }
+/* 右上叠加的酒店小卡片 */
+.fhy-guilin__hotels {
+  position: absolute; right: 10px; top: 12px; z-index: 2;
+  display: flex; flex-direction: column; gap: 6px; width: 150px;
+}
+.fhy-minihotel {
+  display: flex; gap: 6px; align-items: center; padding: 5px;
+  background: rgba(255,255,255,.92); border-radius: 5px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.15);
+}
+.fhy-minihotel img { width: 38px; height: 38px; border-radius: 4px; object-fit: cover; flex: none; }
+.fhy-minihotel div { min-width: 0; }
+.fhy-minihotel b { display: block; font-size: 10px; color: #333; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fhy-minihotel span { font-size: 10px; color: #ff7700; }
+/* 底部榜单按钮 */
+.fhy-guilin__rank {
+  position: absolute; left: 14px; bottom: 16px; z-index: 2;
+  padding: 7px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px;
+  background: rgba(0,0,0,.28); color: #fff; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.fhy-guilin__rank:hover { background: rgba(0,134,246,.85); }
+.fhy-guilin__rank small { display: block; font-size: 9px; opacity: .85; }
+/* 商旅蓝色卡 */
+.fhy-bizcard {
+  border-radius: 8px; overflow: hidden; padding: 16px;
+  background: linear-gradient(120deg, #0a7ff0, #45b0ff); color: #fff;
+  box-shadow: 0 2px 12px rgba(10,127,240,.25);
+}
+.fhy-bizcard b { font-size: 16px; }
+.fhy-bizcard p { margin-top: 4px; font-size: 11px; opacity: .9; }
+.fhy-bizcard__links { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.fhy-bizcard__links a {
+  padding: 5px 10px; border: 1px solid rgba(255,255,255,.7); border-radius: 14px;
+  font-size: 11px; color: #fff;
+}
+.fhy-bizcard__links a:hover { background: rgba(255,255,255,.2); }
 
 /* 12. 分类 tab（列表页） */
 .fhy-tabs { display: flex; gap: 22px; padding: 12px 0; background: #fff; border-bottom: 1px solid #eee; overflow-x: auto; white-space: nowrap; }

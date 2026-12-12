@@ -107,32 +107,23 @@
         </section>
       </div>
 
-      <!-- ============ 右侧栏 ============ -->
+      <!-- ============ 右侧栏：桂林山水大图 + 叠加酒店卡（携程风格） ============ -->
       <aside>
-        <div class="fhy-side-card">
-          <div class="fhy-side-card__pic">
-            <img src="images/guilin.jpg" alt="桂林山水">
-            <h3>桂林必住酒店攻略</h3>
-            <p>山水甲天下 · 入住画中</p>
-          </div>
+        <div class="fhy-guilin">
+          <img src="images/guilin.jpg" alt="桂林山水">
+          <div class="fhy-guilin__title">桂林必住酒店攻略</div>
+          <div class="fhy-guilin__dots"><i></i><i></i><i></i></div>
+          <div class="fhy-guilin__hotels" id="fhy-guilin-hotels"></div>
+          <a class="fhy-guilin__rank" href="list.html">
+            <span>✦ 携程榜单<small>解决旅行选择困难症</small></span>
+          </a>
         </div>
-        <div class="fhy-side-card">
-          <div class="fhy-side-card__body">
-            <h4>携程榜单</h4>
-            <img src="images/banner-sea.jpg" alt="榜单">
-          </div>
-        </div>
-        <div class="fhy-side-card">
-          <div class="fhy-side-card__body">
-            <h4>携程商旅</h4>
-            <p style="font-size:12px;color:#999;margin-bottom:10px">企业差旅一站式服务平台</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-              <a href="list.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">订机票</a>
-              <a href="list.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">订酒店</a>
-              <a href="orders.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">订单管理</a>
-              <a href="ai.html" class="fhy-btn fhy-btn--ghost fhy-btn--sm" style="justify-content:center">行程助手</a>
-            </div>
-            <a href="admin.html" class="fhy-btn fhy-btn--sm" style="justify-content:center">进入企业后台 ›</a>
+        <div class="fhy-bizcard">
+          <b>携程商旅</b>
+          <p>帮助企业降低差旅成本，让员工出差更省心</p>
+          <div class="fhy-bizcard__links">
+            <a href="list.html">订机票</a><a href="list.html">订酒店</a>
+            <a href="orders.html">订单管理</a><a href="admin.html">企业后台</a>
           </div>
         </div>
       </aside>
@@ -149,7 +140,8 @@
 </div>
 
 <script src="data/local-data.js"></script>
-<script src="js/fhy-common.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+  <script src="js/fhy-common.js"></script>
 <script>
   // 酒店推荐卡片：6 张不同酒店图按位置轮换，保证同屏每张都不一样
   function fhyHotelCard(it, i) {
@@ -179,6 +171,13 @@
       const data = await fhyRequest('/api/home');
       document.getElementById('fhy-hotel-list').innerHTML = data.hot.slice(0, 6).map(fhyHotelCard).join('');
       document.getElementById('fhy-dest-list').innerHTML = data.recommend.slice(0, 6).map(fhyDestCard).join('');
+      // 桂林大图上叠加的酒店小卡片（携程风格）
+      const mini = data.hot.slice(0, 3).map((it, i) => `
+        <a class="fhy-minihotel" href="detail.html?id=${it.id}">
+          <img src="images/hotel-${i + 1}.jpg" alt="${it.city}">
+          <div><b>${it.city}·${it.days || '精选'}</b><span>★${it.rating} ¥${it.price}起</span></div>
+        </a>`).join('');
+      document.getElementById('fhy-guilin-hotels').innerHTML = mini;
     } catch (e) {
       document.getElementById('fhy-hotel-list').innerHTML = '<p class="fhy-empty">数据加载失败</p>';
     }
