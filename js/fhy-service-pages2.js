@@ -93,13 +93,22 @@
   // ============ 礼品卡 ============
   P.gift = function () {
     return `<div class="svc-gift">
-      <a class="svc-banner"><img src="images/svc-gift-banner.jpg" alt="预购礼品卡 乐享增值大礼包"><div class="svc-banner__txt"><p>预购礼品卡</p><h2>乐享增值大礼包</h2></div></a>
+      <div class="svc-gift__top">
+        <a class="svc-gift__banner"><img src="images/svc-gift-banner.jpg" alt="预购礼品卡 乐享增值大礼包"><div class="svc-banner__txt"><p>预购礼品卡</p><h2>乐享增值大礼包</h2></div></a>
+        <div class="svc-gift__balance"><span>账户余额 ⓘ</span><b>¥ 0.00 ›</b><button>立即充值</button><a>⊕ 领用礼品卡　⌕ 查询卡面额</a></div>
+      </div>
+      <div class="svc-gift__notice">携程礼品卡说明：实体卡订单发货调整通知　<span style="float:right">✕</span></div>
       <div class="svc-gift__tabs"><a class="is-active">🔥 热销榜</a><a>实体经典</a><a>联名主题</a><a>商务答谢</a><a>生日庆贺</a><a>感恩答谢</a><a>邮件赠礼</a></div>
-      <div class="svc-gift__hot"><div class="svc-gift__hotleft"><b>HOT热销榜</b><small>巨划算 ·  Brother推荐</small><div class="svc-gift__trophy">🏆</div></div>
-        ${[['01','金羊报喜（实体卡）'],['02','2027新年（实体卡）'],['03','携手信使（电子卡）'],['','生日蛋糕（电子卡）']].map(x => `<a class="svc-gift-card"><div class="svc-gift-card__img"><span>${x[0]}</span>🎁</div><small>${x[1]}</small></a>`).join('')}
+      <div class="svc-gift__hot"><div class="svc-gift__hotleft"><b>HOT热销榜</b><small>巨划算 · Brother推荐</small><div class="svc-gift__trophy">🏆</div></div>
+        ${[
+          ['01','gift-card-1.jpg','金羊报喜（实体卡）'],
+          ['02','gift-card-2.jpg','2027新年（实体卡）'],
+          ['03','gift-card-3.jpg','携手信使（电子卡）'],
+          ['04','gift-card-4.jpg','生日蛋糕（电子卡）'],
+        ].map(x => `<a class="svc-gift-card"><div class="svc-gift-card__img"><span>${x[0]}</span><img src="images/${x[1]}" alt="${x[2]}"></div><small>${x[2]}</small></a>`).join('')}
       </div>
       <h3 class="svc-gift__secttl">福礼礼品卡 <a style="float:right;font-size:12px;color:#0086f6">查看更多 ›</a></h3>
-      <div class="svc-gift__list">${[['买5000','送120','任性游'],['买5000','送80','任性游'],['买5000','送50','任性游'],['买5000','送30','安心游']].map(x => `<div class="svc-gift__item"><b>${x[0]}</b><b>${x[1]}</b><small>${x[2]}</small><span>🎁</span></div>`).join('')}</div>
+      <div class="svc-gift__list">${[['买5000','送120','任性游'],['买5000','送80','任性游'],['买5000','送50','任性游'],['买5000','送30','安心游']].map(x => `<div class="svc-gift__item"><b>${x[0]} <em>${x[1]}</em></b><small>${x[2]}</small><span>🎁</span></div>`).join('')}</div>
     </div>` + footer();
   };
 
