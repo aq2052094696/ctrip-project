@@ -68,6 +68,9 @@ button { cursor: pointer; }
 .fhy-sidenav a:hover { background: #f4f8ff; color: #0086f6; }
 .fhy-sidenav a.is-active { background: #0086f6; color: #fff; font-weight: 600; }
 .fhy-sidenav a img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.fhy-sidenav__svg { width: 19px; height: 19px; fill: #0086f6; flex: none; }
+.fhy-sidenav a.is-active .fhy-sidenav__svg { fill: #fff; }
+.fhy-sidenav a:hover .fhy-sidenav__svg { fill: #0086f6; }
 .fhy-sidenav a.fhy-sidenav__sep { margin-top: 14px; }
 .fhy-sidenav a.fhy-sidenav__sep::before {
   content: ""; position: absolute; top: -8px; left: 10px; right: 10px; height: 1px; background: #eee;

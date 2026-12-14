@@ -114,11 +114,11 @@
         </section>
       </div>
 
-      <!-- ============ 右侧栏：桂林山水大图 + 叠加酒店卡（携程风格） ============ -->
+      <!-- ============ 右侧栏：西安钟楼大图 + 叠加酒店卡（携程风格） ============ -->
       <aside>
         <div class="fhy-guilin">
-          <img src="images/guilin.jpg" alt="桂林山水">
-          <div class="fhy-guilin__title">桂林必住酒店攻略</div>
+          <img src="images/city-xian-night.jpg" alt="西安钟楼夜景">
+          <div class="fhy-guilin__title">西安必住酒店攻略</div>
           <div class="fhy-guilin__dots"><i></i><i></i><i></i></div>
           <div class="fhy-guilin__hotels" id="fhy-guilin-hotels"></div>
           <a class="fhy-guilin__rank" href="list.html">
@@ -150,22 +150,9 @@
 <script src="js/fhy-sidenav.js"></script>
   <script src="js/fhy-common.js"></script>
 <script>
-  // 酒店推荐卡片：6 张不同酒店图按位置轮换，保证同屏每张都不一样
-  // 按城市主题选酒店图组：切城市时图片也跟着变，且同城内多张不重复
-  const fhyCityHotels = {
-    '三亚': ['hotel-1.jpg', 'hotel-5.jpg', 'hotel-1.jpg', 'hotel-5.jpg', 'hotel-1.jpg'],
-    '丽江': ['hotel-2.jpg', 'hotel-4.jpg', 'hotel-2.jpg', 'hotel-4.jpg', 'hotel-2.jpg'],
-    '成都': ['hotel-3.jpg', 'hotel-6.jpg', 'hotel-3.jpg', 'hotel-6.jpg', 'hotel-3.jpg'],
-    '西安': ['hotel-2.jpg', 'hotel-6.jpg', 'hotel-2.jpg', 'hotel-6.jpg', 'hotel-2.jpg'],
-    '上海': ['hotel-3.jpg', 'hotel-5.jpg', 'hotel-2.jpg', 'hotel-6.jpg'],
-    '北京': ['hotel-2.jpg', 'hotel-4.jpg', 'hotel-5.jpg', 'hotel-3.jpg'],
-    '广州': ['hotel-6.jpg', 'hotel-5.jpg', 'hotel-2.jpg', 'hotel-4.jpg'],
-    '桂林': ['hotel-4.jpg', 'hotel-1.jpg'],
-  };
+  // 图片直接取线路数据里的城市地标图，与文字严格对应（上海外滩=上海夜景图，绝不乱配）
   function fhyHotelCard(it, i) {
-    // 图片按城市主题匹配：筛选上海出都市酒店图、三亚出海景图，不再固定轮换
-    const group = fhyCityHotels[it.city] || ['hotel-1.jpg', 'hotel-2.jpg', 'hotel-3.jpg', 'hotel-4.jpg', 'hotel-5.jpg', 'hotel-6.jpg'];
-    const img = 'images/' + group[i % group.length];
+    const img = fhyImg(it.image);
     return `<a class="fhy-hcard fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
       <div class="fhy-hcard__pic"><img src="${img}" alt="${it.name}" loading="lazy"></div>
       <div class="fhy-hcard__body">
@@ -191,11 +178,16 @@
       const data = await fhyRequest('/api/home');
       document.getElementById('fhy-hotel-list').innerHTML = data.hot.slice(0, 6).map(fhyHotelCard).join('');
       document.getElementById('fhy-dest-list').innerHTML = data.recommend.slice(0, 6).map(fhyDestCard).join('');
-      // 桂林大图上叠加的酒店小卡片（携程风格）
-      const mini = data.hot.slice(0, 3).map((it, i) => `
-        <a class="fhy-minihotel" href="detail.html?id=${it.id}">
-          <img src="images/hotel-${i + 1}.jpg" alt="${it.city}">
-          <div><b>${it.city}·${it.days || '精选'}</b><span>★${it.rating} ¥${it.price}起</span></div>
+      // 西安钟楼大图上叠加的西安酒店小卡片（携程风格）
+      const fhyXianHotels = [
+        { name: '西安W酒店', price: 1385, img: 'hotel-3.jpg', rating: 4.9 },
+        { name: '西安索菲特传奇', price: 1575, img: 'hotel-6.jpg', rating: 4.9 },
+        { name: '西安华清宫酒店', price: 695, img: 'hotel-2.jpg', rating: 4.7 },
+      ];
+      const mini = fhyXianHotels.map(h => `
+        <a class="fhy-minihotel" href="list.html?city=西安">
+          <img src="images/${h.img}" alt="${h.name}">
+          <div><b>${h.name}</b><span>★${h.rating} ¥${h.price}起</span></div>
         </a>`).join('');
       document.getElementById('fhy-guilin-hotels').innerHTML = mini;
     } catch (e) {
