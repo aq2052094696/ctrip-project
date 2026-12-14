@@ -128,15 +128,19 @@
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
     if (token) headers['Authorization'] = 'Bearer ' + token;
     let json;
+    // 双击打开（file://）时把相对接口地址指向本机后端：后端开着 → 真实大模型；
+    // 没开 → fetch 失败自动降级到本地副本，功能始终可运行。
+    // 注意：fetch 目标必须是 http 绝对地址，否则 file:// 下会被解析成 file:///D:/api/... 触发 CORS。
+    const reqUrl = location.protocol === 'file:' ? 'http://localhost:3000' + url : url;
     try {
-      const res = await fetch(url, {
+      const res = await fetch(reqUrl, {
         method: options.method || 'GET',
         headers,
         body: options.body ? JSON.stringify(options.body) : undefined,
       });
       json = await res.json();
     } catch (e) {
-      // 后端没启动 / file:// 打开 → 自动降级到本地数据，页面照常显示
+      // 后端没启动 / 跨域被拦 → 降级到本地数据，页面照常显示
       json = fhyLocalFallback(url, options);
     }
     if (json.code === 401) {           // 统一鉴权拦截

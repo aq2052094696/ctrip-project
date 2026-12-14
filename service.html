@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 携程旅行 · 三级项目 · 通用服务页（机票/火车票/门票/用车等，按 type 参数渲染不同功能）
+<!-- 携程旅行 · 三级项目 · 14 个服务页统一外壳（按 type 渲染仿携程原图）
      姓名：樊宏宇   学号：24001010618   时间：2026-12 -->
 <html lang="zh-CN">
 <head>
@@ -7,97 +7,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>携程旅行 · 服务 - 24001010618 樊宏宇</title>
   <link rel="stylesheet" href="css/fhy.css">
-  <style>
-    .fhy-service-hero{background:linear-gradient(120deg,#0a7ff0,#45b0ff);color:#fff;border-radius:8px;padding:22px 26px;margin-bottom:18px}
-    .fhy-service-hero h1{font-size:24px}
-    .fhy-service-hero p{margin-top:6px;font-size:13px;opacity:.9}
-    .fhy-service-form{background:#fff;border-radius:8px;padding:22px 26px;box-shadow:0 1px 8px rgba(0,0,0,.05);margin-bottom:18px}
-    .fhy-service-form__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
-    .fhy-service-form label{display:block;font-size:12px;color:#666;margin-bottom:5px}
-    .fhy-service-form input,.fhy-service-form select{width:100%;height:40px;padding:0 10px;border:1px solid #dfe3e8;border-radius:5px;font-size:13px}
-    .fhy-service-tips{display:flex;gap:18px;margin-top:16px;font-size:12px;color:#888}
-    .fhy-feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    .fhy-feature-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.05);transition:transform .3s}
-    .fhy-feature-card:hover{transform:translateY(-3px)}
-    .fhy-feature-card img{width:100%;height:130px;object-fit:cover}
-    .fhy-feature-card div{padding:10px}
-    .fhy-feature-card b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .fhy-feature-card span{font-size:12px;color:#ff7700}
-    @media(max-width:900px){.fhy-service-form__grid,.fhy-feature-grid{grid-template-columns:repeat(2,1fr)}}
-  </style>
+  <link rel="stylesheet" href="css/fhy-service.css">
 </head>
 <body>
 <header class="fhy-topbar"><div class="fhy-topbar__inner">
   <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
   <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
-  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="#">联系客服</a><a href="profile.html">☺</a><a href="profile.html">♡</a></nav>
 </div></header>
 <aside class="fhy-sidenav"></aside>
-<div class="fhy-main"><div class="fhy-container">
-  <section class="fhy-service-hero">
-    <h1 id="fhy-svc-title">服务</h1>
-    <p id="fhy-svc-sub">携程旅行 · 一站式服务</p>
-  </section>
-  <form class="fhy-service-form" id="fhy-svc-form">
-    <div class="fhy-service-form__grid" id="fhy-svc-fields"></div>
-    <div class="fhy-service-tips" id="fhy-svc-tips"></div>
-  </form>
-  <section class="fhy-sec">
-    <div class="fhy-sec__head"><h2 class="fhy-sec__title" id="fhy-svc-list-title">热门推荐</h2>
-      <a class="fhy-sec__more" href="list.html">查看全部 ›</a></div>
-    <div class="fhy-feature-grid" id="fhy-svc-list"></div>
-  </section>
-  <footer class="fhy-footer">
-    <a href="index.html">首页</a><a href="list.html">旅游</a><a href="ai.html">AI顾问</a>
-    <p style="margin-top:8px">姓名：樊宏宇　学号：24001010618　《高级网页设计I》三级项目</p>
-  </footer>
-</div></div>
+<div class="fhy-main"><div class="fhy-container" id="fhy-svc-root"></div></div>
 
 <script src="data/local-data.js"></script>
 <script src="js/fhy-sidenav.js"></script>
 <script src="js/fhy-common.js"></script>
+<script src="js/fhy-service-pages.js"></script>
+<script src="js/fhy-service-pages2.js"></script>
 <script>
-  // 各服务的配置：标题、表单字段、提示、推荐过滤
-  const fhyServices = {
-    flight:  { title:'机票', sub:'国内外机票预订 · 特价航班查询', icon:'flight.png', fields:[['出发城市','上海'],['到达城市','北京'],['出发日期','12月20日'],['返程日期','12月25日']], tips:['含税价','可退改','在线选座'], list:'全部' },
-    train:   { title:'火车票', sub:'高铁动车火车票 · 12306直连', icon:'train.png', fields:[['出发地','上海虹桥'],['目的地','北京南'],['出发日期','12月20日'],['席别','二等座']], tips:['官方直连','免费退改','接送站'], list:'全部' },
-    ticket:  { title:'门票·活动', sub:'景点门票 · 演出活动 · 一日游', icon:'ticket.png', fields:[['城市','北京'],['景点/活动','全部景点'],['游玩日期','12月20日'],['门票数量','2张']], tips:['随买随用','无需排队','电子票'], list:'全部' },
-    bus:     { title:'汽车·船票', sub:'长途汽车票 · 轮渡船票预订', icon:'bus.png', fields:[['出发城市','上海'],['到达城市','杭州'],['出发日期','12月20日'],['人数','1人']], tips:['在线购票','实名乘车','可改签'], list:'全部' },
-    car:     { title:'用车', sub:'接送机 · 打车 · 租车自驾', icon:'car.png', fields:[['用车城市','上海'],['用车类型','接送机'],['用车时间','12月20日 09:00'],['车型','舒适型']], tips:['机场接送','按时到达','专业司机'], list:'全部' },
-    guide:   { title:'攻略·景点', sub:'旅行攻略 · 景点推荐 · 玩法指南', icon:'trip.png', fields:[['目的地','成都'],['景点类型','全部'],['出行天数','3天'],['出行偏好','休闲']], tips:['真实游记','达人推荐','本地玩法'], list:'全部' },
-    map:     { title:'旅游地图', sub:'探索好去处 · 发现周边景点', icon:'visa.png', fields:[['当前城市','上海'],['周边范围','50公里'],['景点类型','自然风光'],['排序','距离最近']], tips:['地图导览','周边推荐','路线规划'], list:'山水' },
-    shop:    { title:'全球购', sub:'海外购物 · 免税店 · 全球好物', icon:'cruise.png', fields:[['目的地','日本'],['商品类目','化妆品'],['购买城市','东京'],['数量','任意']], tips:['正品保障','免税优惠','跨境直邮'], list:'全部' },
-    gift:    { title:'礼品卡', sub:'携程礼品卡 · 送礼自用都划算', icon:'ticket.png', fields:[['卡面额','1000元'],['卡类型','电子礼品卡'],['购买数量','1张'],['适用场景','通用']], tips:['即买即用','全国通用','可转赠'], list:'全部' },
-    finance: { title:'携程金融', sub:'分期付款 · 信用支付 · 旅行贷款', icon:'insure.png', fields:[['服务类型','分期付款'],['分期期数','6期'],['申请额度','10000元'],['还款方式','等额本息']], tips:['低息分期','快速审批','灵活还款'], list:'全部' },
-    biz:     { title:'企业商旅', sub:'企业差旅管理 · 一站式服务', icon:'logo.png', fields:[['企业服务','差旅预订'],['出差城市','北京'],['出行日期','12月20日'],['管理方式','标准版']], tips:['降本增效','统一结算','差旅政策'], list:'全部' },
-    old:     { title:'老友会', sub:'会员专属 · 积分兑换 · 专享优惠', icon:'hotel.png', fields:[['会员等级','黄金会员'],['可用积分','5000分'],['兑换类型','酒店折扣'],['有效日期','长期']], tips:['积分兑换','会员专享','生日礼遇'], list:'全部' },
-    about:   { title:'关于携程', sub:'携程旅行 · 让旅行更简单', icon:'logo.png', fields:[['公司名称','携程旅行网'],['成立时间','1999年'],['服务范围','全球'],['总部城市','上海']], tips:['上市公司','24小时客服','安全保障'], list:'全部' },
-  };
+  // 按 URL 参数渲染对应服务页
+  var type = new URLSearchParams(location.search).get('type') || 'flight';
+  var P = window.FHY_SERVICE_PAGES || {};
+  var render = P[type] || P.flight;
+  document.getElementById('fhy-svc-root').innerHTML = render();
 
-  const type = new URLSearchParams(location.search).get('type') || 'flight';
-  const cfg = fhyServices[type] || fhyServices.flight;
-  document.getElementById('fhy-svc-title').textContent = cfg.title;
-  document.getElementById('fhy-svc-sub').textContent = cfg.sub;
-  document.getElementById('fhy-svc-fields').innerHTML = cfg.fields.map(([label,val]) => `
-    <div><label>${label}</label><input value="${val}"></div>`).join('') +
-    `<div><button type="submit" class="fhy-btn" style="height:40px">搜索</button></div>`;
-  document.getElementById('fhy-svc-tips').innerHTML = cfg.tips.map(t => `<span>✓ ${t}</span>`).join('');
-
-  // 推荐内容：按配置过滤线路，保证图片文字对应
-  const D = window.FHY_LOCAL_DATA || {};
-  let list = (D.dests || []).slice();
-  if (cfg.list !== '全部') list = list.filter(x => x.category === cfg.list);
-  document.getElementById('fhy-svc-list-title').textContent = cfg.title + '精选';
-  document.getElementById('fhy-svc-list').innerHTML = list.slice(0, 8).map(it => `
-    <a class="fhy-feature-card" href="detail.html?id=${it.id}">
-      <img src="${fhyImg(it.image)}" alt="${it.name}">
-      <div><b>${it.name}</b><span>¥${it.price} 起 · ★${it.rating}</span></div>
-    </a>`).join('');
-
-  document.getElementById('fhy-svc-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    location.href = 'list.html';
+  // 用 Canvas 绘制伪二维码（纯装饰，不需要第三方库）
+  document.querySelectorAll('canvas[data-qr]').forEach(function (c) {
+    var ctx = c.getContext('2d'), n = 22, s = c.width / n;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#111';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      // 三个定位角
+      var corner = (x < 7 && y < 7) || (x > n - 8 && y < 7) || (x < 7 && y > n - 8);
+      var on = corner ? ((x % 6 === 0 || x % 6 === 6 || y % 6 === 0 || y % 6 === 6) ||
+                         (x % 6 >= 2 && x % 6 <= 4 && y % 6 >= 2 && y % 6 <= 4))
+                      : ((x * 7 + y * 13 + x * y) % 5 < 2);
+      if (on) ctx.fillRect(x * s, y * s, s, s);
+    }
   });
+
+  // 顶部搜索
+  (function () {
+    var f = document.getElementById('fhy-topsearch');
+    if (f) f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var kw = document.getElementById('fhy-topkw').value.trim();
+      location.href = kw ? 'search.html?kw=' + encodeURIComponent(kw) : 'search.html';
+    });
+  })();
 </script>
 </body>
 </html>

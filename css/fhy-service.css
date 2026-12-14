@@ -1,0 +1,222 @@
+@charset "utf-8";
+/* 携程旅行 三级项目 —— 14 个服务页样式（仿 ctrip.com 原图）
+   姓名：樊宏宇  学号：24001010618  时间：2026-12 */
+.svc-footer{margin-top:24px;background:#fff;border-top:1px solid #eee;padding:22px 0;color:#888;font-size:12px}
+.svc-footer__cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto 16px}
+.svc-footer__cols h4{color:#333;font-size:14px;margin-bottom:10px}
+.svc-footer__cols a{display:block;line-height:1.9;color:#888}
+.svc-footer__cols a:hover{color:#0086f6}
+.svc-footer__contact p{line-height:1.8}
+.svc-footer__copy{text-align:center;font-size:11px;color:#aaa;line-height:1.8}
+.svc-qr{text-align:center}
+.svc-qr__box{width:88px;height:88px;background:#fff;border-radius:6px;overflow:hidden;margin:0 auto 4px}
+.svc-qr span{font-size:11px;color:#fff;opacity:.9}
+.svc-banner{display:block;position:relative;height:170px;border-radius:8px;overflow:hidden;margin:14px 0}
+.svc-banner img{width:100%;height:100%;object-fit:cover}
+.svc-banner__txt{position:absolute;left:28px;top:50%;transform:translateY(-50%);color:#222}
+.svc-banner__txt p{font-size:14px}
+.svc-banner__txt h2{font-size:30px;color:#0a8a55;margin-top:4px}
+.svc-search-blue,.svc-search-orange{height:40px;border:0;border-radius:4px;color:#fff;font-size:15px;font-weight:600;padding:0 22px;cursor:pointer}
+.svc-search-blue{background:#0086f6}.svc-search-orange{background:#ff7700;border-radius:22px}
+.svc-field{display:flex;flex-direction:column;gap:4px}
+.svc-field label{font-size:12px;color:#666}
+.svc-field input{height:40px;border:1px solid #dfe3e8;border-radius:4px;padding:0 10px;font-size:14px;color:#333}
+.svc-radio{display:flex;align-items:center;gap:18px;font-size:13px;color:#555;margin-bottom:14px}
+.svc-radio label{cursor:pointer}
+.svc-radio__hint{color:#999}
+.svc-swap{align-self:end;height:40px;width:34px;border:0;background:none;color:#0086f6;font-size:18px;cursor:pointer}
+
+/* ===== 机票 ===== */
+.svc-flight__tabs{display:flex;background:#333;border-radius:8px 8px 0 0;overflow:hidden}
+.svc-flight__tabs a{padding:12px 20px;color:#ddd;font-size:13px;cursor:pointer}
+.svc-flight__tabs a.is-active{background:#fff;color:#222;font-weight:600}
+.svc-flight__body{background:#fff;padding:18px 22px;border-radius:0 0 8px 8px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.svc-flight__fields{display:grid;grid-template-columns:1fr 34px 1fr 1fr 1fr 1fr;gap:10px;align-items:end;margin-bottom:16px}
+.svc-field--check{flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap}
+.svc-field--check label{margin:0}
+.svc-flight__deals{margin-top:18px}
+.svc-deals__head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.svc-deals__head h3{font-size:19px}
+.svc-deal-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc-deal-col{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.svc-deal-col__head{padding:12px;color:#fff;font-size:15px;font-weight:700}
+.svc-deal-col__head--green{background:linear-gradient(90deg,#2bb673,#5fd6a0)}
+.svc-deal-col__head--orange{background:linear-gradient(90deg,#ff7a5c,#ffa06b)}
+.svc-deal-col__head--blue{background:linear-gradient(90deg,#4a8cf6,#7ab0ff)}
+.svc-deal-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #f2f2f2}
+.svc-deal-row:last-child{border:0}
+.svc-deal-row__tag{width:16px;height:16px;border-radius:3px;background:#ff5b5b;color:#fff;font-size:10px;line-height:16px;text-align:center;flex:none}
+.svc-deal-row img{width:44px;height:44px;border-radius:5px;object-fit:cover;flex:none}
+.svc-deal-row div{flex:1;min-width:0}
+.svc-deal-row b{display:block;font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-deal-row small{display:block;font-size:10px;color:#999}
+.svc-deal-row__price{color:#ff7700;font-size:15px;font-weight:700;white-space:nowrap}
+.svc-deal-row__price small{display:block;font-size:10px;color:#999;font-weight:400}
+
+/* ===== 火车票 ===== */
+.svc-train{position:relative}
+.svc-train__hero{height:200px;overflow:hidden;border-radius:8px}
+.svc-train__hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.svc-train__form{background:#fff;margin:-40px 30px 0;position:relative;padding:18px 22px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.svc-train__fields{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:14px;align-items:end}
+.svc-train__opts{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#666}
+.svc-train__notice{display:flex;align-items:center;gap:14px;background:#fff;margin:14px 30px 0;padding:14px 20px;border-radius:8px;font-size:14px}
+.svc-train__notice .svc-tag{background:#fff1e8;color:#ff7700;padding:2px 8px;border-radius:4px;font-size:11px}
+.svc-train__perks{display:flex;gap:20px;color:#666;font-size:12px;margin-left:30px}
+.svc-train__notice .svc-qr{margin-left:auto}
+.svc-train__notice .svc-qr__box{width:56px;height:56px}
+.svc-train__notice .svc-qr canvas{width:56px;height:56px}
+.svc-train__notice .svc-qr span{color:#666}
+.svc-hotroutes{background:#fff;margin:18px 30px 0;padding:20px;border-radius:8px}
+.svc-hotroutes h2{text-align:center;font-size:20px;margin-bottom:14px}
+.svc-city-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.svc-city-tabs a{padding:5px 16px;background:#f5f7fa;border-radius:4px;font-size:13px;color:#666;cursor:pointer}
+.svc-city-tabs a.is-active{background:#e8f3ff;color:#0086f6}
+.svc-hotroutes__list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 30px}
+.svc-hotroutes__list a{display:flex;justify-content:space-between;font-size:13px;color:#333;border-bottom:1px dashed #eee;padding:6px 0}
+.svc-hotroutes__list b{color:#ff7700}
+
+/* ===== APP 下载类（门票/汽车票/用车/全球购/老友会） ===== */
+.svc-app{border-radius:8px;overflow:hidden;position:relative;min-height:420px}
+.svc-app__inner{display:flex;align-items:center;justify-content:space-between;padding:40px 60px;color:#fff;min-height:420px}
+.svc-app__txt h1{font-size:24px;font-weight:400}
+.svc-app__txt h2{font-size:44px;margin:14px 0}
+.svc-app__txt p{font-size:15px;opacity:.9;margin-bottom:30px}
+.svc-app__qrs{display:flex;gap:24px}
+.svc-app__phone img{height:360px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.3))}
+.svc-old{position:relative;border-radius:8px;overflow:hidden}
+.svc-old__bg{width:100%;height:420px;object-fit:cover}
+.svc-old__inner{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,60,140,.7),transparent);display:flex;align-items:center;padding:40px 60px}
+.svc-old__txt{color:#fff}
+.svc-old__txt h1{font-size:40px}
+.svc-old__sub{font-size:18px;margin:8px 0}
+.svc-old__badge{display:inline-block;background:#ff9a3c;color:#fff;padding:6px 16px;border-radius:20px;font-size:14px;margin:10px 0 20px}
+.svc-old__btns{display:flex;gap:10px;margin-bottom:24px}
+.svc-old__btns a{padding:8px 18px;border:1px solid #fff;border-radius:20px;color:#fff;font-size:13px}
+.svc-old .svc-qr__box{background:#fff}
+.svc-partners{display:flex;align-items:center;gap:24px;background:#fff;padding:18px 30px;font-size:13px;color:#888}
+.svc-partners h4{color:#333}
+
+/* ===== 旅游 ===== */
+.svc-tour__search{display:flex;gap:8px;max-width:620px;margin-bottom:14px}
+.svc-tour__search input{flex:1;height:40px;border:1px solid #ddd;border-radius:4px;padding:0 12px}
+.svc-tour__layout{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.svc-tour__side{background:#fff;border-radius:8px;padding:16px;font-size:12px;line-height:1.9}
+.svc-tour__side h4{font-size:13px;color:#333;margin-top:8px}
+.svc-tour__side p{color:#888;margin-bottom:6px}
+.svc-tour__cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.svc-tour-card{background:#fff;border-radius:8px;overflow:hidden;position:relative;height:170px}
+.svc-tour-card img{width:100%;height:100%;object-fit:cover}
+.svc-tour-card>div{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.svc-tour-card b{font-size:19px}.svc-tour-card small{font-size:11px;margin:4px 0}.svc-tour-card span{font-size:12px}
+.svc-tour__notice{background:#f0f7ff;padding:12px 16px;border-radius:8px;color:#0086f6;font-size:14px}
+.svc-tour__weekend{background:#fff;border-radius:8px;padding:16px;margin-top:14px}
+.svc-tour__weekend-hd{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.svc-tour__weekend-hd b{font-size:18px;color:#0a8a55}
+.svc-tour__weekend-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.svc-weekend-card{border:1px solid #eee;border-radius:6px;overflow:hidden}
+.svc-weekend-card img{width:100%;height:110px;object-fit:cover}
+.svc-weekend-card div{padding:8px}
+.svc-weekend-card b{display:block;font-size:12px;line-height:1.5}
+.svc-weekend-card span{color:#ff7700;font-size:13px}
+
+/* ===== 攻略·景点 ===== */
+.svc-guide__search{display:flex;gap:8px;max-width:700px;margin-bottom:12px}
+.svc-guide__search input{flex:1;height:42px;border:1px solid #ddd;border-radius:4px;padding:0 12px}
+.svc-guide__mine{margin-left:auto;color:#0086f6;padding:10px}
+.svc-guide__stats{display:flex;gap:50px;justify-content:center;background:#f7f9fc;padding:14px;border-radius:8px;color:#666;font-size:14px;margin-bottom:14px}
+.svc-guide__layout{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.svc-guide__side{background:#fff;border-radius:8px;padding:8px 16px}
+.svc-guide__cat{padding:12px 0;border-bottom:1px solid #f2f2f2}
+.svc-guide__cat b{display:block;font-size:14px;color:#333}
+.svc-guide__cat small{display:block;color:#999;margin-top:4px;font-size:11px}
+.svc-guide__hero{width:100%;height:380px;object-fit:cover;border-radius:8px}
+.svc-guide__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.svc-guide-card{position:relative;border-radius:8px;overflow:hidden;height:200px;background:#fff}
+.svc-guide-card img{width:100%;height:150px;object-fit:cover}
+.svc-guide-card__tag{position:absolute;left:8px;top:8px;background:#ff5b5b;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px}
+.svc-guide-card div{padding:8px}.svc-guide-card b{font-size:13px;line-height:1.4}
+.svc-guide-card small{display:block;padding:0 8px 8px;color:#999}
+
+/* ===== 旅游地图 ===== */
+.svc-map__bar{display:flex;align-items:center;gap:12px;background:#fff;padding:12px;border-radius:8px;margin-bottom:12px;flex-wrap:wrap}
+.svc-map__search input{height:34px;width:200px;border:1px solid #ddd;border-radius:4px;padding:0 10px}
+.svc-map__filters{display:flex;gap:6px;flex-wrap:wrap}
+.svc-map__filters a,.svc-map__route{padding:5px 12px;background:#f5f7fa;border-radius:4px;font-size:12px;color:#555;cursor:pointer}
+.svc-map__route{margin-left:auto;background:#0086f6;color:#fff}
+.svc-map__canvas{position:relative;border-radius:8px;overflow:hidden;background:#eef3f7}
+.svc-map__canvas img{width:100%;display:block}
+.svc-map__pin{position:absolute;background:#fff;padding:3px 8px;border-radius:12px;font-size:11px;box-shadow:0 1px 6px rgba(0,0,0,.15);cursor:pointer}
+.svc-map__zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
+.svc-map__zoom button{width:34px;height:34px;border:1px solid #ddd;background:#fff;font-size:16px;cursor:pointer}
+
+/* ===== 礼品卡 ===== */
+.svc-gift__tabs{display:flex;gap:24px;border-bottom:1px solid #eee;margin:18px 0;padding-bottom:10px}
+.svc-gift__tabs a{font-size:14px;color:#666;cursor:pointer}
+.svc-gift__tabs a.is-active{color:#0086f6;font-weight:700}
+.svc-gift__hot{display:grid;grid-template-columns:1fr repeat(4,1fr);gap:12px}
+.svc-gift__hotleft{background:linear-gradient(135deg,#c9a876,#a88758);border-radius:8px;color:#fff;padding:20px;position:relative}
+.svc-gift__hotleft b{font-size:18px}.svc-gift__hotleft small{display:block;margin-top:6px;opacity:.9}
+.svc-gift__trophy{font-size:60px;text-align:center;margin-top:20px}
+.svc-gift-card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee;text-align:center}
+.svc-gift-card__img{height:120px;background:linear-gradient(135deg,#ff5b5b,#ff9a6b);color:#fff;font-size:50px;display:flex;align-items:center;justify-content:center;position:relative}
+.svc-gift-card__img span{position:absolute;left:8px;top:8px;font-size:14px}
+.svc-gift-card small{display:block;padding:8px;font-size:12px}
+.svc-gift__secttl{font-size:19px;margin:24px 0 12px}
+.svc-gift__list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.svc-gift__item{background:#fff;border:1px solid #ffe0c0;border-radius:8px;padding:16px;color:#ff7700;position:relative}
+.svc-gift__item b{display:inline;font-size:20px;margin-right:8px}
+.svc-gift__item small{display:block;color:#999;margin-top:6px}
+.svc-gift__item span{position:absolute;right:14px;top:14px;font-size:30px}
+
+/* ===== 携程金融 ===== */
+.svc-finance__hero{height:200px;background:linear-gradient(90deg,#2a3a5a,#5a6a8a);border-radius:8px;position:relative;overflow:hidden;margin-bottom:20px}
+.svc-finance__hero img{width:100%;height:100%;object-fit:cover;opacity:.35}
+.svc-finance__hero-txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;text-align:center}
+.svc-finance__hero-txt h1{font-size:34px}.svc-finance__hero-txt p{letter-spacing:6px;opacity:.7}
+.svc-finance__tabs{display:flex;gap:40px;justify-content:center;border-bottom:2px solid #eee}
+.svc-finance__tabs a{padding:12px 20px;font-size:16px;color:#666;cursor:pointer}
+.svc-finance__tabs a.is-active{color:#0086f6;border-bottom:2px solid #0086f6}
+.svc-finance__main{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:50px 30px}
+.svc-finance__txt h2{font-size:40px;color:#222;line-height:1.3}
+.svc-finance__txt p{color:#888;margin:20px 0;font-size:14px;line-height:1.8}
+.svc-finance__perks{display:flex;gap:18px;flex-wrap:wrap}
+.svc-finance__perks span{background:#eaf4ff;color:#0086f6;padding:6px 14px;border-radius:20px;font-size:13px}
+.svc-finance__main img{width:100%;max-width:440px}
+
+/* ===== 企业商旅 ===== */
+.svc-biz__notice{background:#eaf4ff;padding:10px 20px;font-size:13px;border-radius:6px;margin-bottom:12px}
+.svc-biz__notice a{color:#0086f6}
+.svc-biz__nav{display:flex;align-items:center;gap:24px;padding:12px 0;font-size:13px;color:#555}
+.svc-biz__nav b{font-size:18px;color:#0a6fd0}
+.svc-biz__nav button{background:#0086f6;color:#fff;border:0;border-radius:4px;padding:6px 14px}
+.svc-biz__hero{background:linear-gradient(120deg,#eaf4ff,#cfe4ff);border-radius:8px;padding:60px 50px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.svc-biz__hero h1{font-size:46px;color:#222;line-height:1.2}
+.svc-biz__hero h1 b{color:#0086f6}
+.svc-biz__hero p{color:#666;margin:20px 0;line-height:1.8}
+.svc-biz__hero img{width:100%;max-width:500px}
+.svc-biz__btn{display:inline-block;padding:10px 24px;border:1px solid #0086f6;color:#0086f6;border-radius:24px}
+.svc-biz__logos{display:flex;justify-content:space-around;align-items:center;background:#fff;border-radius:8px;padding:24px;margin-top:20px;font-size:16px;color:#666;flex-wrap:wrap;gap:16px}
+.svc-biz__foot{text-align:center;color:#888;margin-top:24px}
+
+/* ===== 关于携程 ===== */
+.svc-about__hero{height:260px;position:relative;border-radius:8px;overflow:hidden}
+.svc-about__hero img{width:100%;height:100%;object-fit:cover}
+.svc-about__hero h1{position:absolute;left:50%;top:40%;transform:translateX(-50%);color:#fff;font-size:36px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.svc-about__layout{display:grid;grid-template-columns:220px 1fr;gap:30px;margin-top:24px}
+.svc-about__nav{background:#fff;border-radius:8px;padding:16px;font-size:14px}
+.svc-about__nav b{display:block;margin:14px 0 8px;color:#333}
+.svc-about__nav a,.svc-about__nav small{display:block;padding:6px 10px;color:#666;cursor:pointer}
+.svc-about__nav a:first-child{background:#0086f6;color:#fff;border-radius:4px}
+.svc-about__content{background:#fff;border-radius:8px;padding:30px}
+.svc-about__content h2{font-size:24px;margin-bottom:20px}
+.svc-about__content p{color:#555;line-height:2;margin-bottom:20px;font-size:14px}
+
+@media(max-width:900px){
+  .svc-footer__cols,.svc-deal-cols,.svc-tour__cards,.svc-tour__weekend-list,.svc-guide__cards,.svc-hotroutes__list,.svc-gift__hot,.svc-gift__list{grid-template-columns:repeat(2,1fr)}
+  .svc-tour__layout,.svc-guide__layout,.svc-about__layout{grid-template-columns:1fr}
+  .svc-flight__fields,.svc-train__fields{grid-template-columns:1fr 1fr}
+  .svc-app__inner{flex-direction:column;padding:30px;text-align:center}
+  .svc-app__txt h2{font-size:30px}
+  .svc-biz__hero,.svc-finance__main{grid-template-columns:1fr}
+}

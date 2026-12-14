@@ -343,6 +343,47 @@ button { cursor: pointer; }
 .fhy-profile-stats b { display: block; font-size: 24px; }
 .fhy-profile-stats span { font-size: 12px; opacity: .9; }
 
+/* 个人中心：快捷入口（四宫格） */
+.fhy-entry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.fhy-entry__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 6px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 8px rgba(0,0,0,.05);
+  color: #333;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.fhy-entry__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,132,246,.15);
+  color: #0086f6;
+}
+.fhy-entry__ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eaf4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fhy-entry__ico svg { width: 24px; height: 24px; fill: #0086f6; }
+.fhy-entry__item:hover .fhy-entry__ico { background: #d8ebff; }
+.fhy-entry__item > span:last-child {
+  font-size: 13px;
+}
+
 /* 17. 空状态 / 加载 / 提示 */
 .fhy-empty { padding: 60px 0; text-align: center; color: #bbb; font-size: 14px; }
 .fhy-loading { padding: 40px 0; text-align: center; color: #999; font-size: 14px; }
