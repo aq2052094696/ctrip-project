@@ -114,12 +114,14 @@
         </section>
       </div>
 
-      <!-- ============ 右侧栏：西安钟楼大图 + 叠加酒店卡（携程风格） ============ -->
+      <!-- ============ 右侧栏：三图轮播（桂林/西安/成都熊猫）+ 叠加酒店卡 ============ -->
       <aside>
-        <div class="fhy-guilin">
-          <img src="images/city-xian-night.jpg" alt="西安钟楼夜景">
-          <div class="fhy-guilin__title">西安必住酒店攻略</div>
-          <div class="fhy-guilin__dots"><i></i><i></i><i></i></div>
+        <div class="fhy-guilin" id="fhy-hero-carousel">
+          <img class="fhy-hero-slide is-active" src="images/city-guilin.jpg" alt="桂林山水">
+          <img class="fhy-hero-slide" src="images/city-xian-night.jpg" alt="西安钟楼">
+          <img class="fhy-hero-slide" src="images/city-chengdu.jpg" alt="成都大熊猫">
+          <div class="fhy-guilin__title" id="fhy-hero-title">桂林必住酒店攻略</div>
+          <div class="fhy-guilin__dots" id="fhy-hero-dots"><i class="is-active"></i><i></i><i></i></div>
           <div class="fhy-guilin__hotels" id="fhy-guilin-hotels"></div>
           <a class="fhy-guilin__rank" href="list.html">
             <span>✦ 携程榜单<small>解决旅行选择困难症</small></span>
@@ -178,23 +180,64 @@
       const data = await fhyRequest('/api/home');
       document.getElementById('fhy-hotel-list').innerHTML = data.hot.slice(0, 6).map(fhyHotelCard).join('');
       document.getElementById('fhy-dest-list').innerHTML = data.recommend.slice(0, 6).map(fhyDestCard).join('');
-      // 西安钟楼大图上叠加的西安酒店小卡片（携程风格）
-      const fhyXianHotels = [
-        { name: '西安W酒店', price: 1385, img: 'hotel-3.jpg', rating: 4.9 },
-        { name: '西安索菲特传奇', price: 1575, img: 'hotel-6.jpg', rating: 4.9 },
-        { name: '西安华清宫酒店', price: 695, img: 'hotel-2.jpg', rating: 4.7 },
-      ];
-      const mini = fhyXianHotels.map(h => `
-        <a class="fhy-minihotel" href="list.html?city=西安">
-          <img src="images/${h.img}" alt="${h.name}">
-          <div><b>${h.name}</b><span>★${h.rating} ¥${h.price}起</span></div>
-        </a>`).join('');
-      document.getElementById('fhy-guilin-hotels').innerHTML = mini;
     } catch (e) {
       document.getElementById('fhy-hotel-list').innerHTML = '<p class="fhy-empty">数据加载失败</p>';
     }
+    fhyRenderMini('桂林');
+    fhyInitHeroCarousel();
     fhyInitParticles();
   })();
+
+  // 右侧大图叠加的酒店小卡（随轮播城市切换）
+  const fhyMiniData = {
+    '桂林': [
+      { name: '桂林漓江大瀑布饭店', price: 528, img: 'hotel-4.jpg', rating: 4.8 },
+      { name: '桂林香格里拉大酒店', price: 698, img: 'hotel-1.jpg', rating: 4.9 },
+      { name: '阳朔河畔度假酒店', price: 458, img: 'hotel-5.jpg', rating: 4.7 },
+    ],
+    '西安': [
+      { name: '西安W酒店', price: 1385, img: 'hotel-3.jpg', rating: 4.9 },
+      { name: '西安索菲特传奇', price: 1575, img: 'hotel-6.jpg', rating: 4.9 },
+      { name: '西安华清宫酒店', price: 695, img: 'hotel-2.jpg', rating: 4.7 },
+    ],
+    '成都': [
+      { name: '成都大熊猫基地酒店', price: 468, img: 'hotel-2.jpg', rating: 4.8 },
+      { name: '成都太古里洲际酒店', price: 888, img: 'hotel-3.jpg', rating: 4.9 },
+      { name: '成都宽窄巷子客栈', price: 328, img: 'hotel-6.jpg', rating: 4.7 },
+    ],
+  };
+  function fhyRenderMini(city) {
+    const box = document.getElementById('fhy-guilin-hotels');
+    if (!box) return;
+    box.innerHTML = (fhyMiniData[city] || []).map(h => `
+      <a class="fhy-minihotel" href="list.html">
+        <img src="images/${h.img}" alt="${h.name}">
+        <div><b>${h.name}</b><span>★${h.rating} ¥${h.price}起</span></div>
+      </a>`).join('');
+  }
+
+  // 右侧三图轮播：桂林山水 / 西安钟楼 / 成都大熊猫
+  function fhyInitHeroCarousel() {
+    const slides = [
+      { src: 'images/city-guilin.jpg', title: '桂林必住酒店攻略', city: '桂林' },
+      { src: 'images/city-xian-night.jpg', title: '西安必住酒店攻略', city: '西安' },
+      { src: 'images/city-chengdu.jpg', title: '成都必住酒店攻略', city: '成都' },
+    ];
+    const imgs = document.querySelectorAll('#fhy-hero-carousel .fhy-hero-slide');
+    const dots = document.querySelectorAll('#fhy-hero-dots i');
+    const title = document.getElementById('fhy-hero-title');
+    if (!imgs.length) return;
+    let cur = 0;
+    function show(i) {
+      cur = i % slides.length;
+      imgs.forEach((el, n) => el.classList.toggle('is-active', n === cur));
+      dots.forEach((el, n) => el.classList.toggle('is-active', n === cur));
+      title.textContent = slides[cur].title;
+      fhyRenderMini(slides[cur].city);
+    }
+    dots.forEach((d, n) => d.addEventListener('click', () => show(n)));
+    setInterval(() => show(cur + 1), 4000);
+  }
 
   // 顶部搜索
   document.getElementById('fhy-topsearch').addEventListener('submit', function (e) {

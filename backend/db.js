@@ -125,14 +125,11 @@ function seed() {
   for (const row of seedDestinations) {
     if (!exists.get(row[0])) ins.run(...row, now);
   }
-  // 统一按城市刷新图片：保证图片与线路文字严格对应（城市地标图）
-  const cityImage = {
-    '上海': 'city-shanghai.jpg', '北京': 'city-beijing.jpg', '三亚': 'city-sanya.jpg',
-    '成都': 'city-chengdu.jpg', '丽江': 'city-lijiang.jpg', '西安': 'city-xian-night.jpg',
-    '广州': 'city-guangzhou.jpg', '桂林': 'city-guilin.jpg',
-  };
-  const updImg = db.prepare('UPDATE fhy_destinations SET image=? WHERE city=?');
-  for (const [city, img] of Object.entries(cityImage)) updImg.run(img, city);
+  // 每条线路配唯一专属图 dest-{id}.jpg：图片与线路文字严格一一对应，34 张全不同
+  const updImg = db.prepare('UPDATE fhy_destinations SET image=? WHERE id=?');
+  for (const row of db.prepare('SELECT id FROM fhy_destinations').all()) {
+    updImg.run('dest-' + row.id + '.jpg', row.id);
+  }
   // 订单表测试数据
   const o = db.prepare('SELECT COUNT(*) AS n FROM fhy_orders').get();
   if (o.n === 0) {
