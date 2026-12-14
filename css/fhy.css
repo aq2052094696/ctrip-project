@@ -195,6 +195,65 @@ button { cursor: pointer; }
 .fhy-hcard__price b { font-size: 18px; color: #ff7700; }
 .fhy-hcard__price span { font-size: 11px; color: #bbb; }
 
+/* 9.1 酒店推荐卡片（仿 ctrip.com：酒店实景图+酒店名+评分点评+价格） */
+.fhy-sec__title em { font-style: normal; color: #ff7700; }
+.fhy-hotel-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fhy-hotelcard { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 1px 8px rgba(0,0,0,.05); transition:transform .3s; color:#222; }
+.fhy-hotelcard:hover { transform:translateY(-3px); }
+.fhy-hotelcard__pic { height:160px; overflow:hidden; position:relative; }
+.fhy-hotelcard__pic img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.fhy-hotelcard:hover .fhy-hotelcard__pic img { transform:scale(1.05); }
+.fhy-hotelcard__ad { position:absolute; right:8px; top:8px; background:rgba(0,0,0,.35); color:#fff; font-size:10px; padding:1px 5px; border-radius:3px; }
+.fhy-hotelcard__body { padding:11px 12px 14px; }
+.fhy-hotelcard__name { font-size:15px; font-weight:700; color:#222; line-height:1.4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fhy-hotelcard__heart { color:#ff7700; font-size:12px; margin-top:4px; }
+.fhy-hotelcard__score { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:11px; color:#999; }
+.fhy-hotelcard__score b { background:#0086f6; color:#fff; padding:2px 5px; border-radius:3px; font-size:11px; }
+.fhy-hotelcard__score em { font-style:normal; color:#0086f6; font-weight:700; }
+.fhy-hotelcard__price { margin-top:10px; text-align:right; }
+.fhy-hotelcard__price b { font-size:20px; color:#ff7700; }
+.fhy-hotelcard__price span { font-size:11px; color:#bbb; }
+
+/* 9.2 当季热推（仿 ctrip.com：两列排名卡片） */
+.fhy-season { margin-top:24px; }
+.fhy-season__hd { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+.fhy-season__hd h2 { font-size:20px; color:#222; }
+.fhy-season__hd input { height:30px; border:1px solid #ddd; border-radius:4px; padding:0 10px; font-size:12px; }
+.fhy-season__cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fhy-season-card { background:#fff; border:1px solid #e6f0ff; border-radius:10px; overflow:hidden; }
+.fhy-season-card__hd { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:linear-gradient(90deg,#eaf4ff,#f7fbff); font-weight:700; color:#0066cc; }
+.fhy-season-card__hd span { font-size:12px; color:#0086f6; }
+.fhy-season-row { display:flex; align-items:center; gap:10px; padding:9px 14px; border-bottom:1px solid #f2f2f2; }
+.fhy-season-row:last-child { border:0; }
+.fhy-season-row__no { width:18px; height:18px; border-radius:3px; background:#ff5b5b; color:#fff; font-size:11px; line-height:18px; text-align:center; flex:none; }
+.fhy-season-row img { width:46px; height:46px; border-radius:5px; object-fit:cover; flex:none; }
+.fhy-season-row__info { flex:1; min-width:0; }
+.fhy-season-row__info b { display:block; font-size:13px; color:#333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fhy-season-row__info small { display:block; font-size:11px; color:#ff7700; }
+.fhy-season-row__price { color:#ff7700; font-size:15px; font-weight:700; white-space:nowrap; }
+
+/* 9.3 首页企业商旅区（三服务卡 + 8保障） */
+.fhy-bizsec { margin-top:28px; }
+.fhy-bizsec__cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+.fhy-bizsec__card { display:flex; gap:10px; padding:16px; border-radius:8px; }
+.fhy-bizsec__card:nth-child(1) { background:#eaf4ff; }
+.fhy-bizsec__card:nth-child(2) { background:#fff3e8; }
+.fhy-bizsec__card:nth-child(3) { background:#eafaf4; }
+.fhy-bizsec__card i { width:38px; height:38px; border-radius:8px; background:#0086f6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; font-style:normal; flex:none; }
+.fhy-bizsec__card:nth-child(2) i { background:#ff9a3c; }
+.fhy-bizsec__card:nth-child(3) i { background:#2bb673; }
+.fhy-bizsec__card b { display:block; font-size:14px; color:#222; }
+.fhy-bizsec__card small { display:block; font-size:11px; color:#888; margin-top:4px; line-height:1.5; }
+.fhy-bizsec__guarantees { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.fhy-guarantee { display:flex; gap:8px; align-items:flex-start; }
+.fhy-guarantee i { width:32px; height:32px; border-radius:50%; background:#fff3e8; color:#ff7700; display:flex; align-items:center; justify-content:center; font-size:15px; font-style:normal; flex:none; }
+.fhy-guarantee b { display:block; font-size:13px; color:#333; }
+.fhy-guarantee small { display:block; font-size:10px; color:#999; line-height:1.5; margin-top:2px; }
+.fhy-partners { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-top:20px; padding:16px; background:#fff; border-radius:8px; text-align:center; font-size:13px; color:#888; }
+.fhy-footlinks { margin-top:22px; padding:18px; background:#fff; border-radius:8px; font-size:11px; color:#999; line-height:1.9; }
+.fhy-footlinks b { color:#666; }
+.fhy-footlinks p { margin-top:8px; text-align:center; font-size:10px; color:#aaa; }
+
 /* 10. 城市筛选 tab */
 .fhy-city-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .fhy-city-tabs a { padding: 4px 12px; border-radius: 4px; font-size: 12px; color: #666; background: #f5f7fa; }

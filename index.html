@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>携程旅行 - 携程在手，说走就走 - 24001010618 樊宏宇</title>
   <link rel="stylesheet" href="css/fhy.css">
+  <link rel="stylesheet" href="css/fhy-service.css">
 </head>
 <body>
 
@@ -90,7 +91,7 @@
         <!-- 酒店推荐 -->
         <section class="fhy-sec" style="margin-top:22px">
           <div class="fhy-sec__head">
-            <h2 class="fhy-sec__title">酒店推荐</h2>
+            <h2 class="fhy-sec__title">酒店<em>推荐</em></h2>
             <div class="fhy-city-tabs" id="fhy-city-tabs">
               <a class="is-active" data-city="全部">全部</a>
               <a data-city="上海">上海</a>
@@ -111,6 +112,28 @@
             <a class="fhy-sec__more" href="list.html">查看全部 ›</a>
           </div>
           <div class="fhy-card-grid" id="fhy-dest-list"></div>
+        </section>
+
+        <!-- 当季热推（仿携程：当季热卖跟团游 / 周末特价特价机票） -->
+        <section class="fhy-season">
+          <div class="fhy-season__hd"><h2>当季热推</h2><span style="font-size:12px;color:#999">出发地</span><input value="上海" style="width:100px"></div>
+          <div class="fhy-season__cols" id="fhy-season-cols"></div>
+        </section>
+
+        <!-- 企业商旅区（三服务卡 + 携程旅行保障 + 合作伙伴） -->
+        <section class="fhy-bizsec">
+          <h2 class="fhy-sec__title" style="margin-bottom:12px">企业商旅</h2>
+          <div class="fhy-bizsec__cards">
+            <div class="fhy-bizsec__card"><i>▣</i><div><b>一站式企业差旅服务</b><small>海量资源产品·全流程服务·智能管控，助力企业成本节省高达30%↑</small></div></div>
+            <div class="fhy-bizsec__card"><i>¥</i><div><b>公对公结算</b><small>15分钟极速开通公司账户·30+天超长账期，自动对账，统一开票，配送！</small></div></div>
+            <div class="fhy-bizsec__card"><i>▤</i><div><b>企业方案量身定制</b><small>强大的产品技术&服务解决方案方，支持企业规模化(500人以上)中大型企业定制</small></div></div>
+          </div>
+          <h3 style="font-size:17px;margin:18px 0 12px">携程旅行保障</h3>
+          <div class="fhy-bizsec__guarantees" id="fhy-guarantees"></div>
+          <h3 style="font-size:17px;margin:22px 0 12px">合作伙伴</h3>
+          <div class="fhy-partners">
+            <span>海南航空</span><span>铁友</span><span>途牛</span><span>tuna 途牛</span><span>中国东方航空</span><span>同程旅行</span>
+          </div>
         </section>
       </div>
 
@@ -139,28 +162,34 @@
     </div>
   </div>
 
-  <footer class="fhy-footer">
-    <div class="fhy-container">
-      <a href="index.html">首页</a><a href="list.html">旅游</a><a href="ai.html">AI顾问</a>
-      <a href="admin.html">后台管理</a><a href="profile.html">个人中心</a>
-      <p style="margin-top:8px">姓名：樊宏宇　学号：24001010618　《高级网页设计I》三级项目</p>
+  <footer class="fhy-footlinks fhy-container" style="border-radius:0;margin-top:24px">
+    <div class="svc-footer__cols" style="max-width:none">
+      <div><h4>旅游资讯</h4><a>酒店索引</a><a>攻略索引</a><a>机票索引</a><a>网站导航</a><a>旅游索引</a><a>邮件索引</a></div>
+      <div><h4>加盟合作</h4><a>分销联盟</a><a>友情链接</a><a>企业礼品卡采购</a><a>保险代理</a><a>代理合作</a><a>酒店加盟</a></div>
+      <div><h4>关于携程</h4><a>关于携程</a><a>携程热点</a><a>联系我们</a><a>诚聘英才</a><a>用户协议</a><a>隐私政策</a><a>营业执照</a></div>
+      <div class="svc-footer__contact"><h4>服务热线</h4><p>境内：95010 / 400-830-6666</p><p>中国香港：+852-3008-3255</p><p>中国台湾：+886-21-3466-4888</p><p>扫码下载携程App</p></div>
     </div>
+    <div style="border-top:1px solid #eee;padding-top:14px;margin-top:14px">
+      <b>携程导航</b>　酒店预订　海外酒店　特价机票　国际机票　旅游线路　景点门票　旅游攻略　火车票　邮轮　周末游　签证　用车　礼品卡　企业商旅　自由行
+    </div>
+    <p>Copyright©1999-2026, ctrip.com. All rights reserved.　|　沪ICP证：沪B2-20050130　|　姓名：樊宏宇　学号：24001010618　《高级网页设计I》三级项目</p>
   </footer>
 </div>
 
 <script src="data/local-data.js"></script>
+<script src="data/hotels.js"></script>
 <script src="js/fhy-sidenav.js"></script>
   <script src="js/fhy-common.js"></script>
 <script>
-  // 图片直接取线路数据里的城市地标图，与文字严格对应（上海外滩=上海夜景图，绝不乱配）
+  // 酒店推荐卡片（仿携程：酒店实景图 + 酒店名 + 评分点评 + 价格）
   function fhyHotelCard(it, i) {
-    const img = fhyImg(it.image);
-    return `<a class="fhy-hcard fhy-anim-up" href="detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
-      <div class="fhy-hcard__pic"><img src="${img}" alt="${it.name}" loading="lazy"></div>
-      <div class="fhy-hcard__body">
-        <p class="fhy-hcard__name">${it.name}</p>
-        <p class="fhy-hcard__meta">${it.city} · <em>★ ${it.rating}</em> · ${it.sales} 条点评</p>
-        <p class="fhy-hcard__price"><b>¥${it.price}</b><span>起/晚</span></p>
+    return `<a class="fhy-hotelcard fhy-anim-up" href="list.html" style="animation-delay:${i * .04}s">
+      <div class="fhy-hotelcard__pic"><img src="images/${it.image}" alt="${it.name}" loading="lazy"><span class="fhy-hotelcard__ad">广告</span></div>
+      <div class="fhy-hotelcard__body">
+        <p class="fhy-hotelcard__name">${it.name}</p>
+        <p class="fhy-hotelcard__heart">♥ ♥ ♥ ♥</p>
+        <p class="fhy-hotelcard__score"><b>${it.rating}</b><em>超棒</em> ${it.reviews.toLocaleString()} 条点评</p>
+        <p class="fhy-hotelcard__price"><b>¥${it.price}</b><span>起/晚</span></p>
       </div>
     </a>`;
   }
@@ -178,15 +207,59 @@
   (async function fhyInit() {
     try {
       const data = await fhyRequest('/api/home');
-      document.getElementById('fhy-hotel-list').innerHTML = data.hot.slice(0, 6).map(fhyHotelCard).join('');
+      // 酒店推荐：用本地酒店数据（与酒店名/城市对应），双击也能显示
+      const hotels = window.FHY_HOTELS || [];
+      document.getElementById('fhy-hotel-list').innerHTML = hotels.slice(0, 6).map(fhyHotelCard).join('');
       document.getElementById('fhy-dest-list').innerHTML = data.recommend.slice(0, 6).map(fhyDestCard).join('');
     } catch (e) {
       document.getElementById('fhy-hotel-list').innerHTML = '<p class="fhy-empty">数据加载失败</p>';
     }
     fhyRenderMini('桂林');
     fhyInitHeroCarousel();
+    fhyRenderSeason();
+    fhyRenderGuarantees();
     fhyInitParticles();
   })();
+
+  // 当季热推：两列排名卡片（数据与图片严格对应）
+  function fhyRenderSeason() {
+    const box = document.getElementById('fhy-season-cols');
+    if (!box) return;
+    const tours = [
+      ['浙江雁荡山景区2日1晚跟团游', 'dest-21.jpg', '¥399起', '4.8超棒'],
+      ['江西庐山2日1晚跟团游', 'dest-25.jpg', '¥396起', '4.9超棒'],
+      ['上海2日1晚私家团', 'dest-22.jpg', '¥1363起', '4.9超棒'],
+      ['黄山风景区2日1晚私家团', 'dest-23.jpg', '¥873起', '5.0超棒'],
+    ];
+    const flights = [
+      ['上海 ✈ 大连', 'dest-5.jpg', '¥400起', '12-26~12-28'],
+      ['上海 ✈ 贵阳', 'city-chengdu.jpg', '¥400起', '12-18~12-21'],
+      ['上海 ✈ 重庆', 'city-xian-night.jpg', '¥400起', '12-19~12-22'],
+      ['上海 ✈ 广州', 'city-guilin.jpg', '¥438起', '12-19~12-22'],
+    ];
+    function card(title, head1, head2, rows) {
+      return `<div class="fhy-season-card"><div class="fhy-season-card__hd"><span>${head1}</span><span>${head2}</span></div>` +
+        rows.map((r, i) => `<a class="fhy-season-row"><span class="fhy-season-row__no">${i + 1}</span><img src="images/${r[1]}" alt=""><div class="fhy-season-row__info"><b>${r[0]}</b><small>${r[3]}</small></div><span class="fhy-season-row__price">${r[2]}</span></a>`).join('') + '</div>';
+    }
+    box.innerHTML = card('', '当季热卖·跟团游', '◉', tours) + card('', '周末特价·特价机票', '◉', flights);
+  }
+
+  // 携程旅行保障 8 项图标
+  function fhyRenderGuarantees() {
+    const box = document.getElementById('fhy-guarantees');
+    if (!box) return;
+    const items = [
+      ['酒店·放心住', '200+国家与地区超170万家酒店'],
+      ['机票·放心飞', '近200家全球航司任选'],
+      ['火车票·放心行', '价格透明，退票改签不收额外费用'],
+      ['旅游·放心玩', '开放数万家旅游产品供应商'],
+      ['金融·放心付', '多元化支付产品，合规持牌'],
+      ['美食·放心吃', '甄选品质餐厅，价格透明'],
+      ['会员·放心用', '会员权益，积分兑换超值好礼'],
+      ['直播·放心逛', '旅游专题直播，BOSS精选好货'],
+    ];
+    box.innerHTML = items.map(x => `<div class="fhy-guarantee"><i>✓</i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('');
+  }
 
   // 右侧大图叠加的酒店小卡（随轮播城市切换）
   const fhyMiniData = {
@@ -250,21 +323,15 @@
     e.preventDefault();
     location.href = 'search.html?kw=' + encodeURIComponent(document.getElementById('fhy-city').value.trim());
   });
-  // 城市 tab 筛选：直接取本地全量数据（34 条，含上海/北京/广州/桂林），按城市过滤
-  function fhyGetAllDests() {
-    return (window.FHY_LOCAL_DATA || {}).dests || [];
-  }
+  // 城市 tab 筛选：按酒店数据的城市过滤（酒店推荐区）
   document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(a => {
     a.addEventListener('click', () => {
       document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(x => x.classList.remove('is-active'));
       a.classList.add('is-active');
       const city = a.dataset.city;
-      const pool = fhyGetAllDests();
-      let list = city === '全部'
-        ? pool.slice().sort((x, y) => y.sales - x.sales)
-        : pool.filter(x => x.city === city);
-      document.getElementById('fhy-hotel-list').innerHTML =
-        (list.length ? list.slice(0, 6) : pool.slice(0, 6)).map(fhyHotelCard).join('');
+      const pool = window.FHY_HOTELS || [];
+      let list = city === '全部' ? pool : pool.filter(x => x.city === city);
+      document.getElementById('fhy-hotel-list').innerHTML = (list.length ? list : pool).slice(0, 6).map(fhyHotelCard).join('');
     });
   });
 
