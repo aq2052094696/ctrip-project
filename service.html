@@ -45,6 +45,20 @@
     }
   });
 
+  // 机票/火车票：搜索按钮跳到真实结果页（带出发/到达/日期参数）
+  (function () {
+    if (type === 'flight' || type === 'train') {
+      var btns = document.querySelectorAll('.svc-search-orange,.svc-search-blue');
+      if (btns.length) btns[btns.length - 1].addEventListener('click', function () {
+        var inputs = document.querySelectorAll('.svc-field input');
+        var from = inputs[0] ? inputs[0].value : '', to = inputs[1] ? inputs[1].value : '';
+        var date = inputs[2] ? inputs[2].value : '';
+        var page = type === 'flight' ? 'flight-list.html' : 'train-list.html';
+        location.href = page + '?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to) + '&date=' + encodeURIComponent(date);
+      });
+    }
+  })();
+
   // 顶部搜索
   (function () {
     var f = document.getElementById('fhy-topsearch');

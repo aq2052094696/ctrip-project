@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- 携程旅行 三级项目 —— 机票/火车票下单确认页
+     姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>确认订单 - 携程旅行 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <style>
+    .bk-wrap{max-width:900px;margin:0 auto}
+    .bk-step{display:flex;gap:8px;margin-bottom:18px;color:#999;font-size:13px}
+    .bk-step b{display:inline-block;width:20px;height:20px;border-radius:50%;background:#0086f6;color:#fff;line-height:20px;text-align:center;margin-right:4px}
+    .bk-box{background:#fff;border-radius:8px;padding:22px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+    .bk-box h3{font-size:16px;margin-bottom:16px;border-bottom:1px solid #f0f0f0;padding-bottom:10px}
+    .bk-trip{display:flex;align-items:center;gap:24px;font-size:14px;color:#333}
+    .bk-trip b{font-size:26px;color:#0086f6}
+    .bk-trip span{flex:1;text-align:center;color:#999}
+    .bk-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .bk-form label{font-size:12px;color:#666}
+    .bk-form input{display:block;width:100%;height:38px;margin-top:4px;border:1px solid #dfe3e8;border-radius:4px;padding:0 10px;font-size:14px}
+    .bk-price{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:18px;padding-top:16px;border-top:1px dashed #eee}
+    .bk-price b{font-size:26px;color:#ff7700}
+    .bk-submit{display:block;width:200px;height:44px;margin:18px 0 0 auto;border:0;border-radius:22px;background:#ff7700;color:#fff;font-size:16px;cursor:pointer}
+  </style>
+</head>
+<body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a href="orders.html">我的订单 ▾</a></nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
+<div class="fhy-main"><div class="fhy-container"><div class="bk-wrap">
+  <div class="bk-step"><span><b>1</b> 选择行程</span><span>›</span><span><b>2</b> 填写订单</span><span>›</span><span><b>3</b> 完成支付</span></div>
+
+  <div class="bk-box"><h3>行程信息</h3>
+    <div class="bk-trip"><b id="bk-from">大连</b><span id="bk-arrow">✈ 直飞 ›</span><b id="bk-to">北京</b></div>
+    <p style="font-size:12px;color:#999;margin-top:12px">航班/车次：<span id="bk-code"></span>　日期：2026-12-15　类型：<span id="bk-type"></span></p>
+  </div>
+
+  <div class="bk-box"><h3>出行人信息</h3>
+    <div class="bk-form">
+      <label>姓名<input id="bk-name" value="樊宏宇"></label>
+      <label>证件号<input id="bk-id" value="2101**********0618"></label>
+      <label>手机号<input id="bk-phone" value="13800000000"></label>
+      <label>人数<select id="bk-people" style="height:38px;border:1px solid #dfe3e8;border-radius:4px;padding:0 8px"><option>1</option><option>2</option><option>3</option></select></label>
+    </div>
+    <div class="bk-price"><span style="color:#999">单价 ¥<span id="bk-unit">0</span> × <span id="bk-cnt">1</span> 人</span><span>应付总额：</span><b id="bk-total">¥0</b></div>
+    <button class="bk-submit" id="bk-submit">提交订单并支付</button>
+  </div>
+</div></div></div>
+
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  var qs = new URLSearchParams(location.search);
+  var type = qs.get('type') || 'flight';
+  var from = qs.get('from') || '大连(DLC)', to = qs.get('to') || '北京(BJS)';
+  var code = qs.get('code') || 'CZ6133', price = parseFloat(qs.get('price') || '590');
+  document.getElementById('bk-from').textContent = from.replace(/\(.*\)/,'');
+  document.getElementById('bk-to').textContent = to.replace(/\(.*\)/,'');
+  document.getElementById('bk-arrow').textContent = type==='flight' ? '✈ 直飞 ›' : '🚄 直达 ›';
+  document.getElementById('bk-code').textContent = code;
+  document.getElementById('bk-type').textContent = type==='flight' ? '机票' : '火车票';
+  document.getElementById('bk-unit').textContent = price;
+
+  function updateTotal(){
+    var n = parseInt(document.getElementById('bk-people').value);
+    document.getElementById('bk-cnt').textContent = n;
+    document.getElementById('bk-total').textContent = '¥' + (price*n);
+  }
+  document.getElementById('bk-people').addEventListener('change',updateTotal);
+  updateTotal();
+
+  document.getElementById('bk-submit').addEventListener('click',async function(){
+    var name = document.getElementById('bk-name').value.trim();
+    if(!name){ fhyToast('请填写姓名'); return; }
+    var people = parseInt(document.getElementById('bk-people').value);
+    try {
+      // 用线路id=1占位存档，金额=票价×人数，订单页可见
+      var data = await fhyRequest('/api/orders/add',{method:'POST',body:{destId:1,amount:price*people,people:people}});
+      if(data.code===0){ fhyToast('下单成功！'); setTimeout(function(){location.href='orders.html';},800); }
+      else fhyToast(data.message||'下单失败，请先登录');
+    }catch(e){ fhyToast('下单失败：'+e.message); }
+  });
+</script>
+</body>
+</html>

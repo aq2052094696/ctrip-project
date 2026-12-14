@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- 携程旅行 三级项目 —— 火车票搜索结果页（仿 ctrip.com 车次列表）
+     姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>火车票搜索结果 - 携程旅行 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <link rel="stylesheet" href="css/fhy-list.css">
+</head>
+<body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
+<div class="fhy-main"><div class="fhy-container">
+
+  <form class="tr-search" id="tr-search-form">
+    <label class="tr-search__field"><span>出发城市</span><input id="tr-from" value="上海"></label>
+    <button type="button" class="fl-search__swap" id="tr-swap">⇄</button>
+    <label class="tr-search__field"><span>到达城市</span><input id="tr-to" value="北京"></label>
+    <label class="tr-search__field"><span>出发日期</span><input id="tr-date" value="2026-12-14"></label>
+    <a href="service.html?type=train" style="font-size:12px;color:#0086f6;padding-bottom:12px">+ 添加返程</a>
+    <button class="tr-search__btn" type="submit">⌕ 搜索</button>
+  </form>
+
+  <div class="tr-title"><span id="tr-title-text">上海-北京　单程 2026-12-14（共3车次）</span>
+    <span><a>火车票 ›</a>　<a id="tr-more">上海到北京火车票 ›</a></span></div>
+
+  <div class="tr-layout">
+    <div>
+      <div class="tr-main">
+        <div class="tr-days" id="tr-days"></div>
+        <div class="tr-sorthead"><span>出发 早-晚 ▾</span><span>运行时长</span><span>价格排序</span></div>
+        <div id="tr-list"></div>
+      </div>
+      <div class="tr-transfer">
+        <h3>中转方案推荐</h3>
+        <div id="tr-transfer-list"></div>
+      </div>
+    </div>
+
+    <div class="tr-side">
+      <h4>筛选 <a>全部重置</a></h4>
+      <div class="tr-side__sec"><label><input type="checkbox" id="tr-onlyticket"> 仅显示有票车次</label></div>
+      <div class="tr-side__sec"><b>车型</b>
+        <label><input type="checkbox"> 高铁</label><label><input type="checkbox"> 动车</label>
+        <label><input type="checkbox"> 城际</label><label><input type="checkbox"> 普快</label>
+      </div>
+      <div class="tr-side__sec"><b>出发时间</b>
+        <div class="tr-side__times"><span>00:00-06:00</span><span>06:00-12:00</span><span>12:00-18:00</span><span>18:00-24:00</span></div>
+      </div>
+      <div style="text-align:center;color:#0086f6;font-size:12px;margin-top:12px">展开 ∨</div>
+      <div class="tr-coupon"><div><b>¥120</b><small><br>微信扫码预订<br>新人享超值权益</small></div><div class="svc-qr"><div class="svc-qr__box"><canvas width="52" height="52" data-qr></canvas></div></div></div>
+    </div>
+  </div>
+</div></div>
+
+<script src="data/local-data.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  var trains = [
+    { no:'D12', from:'上海南', to:'北京南', dep:'21:05', arr:'09:24', dur:'12时19分', type:'D12 卧铺', seats:'二等座有票 一等座有票 商务座有票 无座有票', price:294 },
+    { no:'D12', from:'上海松江', to:'北京丰台', dep:'21:14', arr:'09:24', dur:'12时10分', type:'D12 卧铺', seats:'二等座有票 一等座有票 商务座有票 无座有票', price:294 },
+    { no:'D6', from:'上海', to:'北京', dep:'21:15', arr:'09:25', dur:'12时10分', type:'D6 卧铺', seats:'二等座有票 一等座有票 商务座有票 无座有票', price:361 },
+  ];
+  var transfers = [
+    { tag:'未提供直达', from:'上海', to:'北京南', dep:'21:15', arr:'09:14', dur:'11时59分', note:'全程1181公里 换乘30分钟', price:413, info:'第一程 D6 二等座有票 · 第二程 C2122 一等座有票' },
+    { tag:'未知直达', from:'上海', to:'北京丰台', dep:'21:15', arr:'09:52', dur:'12时37分', note:'全程1283公里 换乘34分钟', price:392.5, info:'第一程 D6 二等座有票 · 第二程 Z282 一等座有票' },
+  ];
+
+  var qs = new URLSearchParams(location.search);
+  var from = qs.get('from') || '上海', to = qs.get('to') || '北京';
+  document.getElementById('tr-from').value = from;
+  document.getElementById('tr-to').value = to;
+  document.getElementById('tr-title-text').textContent = from+'-'+to+'　单程 2026-12-14（共'+trains.length+'车次）';
+  document.getElementById('tr-more').textContent = from+'到'+to+'火车票 ›';
+
+  var days = [['12-14 今天','出发 早-晚'],['12-15 明天','运行 时长'],['12-16 周三','价格 排序'],['12-17 周四',''],['12-18 周五',''],['12-19 周六','']];
+  document.getElementById('tr-days').innerHTML = '<a>‹</a>' + days.map(function(d,i){
+    return '<a class="'+(i===0?'is-active':'')+'">'+d[0]+'<small>'+d[1]+'</small></a>';
+  }).join('') + '<a>›</a>';
+
+  function render(list) {
+    document.getElementById('tr-list').innerHTML = list.map(function(t,i){
+      return '<div class="tr-row">'+
+        '<div class="tr-row__st"><b>'+t.dep+'</b><small>'+t.from+'</small><small>'+t.type+'</small></div>'+
+        '<div class="tr-row__mid"><small>'+t.dur+'</small><i></i><small>'+t.no+'</small></div>'+
+        '<div class="tr-row__st"><b>'+t.arr+'<sup>+1</sup></b><small>'+t.to+'</small><div class="tr-row__seats">'+t.seats+'</div></div>'+
+        '<div class="tr-row__price"><b>¥'+t.price+'</b></div>'+
+        '<button class="tr-row__btn" data-i="'+i+'">订</button>'+
+      '</div>';
+    }).join('');
+    document.querySelectorAll('.tr-row__btn').forEach(function(b){
+      b.addEventListener('click',function(){
+        var t=list[+b.dataset.i];
+        location.href='booking.html?type=train&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code='+t.no+'&price='+t.price;
+      });
+    });
+  }
+  render(trains);
+  document.getElementById('tr-transfer-list').innerHTML = transfers.map(function(t){
+    return '<div class="tr-row"><div class="tr-row__st"><span class="tr-badge">'+t.tag+'</span><b>'+t.dep+'</b><small>'+t.from+'</small></div>'+
+      '<div class="tr-row__mid"><small>'+t.dur+'</small><i></i><small>'+t.note+'</small></div>'+
+      '<div class="tr-row__st"><b>'+t.arr+'<sup>+1</sup></b><small>'+t.to+'</small><div class="tr-row__seats">'+t.info+'</div></div>'+
+      '<div class="tr-row__price"><b>¥'+t.price+'</b></div><button class="tr-row__btn" data-p="'+t.price+'">订</button></div>';
+  }).join('');
+  document.querySelectorAll('#tr-transfer-list .tr-row__btn').forEach(function(b){
+    b.addEventListener('click',function(){ location.href='booking.html?type=train&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code=中转&price='+b.dataset.p; });
+  });
+
+  document.getElementById('tr-onlyticket').addEventListener('change',function(e){
+    render(e.target.checked ? trains.filter(function(t){return t.seats.indexOf('有票')>=0;}) : trains);
+  });
+  document.getElementById('tr-search-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    location.href='train-list.html?from='+encodeURIComponent(document.getElementById('tr-from').value)+'&to='+encodeURIComponent(document.getElementById('tr-to').value);
+  });
+  document.getElementById('tr-swap').addEventListener('click',function(){
+    var a=document.getElementById('tr-from'),b=document.getElementById('tr-to'),t=a.value;a.value=b.value;b.value=t;
+  });
+  // 二维码
+  document.querySelectorAll('canvas[data-qr]').forEach(function(c){
+    var ctx=c.getContext('2d'),n=16,s=c.width/n;ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#111';
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){var corner=(x<5&&y<5)||(x>n-6&&y<5)||(x<5&&y>n-6);var on=corner?((x%4===0||y%4===0)||(x%4>=1&&x%4<=3&&y%4>=1&&y%4<=3)):((x*7+y*13+x*y)%4<2);if(on)ctx.fillRect(x*s,y*s,s,s);}
+  });
+  (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();
+</script>
+</body>
+</html>

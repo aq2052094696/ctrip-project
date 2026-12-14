@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- 携程旅行 三级项目 —— 机票搜索结果页（仿 ctrip.com 航班列表）
+     姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机票搜索结果 - 携程旅行 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <link rel="stylesheet" href="css/fhy-list.css">
+</head>
+<body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
+<div class="fhy-main"><div class="fhy-container">
+
+  <!-- 搜索栏 -->
+  <form class="fl-search" id="fl-search-form">
+    <label class="fl-search__field"><span>出发地</span><input id="fl-from" value="大连(DLC)"></label>
+    <button type="button" class="fl-search__swap" id="fl-swap">⇄</button>
+    <label class="fl-search__field"><span>目的地</span><input id="fl-to" value="北京(BJS)"></label>
+    <label class="fl-search__field"><span>出发日期</span><input id="fl-date" value="2026-12-15"></label>
+    <button class="fl-search__btn" type="submit">⌕ 搜索</button>
+  </form>
+
+  <!-- 日期价格条 -->
+  <div class="fl-dates" id="fl-dates"></div>
+
+  <!-- 步骤 -->
+  <div class="fl-steps"><span class="is-active"><b>1</b> 选择去程</span><span><b>2</b> 选择返程</span><small>* 最近更新时间：<span id="fl-now"></span></small></div>
+
+  <!-- 筛选栏 -->
+  <div class="fl-filters">
+    <label><input type="checkbox" id="fl-direct"> 直飞/经停</label>
+    <a>航空公司 ▾</a><a>起飞时间 ▾</a><a>机场 ▾</a><a>舱位 ▾</a><a>更多 ▾</a>
+    <span style="margin-left:auto;color:#0086f6;font-size:12px">低价优先 ▾</span><a>准点率高-低 ▾</a><a>起飞时间-早 ▾</a><a>更多排序 ▾</a>
+  </div>
+
+  <!-- 航班列表 -->
+  <div class="fl-list" id="fl-list"></div>
+
+  <!-- 右侧浮窗 -->
+  <div class="fl-float"><a>💬 低价提醒</a><a>◉ 价格智选</a></div>
+  <a class="fl-service" href="service.html?type=flight">在线客服</a>
+</div></div>
+
+<script src="data/local-data.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  // 航班数据（按原图：南方航空/中国国航，周水子→大兴/首都）
+  var flights = [
+    { airline:'南方航空', code:'CZ6133', plane:'空客320(中)', dep:'15:30', depAir:'周水子国际机场', arr:'16:55', arrAir:'大兴国际机场', price:590 },
+    { airline:'南方航空', code:'CZ6139', plane:'空客320(中)', dep:'17:30', depAir:'周水子国际机场', arr:'19:05', arrAir:'大兴国际机场', price:590 },
+    { airline:'南方航空', code:'CZ6127', plane:'空客320(中)', dep:'18:50', depAir:'周水子国际机场', arr:'20:15', arrAir:'大兴国际机场', price:590 },
+    { airline:'中国国航', code:'CA8907', plane:'波音737(中)', dep:'19:00', depAir:'周水子国际机场', arr:'20:20', arrAir:'首都国际机场T3', price:620 },
+    { airline:'中国国航', code:'CA8901', plane:'波音737(中)', dep:'19:50', depAir:'周水子国际机场', arr:'21:10', arrAir:'首都国际机场T3', price:620 },
+    { airline:'南方航空', code:'CZ6121', plane:'空客320(中)', dep:'13:30', depAir:'周水子国际机场', arr:'14:55', arrAir:'大兴国际机场', price:680 },
+  ];
+  var qs = new URLSearchParams(location.search);
+  var from = qs.get('from') || '大连(DLC)', to = qs.get('to') || '北京(BJS)', date = qs.get('date') || '2026-12-15';
+  document.getElementById('fl-from').value = from;
+  document.getElementById('fl-to').value = to;
+  document.getElementById('fl-date').value = date;
+  document.getElementById('fl-now').textContent = new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+
+  // 日期价格条
+  var dates = [['12-14','周一','¥598'],['12-15','周二','¥590'],['12-16','周三','¥560'],['12-17','周四','¥590'],['12-18','周五','¥620'],['12-19','周六','¥598'],['12-20','周日','¥560']];
+  document.getElementById('fl-dates').innerHTML = dates.map(function(d,i){
+    return '<a class="'+(i===1?'is-active':'')+'"><small>'+d[0]+'<br>'+d[1]+'</small><b>'+d[2]+'</b></a>';
+  }).join('') + '<a class="fl-dates__more">📅 更多日期</a>';
+
+  function render(list) {
+    document.getElementById('fl-list').innerHTML = list.map(function(f,i){
+      return '<div class="fl-row">'+
+        '<div class="fl-row__air"><img src="images/'+(i<3?'flight.png':'flight.png')+'" alt=""><div><b>'+f.airline+'</b><small>'+f.code+' '+f.plane+' <span class="fl-icon">✉</span></small></div></div>'+
+        '<div class="fl-row__time"><b>'+f.dep+'</b><small>'+f.depAir+'</small></div>'+
+        '<div class="fl-row__line"><span>'+f.dep+'</span><i></i><span>'+f.arr+'</span></div>'+
+        '<div class="fl-row__time"><b>'+f.arr+'</b><small>'+f.arrAir+'</small></div>'+
+        '<div class="fl-row__price"><b>¥'+f.price+'</b><small>往返总价</small></div>'+
+        '<button class="fl-row__btn" data-i="'+i+'">选去程</button>'+
+      '</div>';
+    }).join('');
+    // 点击选去程 → 进入下单确认页
+    document.querySelectorAll('.fl-row__btn').forEach(function(b){
+      b.addEventListener('click',function(){
+        var f = list[+b.dataset.i];
+        location.href = 'booking.html?type=flight&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code='+f.code+'&price='+f.price;
+      });
+    });
+  }
+  render(flights);
+
+  // 直飞筛选
+  document.getElementById('fl-direct').addEventListener('change',function(e){
+    render(e.target.checked ? flights.filter(function(f){return f.plane.indexOf('波音737')<0;}) : flights);
+  });
+
+  // 搜索/交换
+  document.getElementById('fl-search-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    location.href='flight-list.html?from='+encodeURIComponent(document.getElementById('fl-from').value)+'&to='+encodeURIComponent(document.getElementById('fl-to').value)+'&date='+encodeURIComponent(document.getElementById('fl-date').value);
+  });
+  document.getElementById('fl-swap').addEventListener('click',function(){
+    var a=document.getElementById('fl-from'),b=document.getElementById('fl-to'),t=a.value;a.value=b.value;b.value=t;
+  });
+  (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();
+</script>
+</body>
+</html>
