@@ -85,7 +85,7 @@
     }
     // 解析自然语言：城市 / 天数 / 预算 / 偏好（前端意图识别）
     function fhyParse(text) {
-      const city = ['三亚', '丽江', '成都', '西安'].find(c => text.includes(c)) || '三亚';
+      const city = ['三亚', '丽江', '成都', '西安', '上海', '北京', '广州', '桂林'].find(c => text.includes(c)) || '三亚';
       const days = (text.match(/(\d+)\s*天/) || [])[1] || '3';
       const budget = (text.match(/(\d+)\s*(元|块)/) || [])[1] || '3000';
       const style = ['休闲', '美食', '亲子', '摄影', '冒险'].find(s => text.includes(s)) || '休闲';

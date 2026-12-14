@@ -10,6 +10,19 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { db, hashPassword, verifyPassword } = require('./db');
 
+// 加载 .env（Node 22 内置，零第三方依赖）：大模型密钥只在服务端，不暴露前端
+try {
+  if (typeof process.loadEnvFile === 'function') {
+    process.loadEnvFile(path.join(__dirname, '.env'));
+  } else {
+    const envText = fs.readFileSync(path.join(__dirname, '.env'), 'utf8');
+    envText.split(/\r?\n/).forEach(function (line) {
+      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+    });
+  }
+} catch (e) { /* 没有 .env 时走本地规则引擎兜底 */ }
+
 const PORT = process.env.PORT || 3000;
 const SECRET = process.env.JWT_SECRET || 'fhy_ctrip_2026_secret';
 const ROOT = path.join(__dirname, '..');
@@ -230,24 +243,49 @@ async function handleApi(req, res, url) {
     return send(res, 0, { list, total: list.length });
   }
 
-  // ---------- LLM：AI 行程顾问（密钥仅在服务端，前端不暴露） ----------
+  // ---------- LLM：AI 行程顾问（复用四级项目方式：SiliconFlow + DeepSeek，密钥仅在服务端） ----------
   if (p === '/api/ai/plan' && method === 'POST') {
     const { city, days, budget, style } = await parseBody(req);
-    const apiKey = process.env.LLM_API_KEY || '';
-    // 有密钥时调用大模型（OpenAI 兼容接口），密钥只在服务端读取
+    const apiKey = process.env.SILICONFLOW_API_KEY || '';
+    const model = process.env.SILICONFLOW_MODEL || 'deepseek-ai/DeepSeek-V4-Flash';
     if (apiKey) {
       try {
-        const prompt = `你是携程旅行顾问。请为一位游客规划${city || '三亚'}${days || 3}天行程，` +
-          `预算约${budget || 3000}元，偏好${style || '休闲'}。给出简洁的每日安排与美食推荐，200字以内。`;
-        const r = await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', {
+        // 从真实数据库取该城市的线路作为上下文，让大模型推荐有据可依
+        const fhyCtxSpots = db.prepare('SELECT name,price,rating,tags,category FROM fhy_destinations WHERE city=? ORDER BY sales DESC LIMIT 6')
+          .all(city || '三亚');
+        const fhyContext = fhyCtxSpots.length
+          ? '可推荐的真实线路：' + fhyCtxSpots.map(s => `${s.name}（¥${s.price}，评分${s.rating}，${s.tags}）`).join('；')
+          : '该城市暂无线路数据，请给通用建议。';
+        const systemText = '你是携程旅行的 AI 行程助手「小程」，语气亲切专业。'
+          + '请根据用户的城市、天数、预算和偏好，给出逐日行程安排、美食建议和注意事项，控制在 300 字以内。'
+          + '参考下面的真实线路数据（不要编造不存在的线路名）：' + fhyContext;
+        const userText = `请规划${city || '三亚'}${days || 3}天行程，预算约${budget || 3000}元，偏好${style || '休闲'}。`;
+        const payload = { model, messages: [
+          { role: 'system', content: systemText }, { role: 'user', content: userText },
+        ] };
+
+        // ★ 控制台打印发送给大模型的数据（与四级项目一致，便于验收截图）
+        console.log('\n========== [FHY AI] 发送给大模型的数据 ==========');
+        console.log(JSON.stringify(payload, null, 2));
+        console.log('=================================================');
+
+        const r = await fetch('https://api.siliconflow.cn/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify({ model: 'qwen-plus', messages: [{ role: 'user', content: prompt }] }),
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+          body: JSON.stringify(payload),
         });
-        const j = await r.json();
+        const raw = await r.text();
+        let j; try { j = JSON.parse(raw); } catch (e) { j = { raw }; }
+
+        // ★ 控制台打印从大模型接收到的数据
+        console.log('\n========== [FHY AI] 从大模型接收到的数据 ==========');
+        console.log('HTTP 状态码：' + r.status);
+        console.log(JSON.stringify(j, null, 2));
+        console.log('===================================================\n');
+
         const text = j.choices?.[0]?.message?.content || '';
-        if (text) return send(res, 0, { text, source: 'llm' });
-      } catch (e) { /* 失败则回退到本地引擎 */ }
+        if (r.ok && text) return send(res, 0, { text, source: 'llm', model: j.model || model, usage: j.usage || {} });
+      } catch (e) { console.error('[FHY AI] 调用失败，回退本地引擎：', e.message); }
     }
     // 无密钥或调用失败：本地规则引擎基于真实目的地数据生成方案（功能仍真实可运行）
     const c = city || '三亚';

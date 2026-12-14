@@ -80,9 +80,12 @@
 ### 13. 我的订单 `GET /api/orders/list` 🔒
 
 ### 14. AI 行程顾问 `POST /api/ai/plan`
-- 请求体：`{ "city":"三亚", "days":"3", "budget":"3000", "style":"亲子" }`
-- 响应：`{ "code":0, "data":{ "text":"为你规划三亚3天行程…", "source":"llm 或 local-engine" } }`
-- 说明：配置 `LLM_API_KEY` 时走大模型；否则走本地规则引擎（基于真实数据）。
+- 请求体：`{ "city":"成都", "days":"3", "budget":"2000", "style":"美食" }`
+- 响应：`{ "code":0, "data":{ "text":"为您推荐【成都熊猫美食3日游】…", "source":"llm",
+  "model":"deepseek-ai/DeepSeek-V4-Flash", "usage":{...} } }`
+- 说明：已真实接入大模型。服务端从 `backend/.env` 读 `SILICONFLOW_API_KEY`，
+  调用 SiliconFlow 的 DeepSeek-V4-Flash（与四级项目同一接入方式），密钥不暴露前端；
+  服务端控制台打印收发数据；调用失败时回退本地规则引擎（`source: local-engine`）。
 
 ---
 

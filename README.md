@@ -68,9 +68,16 @@ git push -u origin main
 本项目的 AI 使用分为两部分：
 1. **AI 辅助开发**：使用大模型辅助编写页面结构、样式与接口，提示词记录见
    `24001010618-fhy-prompt.md`。
-2. **项目内 LLM 功能**：`ai.html` 的「AI 行程顾问」调用 `/api/ai/plan`，服务端在配置
-   `LLM_API_KEY` 环境变量时调用大模型；未配置时回退到本地规则引擎（基于真实数据库
-   数据生成行程），保证功能始终可运行。密钥只存在于服务端环境变量，不暴露给前端。
+2. **项目内 LLM 功能（已真实接入大模型）**：`ai.html` 的「AI 行程顾问」调用 `/api/ai/plan`，
+   服务端采用与本人四级项目一致的接入方式：**SiliconFlow（硅基流动）+ DeepSeek-V4-Flash**，
+   密钥配置在 `backend/.env` 的 `SILICONFLOW_API_KEY`（已被 .gitignore 忽略，不进仓库、
+   不暴露前端）。服务端从 SQLite 取该城市的真实线路作为上下文拼进 system prompt，
+   fetch 调用 `https://api.siliconflow.cn/v1/chat/completions`，并在控制台打印
+   「发送给大模型的数据」和「从大模型接收到的数据」；调用失败时回退到本地规则引擎，
+   保证功能始终可运行。
+   - 已实测：输入「成都 3天 2000元 美食」返回真实大模型生成的行程，HTTP 200，
+     `source: llm`，模型 `deepseek-ai/DeepSeek-V4-Flash`。
+   - 换模型/换 key：改 `backend/.env` 的 `SILICONFLOW_MODEL` / `SILICONFLOW_API_KEY` 即可。
 
 ## 七、作者
 
