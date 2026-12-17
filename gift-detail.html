@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- 携程旅行 三级项目 —— 礼品卡详情页（仿 ctrip.com：携手启航 电子卡）
+     姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>礼品卡详情 - 携程旅行 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <link rel="stylesheet" href="css/fhy-detail.css">
+</head>
+<body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
+<div class="fhy-main"><div class="fhy-container gc-wrap">
+
+  <div class="gc-layout">
+    <div class="gc-left">
+      <img class="gc-card" id="gc-card" src="images/gift-card-3.jpg" alt="携手启航电子卡">
+      <div class="gc-thumb"><img id="gc-thumb" src="images/gift-card-3.jpg" alt="缩略图"></div>
+    </div>
+    <div class="gc-right">
+      <div class="gc-title"><h1 id="gc-name">携手启航（电子卡）</h1><small>任我行 电子卡</small><a class="gc-scope">适用范围›</a></div>
+
+      <div class="gc-sec"><b>收货方式</b><span class="gc-method">电子卡-获取券密</span></div>
+
+      <div class="gc-sec"><b>选择面额及张数</b>
+        <div class="gc-custom"><input id="gc-custom-input" placeholder="￥ 自定义面额 (100-1000)"><button id="gc-custom-add">添加</button></div>
+        <div id="gc-denoms"></div>
+      </div>
+
+      <div class="gc-total" id="gc-total">共：¥0</div>
+      <button class="gc-buy" id="gc-buy">立即购买</button>
+    </div>
+  </div>
+
+  <div class="gc-tabs"><a class="is-active" data-tab="hot">热卖推荐</a><a data-tab="detail">商品详情</a></div>
+  <div class="gc-tabbody" id="gc-tabbody"></div>
+
+  <div class="gc-float"><a>精选主题</a><a>特惠福袋</a><a>邮件赠礼</a><a>常见问题</a><a>在线客服</a><a>企业采购</a><a>微信送礼</a></div>
+</div></div>
+
+<script src="data/local-data.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  var qs = new URLSearchParams(location.search);
+  var id = parseInt(qs.get('id') || '3');
+  var cards = {
+    1:{name:'金羊报喜（实体卡）', img:'gift-card-1.jpg', sub:'生肖贺岁 实体卡'},
+    2:{name:'2027新年（实体卡）', img:'gift-card-2.jpg', sub:'新年送礼 实体卡'},
+    3:{name:'携手启航（电子卡）', img:'gift-card-3.jpg', sub:'任我行 电子卡'},
+    4:{name:'生日蛋糕（电子卡）', img:'gift-card-4.jpg', sub:'生日祝福 电子卡'},
+  };
+  var card = cards[id] || cards[3];
+  document.getElementById('gc-name').textContent = card.name;
+  document.getElementById('gc-card').src = 'images/'+card.img;
+  document.getElementById('gc-thumb').src = 'images/'+card.img;
+
+  var denoms = [200,500,800,1000], qty = {};
+  denoms.forEach(function(d){ qty[d]=0; });
+  function renderDenoms(){
+    document.getElementById('gc-denoms').innerHTML = denoms.map(function(d){
+      return '<div class="gc-denom"><b>¥'+d+'</b><div class="gc-stepper"><button data-d="'+d+'" data-op="-">−</button><span id="qty-'+d+'">'+qty[d]+'</span><button data-d="'+d+'" data-op="+">＋</button></div></div>';
+    }).join('') + (window._extra ? '<div class="gc-denom"><b>¥'+window._extra+'</b><div class="gc-stepper"><button data-d="extra" data-op="-">−</button><span id="qty-extra">'+qty.extra+'</span><button data-d="extra" data-op="+">＋</button></div></div>' : '');
+    document.querySelectorAll('.gc-stepper button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var d = b.dataset.d==='extra' ? window._extra : +b.dataset.d;
+        if(!(d in qty)) qty[d]=0;
+        qty[d] = Math.max(0, qty[d] + (b.dataset.op==='+'?1:-1));
+        renderDenoms(); updateTotal();
+      });
+    });
+  }
+  function updateTotal(){
+    var sum=0;
+    Object.keys(qty).forEach(function(k){ sum += (+k)*qty[k]; });
+    document.getElementById('gc-total').textContent = '共：¥'+sum;
+    var btn=document.getElementById('gc-buy');
+    btn.style.background = sum>0 ? '#ff7700' : '#ccc';
+  }
+  renderDenoms();
+
+  document.getElementById('gc-custom-add').addEventListener('click',function(){
+    var v = parseInt(document.getElementById('gc-custom-input').value);
+    if(v>=100 && v<=1000){ window._extra=v; qty.extra=0; renderDenoms(); }
+    else alert('请输入 100-1000 的面额');
+  });
+  document.getElementById('gc-buy').addEventListener('click',function(){
+    var sum = parseInt(document.getElementById('gc-total').textContent.replace(/\D/g,''));
+    if(!sum){ alert('请先选择面额和张数'); return; }
+    location.href='booking.html?type=gift&from=礼品卡&to='+encodeURIComponent(card.name)+'&code='+encodeURIComponent(card.name)+'&price='+sum;
+  });
+
+  // tab 切换
+  function renderTab(t){
+    var body=document.getElementById('gc-tabbody');
+    if(t==='hot'){
+      body.innerHTML='<div class="gc-related">'+[1,2,4].map(function(i){
+        return '<div><img src="images/gift-card-'+i+'.jpg" alt=""><div style="font-size:12px;margin-top:6px">热销礼品卡 '+(i===1?'金羊报喜':i===2?'2027新年':'生日蛋糕')+'</div></div>';
+      }).join('')+'</div>';
+    }else{
+      body.innerHTML='<div class="gc-detail"><h2>福利多多，心意满满</h2><p style="color:#666;line-height:1.9;margin-top:14px">携程礼品卡可用于预订酒店、机票、旅游度假等全线产品。电子卡购买后立即获取券密，即买即用；实体卡精美包装，送礼更有面子。有效期三年，可在携程官网及App使用。</p></div>';
+    }
+  }
+  document.querySelectorAll('.gc-tabs a').forEach(function(a){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('.gc-tabs a').forEach(function(x){x.classList.remove('is-active');});
+      a.classList.add('is-active'); renderTab(a.dataset.tab);
+    });
+  });
+  renderTab('hot');
+  (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();
+</script>
+</body>
+</html>

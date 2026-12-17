@@ -79,13 +79,15 @@
         <div class="svc-map__filters"><a>△ 景点</a><a>9分以上 ▾</a><a>▣ 酒店</a><a>♨ 美食</a><a>◈ 购物</a><a>✈ 机场</a><a>🚄 火车站</a><a>♡ 收藏</a><a>▤ 订单</a></div>
         <a class="svc-map__route">⌖ 找线路</a></div>
       <div class="svc-map__canvas"><img src="images/svc-china-map.jpg" alt="中国地图">
-        <span class="svc-map__pin" style="left:30%;top:35%">📍 成都</span>
-        <span class="svc-map__pin" style="left:55%;top:40%">📍 西安</span>
-        <span class="svc-map__pin" style="left:78%;top:32%">📍 北京</span>
-        <span class="svc-map__pin" style="left:82%;top:58%">📍 上海</span>
-        <span class="svc-map__pin" style="left:68%;top:70%">📍 桂林</span>
-        <span class="svc-map__pin" style="left:88%;top:66%">📍 厦门</span>
+        <span class="svc-map__pin" style="left:44%;top:52%" data-name="龙门石窟" data-img="spot-longmen.jpg" data-rating="4.7" data-price="90" data-addr="洛阳 · 距市中心直线8.1公里">📍 龙门石窟</span>
+        <span class="svc-map__pin" style="left:40%;top:56%" data-name="成都熊猫基地" data-img="city-chengdu.jpg" data-rating="4.9" data-price="55" data-addr="成都 · 距市中心直线6.2公里">📍 成都</span>
+        <span class="svc-map__pin" style="left:56%;top:45%" data-name="西安兵马俑" data-img="dest-4.jpg" data-rating="4.8" data-price="120" data-addr="西安 · 距市中心直线38公里">📍 西安</span>
+        <span class="svc-map__pin" style="left:78%;top:34%" data-name="北京故宫" data-img="dest-25.jpg" data-rating="4.9" data-price="60" data-addr="北京 · 故宫博物院">📍 北京</span>
+        <span class="svc-map__pin" style="left:82%;top:58%" data-name="上海外滩" data-img="dest-21.jpg" data-rating="4.8" data-price="0" data-addr="上海 · 黄浦区中山东一路">📍 上海</span>
+        <span class="svc-map__pin" style="left:68%;top:70%" data-name="桂林漓江" data-img="city-guilin.jpg" data-rating="4.9" data-price="210" data-addr="桂林 · 漓江景区">📍 桂林</span>
+        <span class="svc-map__pin" style="left:88%;top:66%" data-name="厦门鼓浪屿" data-img="dest-24.jpg" data-rating="4.8" data-price="35" data-addr="厦门 · 思明区">📍 厦门</span>
         <div class="svc-map__zoom"><button>＋</button><button>－</button><button>◎</button></div>
+        <div class="svc-map__popup" id="svc-map-popup"></div>
       </div>
     </div>`;
   };
@@ -105,7 +107,7 @@
           ['02','gift-card-2.jpg','2027新年（实体卡）'],
           ['03','gift-card-3.jpg','携手信使（电子卡）'],
           ['04','gift-card-4.jpg','生日蛋糕（电子卡）'],
-        ].map(x => `<a class="svc-gift-card"><div class="svc-gift-card__img"><span>${x[0]}</span><img src="images/${x[1]}" alt="${x[2]}"></div><small>${x[2]}</small></a>`).join('')}
+        ].map((x,i) => `<a class="svc-gift-card" href="gift-detail.html?id=${i+1}"><div class="svc-gift-card__img"><span>${x[0]}</span><img src="images/${x[1]}" alt="${x[2]}"></div><small>${x[2]}</small></a>`).join('')}
       </div>
       <h3 class="svc-gift__secttl">福礼礼品卡 <a style="float:right;font-size:12px;color:#0086f6">查看更多 ›</a></h3>
       <div class="svc-gift__list">${[['买5000','送120','任性游'],['买5000','送80','任性游'],['买5000','送50','任性游'],['买5000','送30','安心游']].map(x => `<div class="svc-gift__item"><b>${x[0]} <em>${x[1]}</em></b><small>${x[2]}</small><span>🎁</span></div>`).join('')}</div>

@@ -80,7 +80,7 @@
             <span class="fhy-feature__desc">一站式打造完美旅程</span>
             <span class="fhy-feature__arrow">›</span>
           </a>
-          <a class="fhy-feature fhy-feature--map" href="list.html">
+          <a class="fhy-feature fhy-feature--map" href="service.html?type=map">
             <span class="fhy-feature__icon">⌖</span>
             <b class="fhy-feature__title">旅游地图</b>
             <span class="fhy-feature__desc">探索 · 好去处</span>
@@ -183,7 +183,7 @@
 <script>
   // 酒店推荐卡片（仿携程：酒店实景图 + 酒店名 + 评分点评 + 价格）
   function fhyHotelCard(it, i) {
-    return `<a class="fhy-hotelcard fhy-anim-up" href="list.html" style="animation-delay:${i * .04}s">
+    return `<a class="fhy-hotelcard fhy-anim-up" href="hotel-detail.html?id=${it.id}" style="animation-delay:${i * .04}s">
       <div class="fhy-hotelcard__pic"><img src="images/${it.image}" alt="${it.name}" loading="lazy"><span class="fhy-hotelcard__ad">广告</span></div>
       <div class="fhy-hotelcard__body">
         <p class="fhy-hotelcard__name">${it.name}</p>

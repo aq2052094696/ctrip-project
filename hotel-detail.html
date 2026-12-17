@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- 携程旅行 三级项目 —— 酒店详情页（仿 ctrip.com：上海徐家汇禧玥酒店）
+     姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒店详情 - 携程旅行 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <link rel="stylesheet" href="css/fhy-detail.css">
+</head>
+<body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
+<div class="fhy-main"><div class="fhy-container hd-wrap">
+
+  <!-- 搜索栏 -->
+  <div class="hd-searchbar">
+    <div class="hd-sb-item"><span>📍</span><div><small>目的地</small><b>上海</b></div></div>
+    <div class="hd-sb-item"><span>📅</span><div><small>入住</small><b id="hd-checkin">12月17日(周四)</b></div></div>
+    <div class="hd-sb-item"><span>📅</span><div><small>退房</small><b id="hd-checkout">12月18日(周五)</b></div></div>
+    <div class="hd-sb-item"><span>👥</span><div><small>房间及住客</small><b>1间, 2成人, 0儿童</b></div></div>
+    <div class="hd-sb-item hd-sb-item--kw"><input placeholder="位置/品牌/酒店 (选填)"></div>
+    <button class="hd-sb-btn">⌕ 搜索</button>
+  </div>
+
+  <!-- 面包屑 -->
+  <div class="hd-crumb">携程 › 酒店 › 上海酒店 › <span id="hd-name-crumb">上海徐家汇禧玥酒店</span></div>
+
+  <!-- 标题区 -->
+  <div class="hd-title">
+    <div><h1 id="hd-name">上海徐家汇禧玥酒店</h1><span class="hd-diamond">◆◆◆◆</span>
+      <p class="hd-addr">📍 <span id="hd-addr">上海徐汇区蒲汇塘路118号</span>　<a href="service.html?type=map">显示地图</a></p>
+    </div>
+    <a class="hd-fav">♡ 收藏</a>
+  </div>
+
+  <!-- 图片墙：1 大 + 6 小 + 查看全部 -->
+  <div class="hd-gallery">
+    <img class="hd-gallery__main" id="hd-gallery-main" src="images/hotel-real-6.jpg" alt="酒店外观">
+    <div class="hd-gallery__grid" id="hd-gallery-grid"></div>
+  </div>
+
+  <!-- 设施亮点 -->
+  <div class="hd-perks" id="hd-perks"></div>
+
+  <div class="hd-columns">
+    <div class="hd-left">
+      <!-- 评分点评 -->
+      <div class="hd-box">
+        <div class="hd-score"><b>4.8</b><span>超棒</span><a>显示所有 <span id="hd-review-count">7,176</span> 条点评 ›</a></div>
+        <p class="hd-desc" id="hd-desc">法式外观与中式装修风格有机融合到一起的一家高档酒店。地理位置优越，酒店设施完善齐全，整体环境干净舒适。前台服务热情周到，周边交通便捷，是商旅出行和休闲度假的理想选择。</p>
+      </div>
+      <!-- 附近 -->
+      <div class="hd-box"><h3>附近</h3>
+        <div class="hd-near"><span>🏟 休闲娱乐: 上海体育场（1.7公里）</span><span>🏟 休闲娱乐: 上海体育馆（890米）</span>
+          <span>🚇 地铁站: 徐家汇站（650米）</span><span>🛍 购物: 美罗城（1.1公里）</span></div>
+      </div>
+    </div>
+
+    <!-- 右侧房型价格卡 -->
+    <div class="hd-right">
+      <div class="hd-roomcard">
+        <div class="hd-roomcard__top"><b class="hd-price">¥<span id="hd-price">745</span></b><img src="images/hotel-real-12.jpg" alt="客房"></div>
+        <h4 id="hd-roomname">经典大床房</h4>
+        <p>👥 1张1.8米大床</p>
+        <p>🍽 无早餐</p>
+        <p class="hd-ok">✓ 入住当天18:00前可免费取消</p>
+        <p>⚡ 需等待确认(5分钟)</p>
+        <p>💳 在线付</p>
+        <button class="hd-roomcard__btn" id="hd-book">查看更多选项</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script src="data/local-data.js"></script>
+<script src="data/hotels.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  var qs = new URLSearchParams(location.search);
+  var id = parseInt(qs.get('id') || '1');
+  var hotel = (window.FHY_HOTELS || []).find(function(h){ return h.id === id; }) || (window.FHY_HOTELS || [])[0] || {};
+  var name = hotel.name || '上海徐家汇禧玥酒店';
+  document.getElementById('hd-name').textContent = name;
+  document.getElementById('hd-name-crumb').textContent = name;
+  document.getElementById('hd-addr').textContent = hotel.city + '市中心商务区 · ' + (hotel.city === '上海' ? '徐汇区蒲汇塘路118号' : '市中心商业地段');
+  document.getElementById('hd-price').textContent = hotel.price || 745;
+  document.getElementById('hd-review-count').textContent = (hotel.reviews || 7176).toLocaleString();
+
+  // 图片墙：主图 + 6 张不同酒店/客房图（同一酒店的"不同角度"）
+  var pics = [hotel.image, 'hotel-real-2.jpg','hotel-real-4.jpg','hotel-real-6.jpg','hotel-real-8.jpg','hotel-real-11.jpg','hotel-real-14.jpg'];
+  document.getElementById('hd-gallery-main').src = 'images/' + pics[0];
+  document.getElementById('hd-gallery-grid').innerHTML = pics.slice(1).map(function(p,i){
+    return '<div class="hd-gallery__cell"><img src="images/'+p+'" alt="照片'+(i+2)+'">'+(i===5?'<span>查看所有137张照片</span>':'')+'</div>';
+  }).join('');
+
+  // 设施亮点
+  var perks = [['🏨','新中式风'],['📷','拍照出片'],['🌃','动人夜景'],['🙌','服务超好'],['💬','+6项']];
+  document.getElementById('hd-perks').innerHTML = perks.map(function(p){ return '<div><i>'+p[0]+'</i><span>'+p[1]+'</span></div>'; }).join('');
+
+  // 查看更多选项 → 下单页
+  document.getElementById('hd-book').addEventListener('click',function(){
+    location.href='booking.html?type=hotel&from='+encodeURIComponent(name)+'&to=酒店&code='+encodeURIComponent(name)+'&price='+(hotel.price||745);
+  });
+  (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();
+</script>
+</body>
+</html>

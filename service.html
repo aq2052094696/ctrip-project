@@ -30,6 +30,29 @@
   var render = P[type] || P.flight;
   document.getElementById('fhy-svc-root').innerHTML = render();
 
+  // 旅游地图：点击景点标记弹出详情卡片
+  (function () {
+    if (type !== 'map') return;
+    var popup = document.getElementById('svc-map-popup');
+    document.querySelectorAll('.svc-map__pin').forEach(function (pin) {
+      pin.addEventListener('click', function () {
+        var img = pin.dataset.img, name = pin.dataset.name;
+        popup.innerHTML = '<span class="svc-map__popup-close">✕</span>' +
+          '<img src="images/' + img + '" alt="' + name + '">' +
+          '<div class="svc-map__popup-body"><h4>' + name + ' <span>♨ 9.0</span></h4>' +
+          '<span class="svc-map__score">' + pin.dataset.rating + '分</span>　' +
+          '<span style="font-size:11px;color:#666">6,302条点评　¥' + (pin.dataset.price === '0' ? '免费' : pin.dataset.price + '起') + '</span>' +
+          '<p>2027亚洲100必打卡景点</p><p>📍 ' + pin.dataset.addr + '</p>' +
+          '<button class="svc-map__go">到这去</button></div>';
+        popup.classList.add('is-open');
+        popup.querySelector('.svc-map__popup-close').addEventListener('click', function () { popup.classList.remove('is-open'); });
+        popup.querySelector('.svc-map__go').addEventListener('click', function () {
+          location.href = 'list.html?city=' + encodeURIComponent(name.replace(/基地|石窟|兵马俑|故宫|外滩|漓江|鼓浪屿/, ''));
+        });
+      });
+    });
+  })();
+
   // 用 Canvas 绘制伪二维码（纯装饰，不需要第三方库）
   document.querySelectorAll('canvas[data-qr]').forEach(function (c) {
     var ctx = c.getContext('2d'), n = 22, s = c.width / n;
