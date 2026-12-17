@@ -39,6 +39,7 @@
     <div style="padding:12px 14px">
       <div class="fhy-card" style="padding:14px;background:linear-gradient(135deg,#0086f6,#45b0ff);color:#fff">
         <b style="font-size:15px">✦ 小程 · AI 行程顾问</b>
+        <span id="fhy-ai-status" style="display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.25);margin-left:6px">检测中…</span>
         <p style="font-size:12px;margin-top:5px;opacity:.92">告诉我目的地和天数，帮你生成一份专属行程。输入示例：三亚 3天 3000元 亲子</p>
       </div>
     </div>
@@ -102,13 +103,30 @@
       fhyBubble('正在为你规划 ' + params.city + ' 的行程…', 'ai');
       try {
         const data = await fhyRequest('/api/ai/plan', { method: 'POST', body: params });
-        // 把最后一个"正在规划"替换成结果
-        chat.lastElementChild.textContent = data.text;
+        // 把最后一个"正在规划"替换成结果，并标明来源
+        var tag = data.source === 'llm' ? '✦ 小程 · DeepSeek 大模型' : '⚠ 本地演示模式（未接大模型，请启动后端）';
+        chat.lastElementChild.textContent = '【' + tag + '】\n' + data.text;
         chat.lastElementChild.style.whiteSpace = 'pre-wrap';
+        fhySetStatus(data.source === 'llm');
       } catch (err) {
         chat.lastElementChild.textContent = '抱歉，规划失败了：' + err.message;
       }
     });
+
+    // 探测后端是否启动，显示连接状态
+    function fhySetStatus(isLlm) {
+      var el = document.getElementById('fhy-ai-status');
+      if (!el) return;
+      if (isLlm) { el.textContent = '🟢 大模型已连接'; el.style.background = 'rgba(80,220,140,.35)'; }
+      else { el.textContent = '🟡 本地模式·请启动后端'; el.style.background = 'rgba(255,190,80,.4)'; }
+    }
+    (async function () {
+      var el = document.getElementById('fhy-ai-status');
+      try {
+        await fhyRequest('/api/home');
+        if (el) { el.textContent = '🟢 后端已连接（对话后确认大模型）'; el.style.background = 'rgba(80,220,140,.35)'; }
+      } catch (e) { fhySetStatus(false); }
+    })();
   </script>
 </body>
 </html>
