@@ -246,3 +246,17 @@
 .svc-map__popup-body .svc-map__score{display:inline-block;background:#0086f6;color:#fff;padding:2px 6px;border-radius:3px;font-size:11px}
 .svc-map__popup-body .svc-map__go{display:block;width:100%;height:34px;border:0;border-radius:4px;background:#0086f6;color:#fff;font-size:13px;margin-top:10px;cursor:pointer}
 .svc-map__popup-close{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:13px;line-height:22px;text-align:center;cursor:pointer}
+
+/* 攻略景点：分类展开的城市面板（替换主图区域，不覆盖） */
+.svc-guide__cat{cursor:pointer}
+.svc-guide__cat:hover{background:#f0f7ff;border-radius:4px}
+.svc-guide__cat.is-active{background:#eaf4ff;border-radius:4px}
+.svc-guide__cat.is-active b{color:#0086f6}
+.svc-guide__cities{display:none;background:#fff;border-radius:8px;padding:20px;min-height:400px}
+.svc-guide__cities.is-open{display:block}
+.svc-guide__cities-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:16px}
+.svc-guide__cities-hd h3{font-size:18px;color:#222}
+.svc-guide__cities-hd a{color:#0086f6;font-size:13px;cursor:pointer}
+.svc-guide__city-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.svc-guide__city-grid a{padding:10px 4px;background:#f7f9fc;border-radius:5px;text-align:center;font-size:13px;color:#444;cursor:pointer}
+.svc-guide__city-grid a:hover{background:#eaf4ff;color:#0086f6}

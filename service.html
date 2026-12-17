@@ -30,6 +30,32 @@
   var render = P[type] || P.flight;
   document.getElementById('fhy-svc-root').innerHTML = render();
 
+  // 攻略景点：点分类在右侧切换城市面板（不覆盖主图）
+  (function () {
+    if (type !== 'guide') return;
+    var cats = document.querySelectorAll('.svc-guide__cat');
+    var def = document.getElementById('svc-guide-default');
+    var cityBox = document.getElementById('svc-guide-cities');
+    cats.forEach(function (c) {
+      c.addEventListener('click', function () {
+        cats.forEach(function (x) { x.classList.remove('is-active'); });
+        c.classList.add('is-active');
+        var names = (c.dataset.cities || '').split(/\s+/).filter(Boolean);
+        def.style.display = 'none';
+        cityBox.classList.add('is-open');
+        cityBox.innerHTML = '<div class="svc-guide__cities-hd"><h3>' + c.querySelector('b').textContent.replace(' ›','') + '</h3><a>‹ 返回推荐</a></div>' +
+          '<div class="svc-guide__city-grid">' + names.map(function (n) {
+            return '<a href="list.html?city=' + encodeURIComponent(n) + '">' + n + '</a>';
+          }).join('') + '</div>';
+        cityBox.querySelector('.svc-guide__cities-hd a').addEventListener('click', function () {
+          cityBox.classList.remove('is-open');
+          def.style.display = '';
+          cats.forEach(function (x) { x.classList.remove('is-active'); });
+        });
+      });
+    });
+  })();
+
   // 旅游地图：点击景点标记弹出详情卡片
   (function () {
     if (type !== 'map') return;

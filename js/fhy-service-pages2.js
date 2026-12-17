@@ -55,18 +55,24 @@
       <div class="svc-guide__stats"><span>20,101,817 个点评</span><span>792,927 篇游记 ›</span><span>16,812,325 个回答 ›</span></div>
       <div class="svc-guide__layout">
         <div class="svc-guide__side">${[
-          ['国内（含港澳台）','北京 上海 成都 杭州'],['亚洲','迪拜 新加坡 东京 吉隆坡'],
-          ['欧洲','伦敦 巴黎 罗马 巴塞罗那'],['非洲','开普敦 开罗 马德拉 阿特拉斯山脉'],
-          ['北美洲','洛杉矶 纽约 拉斯维加斯 夏威夷'],['南美洲','圣保罗 里约热内卢 布宜诺斯艾利斯 复活节岛'],
+          ['国内（含港澳台）','北京 上海 成都 杭州 香港 澳门 台北 广州 三亚 桂林 丽江 西安'],
+          ['亚洲','迪拜 新加坡 东京 吉隆坡 曼谷 首尔 巴厘岛 普吉岛'],
+          ['欧洲','伦敦 巴黎 罗马 巴塞罗那 维也纳 布拉格 威尼斯'],
+          ['非洲','开普敦 开罗 马德拉 阿特拉斯山脉'],
+          ['北美洲','洛杉矶 纽约 拉斯维加斯 夏威夷 旧金山 多伦多'],
+          ['南美洲','圣保罗 里约热内卢 布宜诺斯艾利斯 复活节岛'],
           ['大洋洲','墨尔本 悉尼 奥克兰'],
-        ].map(x => `<div class="svc-guide__cat"><b>${x[0]} ›</b><small>${x[1]}</small></div>`).join('')}</div>
-        <div class="svc-guide__main">
-          <img class="svc-guide__hero" src="images/svc-guide-hero.jpg" alt="雪山草地">
-          <div class="svc-guide__cards">${[
-            ['头条游记','巴厘岛：总有一个假日，要...','svc-guide-bali.jpg','@炫耀'],
-            ['手绘旅行','手绘Pattaya｜来自远方，...','svc-guide-map.jpg','@Rinko旅行'],
-            ['城市生活','成都在做，幸福在右，人间...','svc-guide-chengdu.jpg','@林Live'],
-          ].map(x => `<a class="svc-guide-card"><img src="images/${x[2]}" alt=""><span class="svc-guide-card__tag">${x[0]}</span><div><b>${x[1]}</b></div><small>${x[3]}</small></a>`).join('')}</div>
+        ].map(x => `<div class="svc-guide__cat" data-cities="${x[1]}"><b>${x[0]} ›</b><small>${x[1]}</small></div>`).join('')}</div>
+        <div class="svc-guide__main" id="svc-guide-main">
+          <div id="svc-guide-default">
+            <img class="svc-guide__hero" src="images/svc-guide-hero.jpg" alt="雪山草地">
+            <div class="svc-guide__cards">${[
+              ['头条游记','巴厘岛：总有一个假日，要...','svc-guide-bali.jpg','@炫耀'],
+              ['手绘旅行','手绘Pattaya｜来自远方，...','svc-guide-map.jpg','@Rinko旅行'],
+              ['城市生活','成都在做，幸福在右，人间...','svc-guide-chengdu.jpg','@林Live'],
+            ].map(x => `<a class="svc-guide-card"><img src="images/${x[2]}" alt=""><span class="svc-guide-card__tag">${x[0]}</span><div><b>${x[1]}</b></div><small>${x[3]}</small></a>`).join('')}</div>
+          </div>
+          <div class="svc-guide__cities" id="svc-guide-cities"></div>
         </div>
       </div>
     </div>` + footer();

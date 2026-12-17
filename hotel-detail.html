@@ -57,8 +57,7 @@
       </div>
       <!-- 附近 -->
       <div class="hd-box"><h3>附近</h3>
-        <div class="hd-near"><span>🏟 休闲娱乐: 上海体育场（1.7公里）</span><span>🏟 休闲娱乐: 上海体育馆（890米）</span>
-          <span>🚇 地铁站: 徐家汇站（650米）</span><span>🛍 购物: 美罗城（1.1公里）</span></div>
+        <div class="hd-near" id="hd-near"></div>
       </div>
     </div>
 
@@ -87,9 +86,20 @@
   var id = parseInt(qs.get('id') || '1');
   var hotel = (window.FHY_HOTELS || []).find(function(h){ return h.id === id; }) || (window.FHY_HOTELS || [])[0] || {};
   var name = hotel.name || '上海徐家汇禧玥酒店';
+  var city = hotel.city || '上海';
   document.getElementById('hd-name').textContent = name;
   document.getElementById('hd-name-crumb').textContent = name;
-  document.getElementById('hd-addr').textContent = hotel.city + '市中心商务区 · ' + (hotel.city === '上海' ? '徐汇区蒲汇塘路118号' : '市中心商业地段');
+  document.getElementById('hd-addr').textContent = city + '市中心商务区 · ' + ({ 上海:'徐汇区蒲汇塘路118号', 北京:'东城区崇文门外大街', 广州:'天河区珠江新城', 三亚:'亚龙湾度假区', 桂林:'象山区滨江路' }[city] || '市中心商业地段');
+
+  // 附近地点按酒店城市联动（北京酒店不再显示上海体育馆）
+  var nearby = {
+    北京: [['🏛 景点','天坛公园（1.2公里）'],['🚇 地铁','崇文门站（650米）'],['🏟 休闲','北京体育馆（890米）'],['🛍 购物','新世界百货（1.1公里）']],
+    上海: [['🏟 休闲','上海体育场（1.7公里）'],['🏟 休闲','上海体育馆（890米）'],['🚇 地铁','徐家汇站（650米）'],['🛍 购物','美罗城（1.1公里）']],
+    广州: [['🗼 景点','广州塔（2.1公里）'],['🚇 地铁','珠江新城站（580米）'],['🏟 休闲','天河体育中心（1.3公里）'],['🛍 购物','花城汇（900米）']],
+    三亚: [['🏖 景点','亚龙湾海滩（800米）'],['🛍 购物','亚龙湾免税店（1.5公里）'],['🍽 美食','百花谷商业街（1.1公里）'],['🚗 交通','亚龙湾动车站（6公里）']],
+    桂林: [['🏞 景点','象鼻山景区（1.8公里）'],['🚉 交通','桂林站（2.2公里）'],['🍽 美食','正阳步行街（900米）'],['🛍 购物','中心广场（1.1公里）']],
+  };
+  document.getElementById('hd-near').innerHTML = (nearby[city] || nearby['上海']).map(function(x){ return '<span>'+x[0]+': '+x[1]+'</span>'; }).join('');
   document.getElementById('hd-price').textContent = hotel.price || 745;
   document.getElementById('hd-review-count').textContent = (hotel.reviews || 7176).toLocaleString();
 
