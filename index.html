@@ -321,7 +321,7 @@
   // 酒店预订搜索
   document.getElementById('fhy-booking-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    location.href = 'search.html?kw=' + encodeURIComponent(document.getElementById('fhy-city').value.trim());
+    location.href = 'hotel-list.html?city=' + encodeURIComponent(document.getElementById('fhy-city').value.trim());
   });
   // 城市 tab 筛选：按酒店数据的城市过滤（酒店推荐区）
   document.querySelectorAll('#fhy-city-tabs a[data-city]').forEach(a => {

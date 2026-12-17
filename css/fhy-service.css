@@ -260,3 +260,7 @@
 .svc-guide__city-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .svc-guide__city-grid a{padding:10px 4px;background:#f7f9fc;border-radius:5px;text-align:center;font-size:13px;color:#444;cursor:pointer}
 .svc-guide__city-grid a:hover{background:#eaf4ff;color:#0086f6}
+
+/* 旅游地图：彩色景点圆点 + 透明点击热区 */
+.svc-map__dot{position:absolute;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.8),0 1px 5px rgba(0,0,0,.3);z-index:3}
+.svc-map__dot-hit{position:absolute;width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;z-index:4}

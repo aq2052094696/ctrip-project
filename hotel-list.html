@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- 携程旅行 三级项目 —— 酒店搜索结果页（按城市列出酒店，可点进详情）
+     姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒店搜索结果 - 携程旅行 - 24001010618 樊宏宇</title>
+  <link rel="stylesheet" href="css/fhy.css">
+  <style>
+    .hl-bar{display:flex;gap:10px;background:#fff;border-radius:8px;padding:14px 18px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+    .hl-bar input{height:38px;border:1px solid #dfe3e8;border-radius:4px;padding:0 12px;flex:1}
+    .hl-bar button{height:38px;padding:0 24px;border:0;border-radius:4px;background:#0086f6;color:#fff;cursor:pointer}
+    .hl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .hl-head h2{font-size:20px}
+    .hl-head span{font-size:12px;color:#999}
+    .hl-list{display:grid;grid-template-columns:1fr;gap:12px}
+    .hl-item{display:grid;grid-template-columns:220px 1fr 130px;gap:16px;background:#fff;border-radius:8px;padding:14px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+    .hl-item img{width:220px;height:160px;object-fit:cover;border-radius:6px}
+    .hl-info h3{font-size:17px;color:#222;margin-bottom:8px}
+    .hl-info p{font-size:12px;color:#666;line-height:1.8}
+    .hl-score{display:inline-block;background:#0086f6;color:#fff;padding:2px 6px;border-radius:3px;font-size:12px;margin-right:8px}
+    .hl-score span{color:#0086f6;background:#eaf4ff}
+    .hl-tags{margin-top:8px}
+    .hl-tags span{display:inline-block;background:#f2f7ff;color:#0086f6;font-size:11px;padding:3px 8px;border-radius:3px;margin-right:6px}
+    .hl-right{text-align:right;display:flex;flex-direction:column;justify-content:flex-end}
+    .hl-right b{font-size:26px;color:#ff7700}
+    .hl-right small{font-size:11px;color:#999}
+    .hl-right a{display:block;margin-top:12px;padding:9px;background:#ff7700;color:#fff;border-radius:4px;font-size:13px}
+    @media(max-width:900px){.hl-item{grid-template-columns:1fr}.hl-item img{width:100%}}
+  </style>
+</head>
+<body>
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+  <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
+<div class="fhy-main"><div class="fhy-container">
+  <form class="hl-bar" id="hl-form"><input id="hl-city" placeholder="输入城市搜索酒店"><button type="submit">⌕ 搜索酒店</button></form>
+  <div class="hl-head"><h2 id="hl-title">酒店搜索结果</h2><span id="hl-count"></span></div>
+  <div class="hl-list" id="hl-list"></div>
+</div></div>
+
+<script src="data/hotels.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  var qs = new URLSearchParams(location.search);
+  var city = qs.get('city') || qs.get('kw') || '上海';
+  document.getElementById('hl-city').value = city;
+  var all = window.FHY_HOTELS || [];
+  var list = all.filter(function(h){ return h.city === city; });
+  if (!list.length) list = all; // 没匹配到就显示全部
+  document.getElementById('hl-title').textContent = city + '酒店推荐';
+  document.getElementById('hl-count').textContent = '共 ' + list.length + ' 家酒店';
+  document.getElementById('hl-list').innerHTML = list.map(function(h){
+    return '<a class="hl-item" href="hotel-detail.html?id='+h.id+'">'+
+      '<img src="images/'+h.image+'" alt="'+h.name+'">'+
+      '<div class="hl-info"><h3>'+h.name+'</h3>'+
+      '<p>📍 '+h.city+'市中心 · <a href="service.html?type=map">显示地图</a></p>'+
+      '<p><span class="hl-score">'+h.rating+' 超棒</span> '+h.reviews.toLocaleString()+' 条点评</p>'+
+      '<div class="hl-tags"><span>免费取消</span><span>在线付</span><span>近地铁</span></div></div>'+
+      '<div class="hl-right"><b>¥'+h.price+'</b><small>起/晚</small><a>查看详情</a></div></a>';
+  }).join('');
+  document.getElementById('hl-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    location.href='hotel-list.html?city='+encodeURIComponent(document.getElementById('hl-city').value.trim());
+  });
+  (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();
+</script>
+</body>
+</html>

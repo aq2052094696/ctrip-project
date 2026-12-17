@@ -82,9 +82,10 @@
     var people = parseInt(document.getElementById('bk-people').value);
     try {
       // 用线路id=1占位存档，金额=票价×人数，订单页可见
+      // fhyRequest 成功时直接返回 data（不是整个 json），所以判断 data.id
       var data = await fhyRequest('/api/orders/add',{method:'POST',body:{destId:1,amount:price*people,people:people}});
-      if(data.code===0){ fhyToast('下单成功！'); setTimeout(function(){location.href='orders.html';},800); }
-      else fhyToast(data.message||'下单失败，请先登录');
+      if(data && data.id){ fhyToast('下单成功！'); setTimeout(function(){location.href='orders.html';},800); }
+      else fhyToast('下单失败，请重试');
     }catch(e){ fhyToast('下单失败：'+e.message); }
   });
 </script>

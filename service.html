@@ -56,11 +56,47 @@
     });
   })();
 
-  // 旅游地图：点击景点标记弹出详情卡片
+  // 旅游地图：渲染全国景点标记 + 点击弹详情
   (function () {
     if (type !== 'map') return;
+    // [名称, x%, y%, 图片, 评分, 价格, 地址, 是否显示文字标签, 圆点颜色]
+    var spots = [
+      ['北京故宫',78,32,'dest-25.jpg',4.9,60,'北京 · 东城区景山前街',1,'#e74c3c'],
+      ['天津之眼',80,36,'dest-27.jpg',4.6,80,'天津 · 红桥区',0,'#3498db'],
+      ['龙门石窟',62,45,'spot-longmen.jpg',4.7,90,'洛阳 · 洛龙区',1,'#e74c3c'],
+      ['西安兵马俑',56,43,'dest-4.jpg',4.8,120,'西安 · 临潼区',1,'#9b59b6'],
+      ['成都熊猫基地',43,56,'city-chengdu.jpg',4.9,55,'成都 · 成华区',1,'#e74c3c'],
+      ['九寨沟',38,49,'dest-15.jpg',4.9,169,'阿坝 · 九寨沟县',0,'#f39c12'],
+      ['大理古城',32,62,'dest-10.jpg',4.7,0,'大理 · 大理市',0,'#1abc9c'],
+      ['丽江古城',30,65,'city-chengdu.jpg',4.8,0,'丽江 · 古城区',0,'#3498db'],
+      ['上海外滩',85,56,'dest-21.jpg',4.8,0,'上海 · 黄浦区',1,'#e74c3c'],
+      ['杭州西湖',82,60,'dest-28.jpg',4.8,0,'杭州 · 西湖区',0,'#9b59b6'],
+      ['苏州园林',83,57,'dest-24.jpg',4.7,70,'苏州 · 姑苏区',0,'#1abc9c'],
+      ['南京中山陵',80,60,'dest-25.jpg',4.7,0,'南京 · 玄武区',0,'#f39c12'],
+      ['黄山',78,64,'dest-8.jpg',4.9,190,'黄山 · 黄山区',0,'#e74c3c'],
+      ['厦门鼓浪屿',83,72,'dest-24.jpg',4.8,35,'厦门 · 思明区',1,'#e74c3c'],
+      ['桂林漓江',67,68,'city-guilin.jpg',4.9,210,'桂林 · 漓江景区',1,'#e74c3c'],
+      ['三亚亚龙湾',68,88,'dest-1.jpg',4.9,0,'三亚 · 亚龙湾',0,'#3498db'],
+      ['广州长隆',75,76,'dest-30.jpg',4.8,180,'广州 · 番禺区',0,'#1abc9c'],
+      ['深圳世界之窗',77,78,'dest-29.jpg',4.6,180,'深圳 · 南山区',0,'#9b59b6'],
+      ['武汉黄鹤楼',70,58,'dest-20.jpg',4.7,70,'武汉 · 武昌区',0,'#f39c12'],
+      ['重庆洪崖洞',55,62,'dest-7.jpg',4.8,0,'重庆 · 渝中区',0,'#e74c3c'],
+      ['长沙橘子洲',66,64,'dest-11.jpg',4.6,0,'长沙 · 岳麓区',0,'#3498db'],
+      ['昆明滇池',35,76,'dest-14.jpg',4.6,0,'昆明 · 西山区',0,'#1abc9c'],
+      ['乌鲁木齐',17,24,'dest-6.jpg',4.5,0,'乌鲁木齐 · 天山区',0,'#3498db'],
+      ['哈尔滨冰雪大世界',88,20,'dest-16.jpg',4.8,180,'哈尔滨 · 松北区',0,'#9b59b6'],
+      ['青岛栈桥',84,46,'dest-9.jpg',4.6,0,'青岛 · 市南区',0,'#f39c12'],
+    ];
+    var pinsBox = document.getElementById('svc-map-pins');
+    pinsBox.innerHTML = spots.map(function(s){
+      var dot = '<span class="svc-map__dot" style="left:'+s[1]+'%;top:'+s[2]+'%;background:'+s[8]+'"></span>';
+      var label = s[7] ? '<span class="svc-map__pin" style="left:'+(s[1]+1)+'%;top:'+(s[2]-1)+'%" data-name="'+s[0]+'" data-img="'+s[3]+'" data-rating="'+s[4]+'" data-price="'+s[5]+'" data-addr="'+s[6]+'">📍 '+s[0]+'</span>' : '';
+      var dotData = '<span class="svc-map__dot-hit" style="left:'+s[1]+'%;top:'+s[2]+'%" data-name="'+s[0]+'" data-img="'+s[3]+'" data-rating="'+s[4]+'" data-price="'+s[5]+'" data-addr="'+s[6]+'"></span>';
+      return dot + label + dotData;
+    }).join('');
+
     var popup = document.getElementById('svc-map-popup');
-    document.querySelectorAll('.svc-map__pin').forEach(function (pin) {
+    document.querySelectorAll('.svc-map__pin,.svc-map__dot-hit').forEach(function (pin) {
       pin.addEventListener('click', function () {
         var img = pin.dataset.img, name = pin.dataset.name;
         popup.innerHTML = '<span class="svc-map__popup-close">✕</span>' +
