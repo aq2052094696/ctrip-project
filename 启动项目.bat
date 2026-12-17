@@ -10,6 +10,14 @@ echo.
 set NODE_EXE=C:\Users\Lenovo\.workbuddy\binaries\node\versions\22.22.2\node.exe
 if not exist "%NODE_EXE%" set NODE_EXE=node
 
+echo 正在检查 3000 端口是否被占用...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":3000" ^| findstr "LISTENING"') do (
+    echo 发现旧服务占用端口，正在关闭进程 %%a
+    taskkill /F /PID %%a >nul 2>&1
+)
+echo 端口检查完成。
+echo.
+
 cd /d "%~dp0backend"
 
 echo 正在启动后端服务，地址 http://localhost:3000
