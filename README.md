@@ -54,19 +54,19 @@
 
 ## 五（补充）、发布链接
 
-> ⚠️ 待本人推送到 GitHub / Gitee 公开仓库后，把地址填到下面两处（提交清单第 9 项要求）：
+- **Git 仓库地址（Public 公开，可 clone）**：`https://github.com/aq2052094696/ctrip-project`
+- **仓库分支**：master（30 次规范提交，feat/fix/docs 前缀，可查完整开发过程）
+- **本地运行访问地址**：`http://localhost:3000`（真实后端 + 真实 SQLite，双击「启动项目.bat」即可）
+- **在线访问地址**：未部署到网络平台，采用 Git 发布方式（二选一中的 Git 方案）
 
-- **Git 仓库地址**：`【待填写，例如 https://gitee.com/fhy/ctrip-project】`
-- **在线访问地址**：`【待填写，若部署到网络平台】`
-
-推送命令：
+克隆命令：
 ```bash
-cd ctrip-project
-git remote add origin https://gitee.com/你的用户名/ctrip-project.git
-git push -u origin main
+git clone https://github.com/aq2052094696/ctrip-project.git
+cd ctrip-project/backend
+node server.js
+# 浏览器访问 http://localhost:3000
 ```
-仓库须设为 **Public（公开）**，提交历史 ≥ 3 次（当前已有 10+ 次规范提交）。
-填好后同步写入项目报告的「发布地址」栏。
+仓库已设为 **Public（公开）**，提交历史 30 次（≥ 3 次要求）。发布地址已同步写入项目报告「发布地址」栏。
 
 ## 六、AI 使用说明
 
