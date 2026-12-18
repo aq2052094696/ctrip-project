@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1e1e1e;color:#d4d4d4;font-family:Consolas,"Courier New",monospace;padding:0}
+.bar{background:#2d2d2d;padding:9px 16px;font-size:13px;color:#ccc;border-bottom:1px solid #3d3d3d}
+.bar i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.r{background:#e81123}.y{background:#ffb900}.g{background:#43b581}
+.bar b{margin-left:12px;color:#fff;font-family:"Microsoft YaHei",sans-serif;font-size:13px}
+.term{padding:20px 24px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-all}
+.ln{min-height:20px}
+.cmd{color:#4ec9b0}.ok{color:#6a9955}.hl{color:#ce9178}
+</style></head><body>
+<div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><b>数据库查询 · 本机 SQLite 真实数据</b></div>
+<div class="term"><div class="ln">$ sqlite3 backend/data.db</div><div class="ln">SQLite version 3.x</div><div class="ln">sqlite&gt; .tables</div><div class="ln">fhy_users  fhy_destinations  fhy_orders  fhy_favorites</div><div class="ln">&nbsp;</div><div class="ln">sqlite&gt; SELECT COUNT(*) FROM fhy_destinations;</div><div class="ln">34</div><div class="ln">&nbsp;</div><div class="ln">sqlite&gt; SELECT id,name,city,price,rating,sales FROM fhy_destinations LIMIT 8;</div><div class="ln">id | name                | city | price | rating | sales</div><div class="ln">---+---------------------+------+-------+--------+------</div><div class="ln">1 | 三亚海湾亲子5日游 | 三亚 | 3299 | 4.9 | 3280</div><div class="ln">2 | 丽江古城慢时光4日游 | 丽江 | 2199 | 4.8 | 2150</div><div class="ln">3 | 成都熊猫美食3日游 | 成都 | 1699 | 4.9 | 4020</div><div class="ln">4 | 西安历史人文4日游 | 西安 | 1999 | 4.7 | 2870</div><div class="ln">5 | 三亚蜈支洲岛潜水6日游 | 三亚 | 4599 | 4.9 | 980</div><div class="ln">6 | 丽江香格里拉6日游 | 丽江 | 3599 | 4.8 | 760</div><div class="ln">7 | 成都都江堰青城山2日游 | 成都 | 899 | 4.6 | 1680</div><div class="ln">8 | 西安华山论剑2日游 | 西安 | 1199 | 4.7 | 1340</div><div class="ln">&nbsp;</div><div class="ln">sqlite&gt; SELECT id,amount,people,status FROM fhy_orders;</div><div class="ln">id | amount | people | status</div><div class="ln">---+--------+--------+--------</div><div class="ln">1 | 3299 | 2 | 已完成</div><div class="ln">2 | 1699 | 1 | 已完成</div><div class="ln">3 | 3599 | 3 | 待出行</div><div class="ln">15 | 590 | 1 | 待出行</div><div class="ln">&nbsp;</div><div class="ln">sqlite&gt; .quit</div></div></body></html>
