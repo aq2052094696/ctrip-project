@@ -89,7 +89,7 @@
     document.querySelectorAll('.fl-row__btn').forEach(function(b){
       b.addEventListener('click',function(){
         var f = list[+b.dataset.i];
-        location.href = 'booking.html?type=flight&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code='+f.code+'&price='+f.price;
+        location.href = 'booking.html?type=flight&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code='+f.code+'&price='+f.price+'&dep='+f.dep+'&arr='+f.arr+'&date='+encodeURIComponent(date);
       });
     });
   }

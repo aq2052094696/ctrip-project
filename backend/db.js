@@ -45,7 +45,8 @@ CREATE TABLE IF NOT EXISTS fhy_orders (
   amount INTEGER NOT NULL,
   people INTEGER DEFAULT 1,
   status TEXT DEFAULT '已下单',
-  create_time TEXT NOT NULL
+  create_time TEXT NOT NULL,
+  extra TEXT DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS fhy_favorites (
@@ -56,6 +57,12 @@ CREATE TABLE IF NOT EXISTS fhy_favorites (
   UNIQUE(user_id, dest_id)
 );
 `);
+
+// 兼容已有数据库：没有 extra 列就补上（存机票/火车票/酒店/礼品卡的行程 JSON）
+try {
+  var orderCols = db.prepare('PRAGMA table_info(fhy_orders)').all().map(function (c) { return c.name; });
+  if (orderCols.indexOf('extra') < 0) db.exec('ALTER TABLE fhy_orders ADD COLUMN extra TEXT DEFAULT ""');
+} catch (e) {}
 
 // ---------- 密码加密：scrypt + 随机盐 ----------
 function hashPassword(password, salt) {

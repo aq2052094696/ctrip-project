@@ -108,7 +108,7 @@
         try { extra = JSON.parse(localStorage.getItem('fhy_local_orders') || '[]'); } catch (e) {}
         extra.unshift({ id: id, dest_id: b.destId || 1, amount: b.amount || 0,
           people: b.people || 1, status: '待出行', create_time: new Date().toLocaleString('zh-CN'),
-          _local: true });
+          extra: b.extra || '', _local: true });
         localStorage.setItem('fhy_local_orders', JSON.stringify(extra));
         return { code: 0, data: { id: id } };
       }

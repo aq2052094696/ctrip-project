@@ -1,152 +1,200 @@
 <!DOCTYPE html>
-<!-- 携程旅行 · 三级项目 · 独立订单页（公开可见，无需登录）
+<!-- 携程旅行 · 三级项目 · 我的订单页（仿 ctrip.com 订单列表）
      姓名：樊宏宇   学号：24001010618   时间：2026-12 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>携程旅行 · 订单 - 24001010618 樊宏宇</title>
+  <title>携程旅行 · 我的订单 - 24001010618 樊宏宇</title>
   <link rel="stylesheet" href="css/fhy.css">
   <style>
-    .fhy-order-tabs{display:flex;background:#fff;border-bottom:1px solid #eee;padding:0 6px}
-    .fhy-order-tabs a{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#666;position:relative}
-    .fhy-order-tabs a.is-active{color:#0086f6;font-weight:600}
-    .fhy-order-tabs a.is-active::after{content:"";position:absolute;left:30%;right:30%;bottom:0;height:2px;background:#0086f6}
-    .fhy-order-card{background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.05)}
-    .fhy-order-card__head{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #f2f2f2;font-size:12px;color:#888}
-    .fhy-order-card__status{color:#ff7700;font-weight:600}
-    .fhy-order-card__status.is-done{color:#999}
-    .fhy-order-card__body{display:flex;padding:12px;gap:10px}
-    .fhy-order-card__pic{width:80px;height:80px;border-radius:8px;object-fit:cover;flex:none}
-    .fhy-order-card__info{flex:1;min-width:0}
-    .fhy-order-card__name{font-size:14px;font-weight:600;color:#222;line-height:1.4}
-    .fhy-order-card__sub{margin-top:4px;font-size:11px;color:#999}
-    .fhy-order-card__foot{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #f2f2f2}
-    .fhy-order-card__foot span{flex:1;font-size:12px;color:#999}
-    .fhy-order-card__foot b{font-size:16px;color:#ff7700}
+    body{background:#f5f7fa}
+    .my-wrap{max-width:1120px;margin:0 auto;padding:16px 0;display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+    /* 左侧个人中心菜单 */
+    .my-menu{background:#fff;border-radius:6px;padding:10px 0;font-size:13px}
+    .my-menu a{display:block;padding:9px 18px;color:#555;position:relative}
+    .my-menu a:hover{background:#f5f9ff;color:#0086f6}
+    .my-menu a.is-active{color:#0086f6;background:#eaf4ff;font-weight:600}
+    .my-menu a.is-active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#0086f6}
+    .my-menu .my-menu__grp{padding:9px 18px;color:#888}
+    /* 右侧主内容 */
+    .my-main{background:#fff;border-radius:6px;min-height:600px;padding:0 0 20px}
+    .my-notice{display:flex;align-items:center;gap:8px;background:#eaf4ff;color:#0066cc;font-size:12px;padding:10px 16px;border-radius:4px;margin:14px 16px}
+    .my-notice a{margin-left:auto;color:#0086f6;white-space:nowrap}
+    .my-tabs{display:flex;gap:0;border-bottom:1px solid #e8e8e8;margin:0 16px}
+    .my-tabs a{padding:12px 22px;color:#555;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
+    .my-tabs a.is-active{color:#0086f6;border-bottom-color:#0086f6;font-weight:600}
+    .my-filter{display:flex;gap:10px;align-items:center;padding:14px 16px;background:#fafbfc;font-size:12px;color:#666}
+    .my-filter select,.my-filter input{height:28px;border:1px solid #ddd;border-radius:4px;padding:0 8px;font-size:12px;color:#666;background:#fff}
+    .my-count{font-size:12px;color:#999;margin:10px 16px}
+    /* 订单条目（列表式） */
+    .my-order{margin:0 16px 12px;border:1px solid #e8e8e8;border-radius:4px}
+    .my-order__hd{display:flex;align-items:center;gap:10px;background:#fafbfc;padding:9px 14px;font-size:12px;color:#888;border-bottom:1px solid #f0f0f0}
+    .my-order__hd a{color:#999}
+    .my-order__hd a:hover{color:#0086f6}
+    .my-order__hd .my-ok{margin-left:auto;color:#00a86b;font-weight:600}
+    .my-order__hd .my-ok.is-blue{color:#0086f6}
+    .my-order__bd{padding:14px;display:flex;gap:12px}
+    .my-order__pic{width:70px;height:70px;object-fit:cover;border-radius:4px;flex:none;background:#f0f4f8}
+    .my-order__info{flex:1;min-width:0;font-size:12px;color:#666;line-height:1.9}
+    .my-order__title{font-size:15px;color:#222;font-weight:600;margin-bottom:4px}
+    .my-order__title .my-tag{display:inline-block;font-size:10px;color:#ff7700;border:1px solid #ffc999;border-radius:3px;padding:0 4px;margin-left:6px;font-weight:400}
+    .my-order__price{text-align:right;min-width:90px}
+    .my-order__price b{display:block;font-size:20px;color:#ff7700;margin-top:6px}
+    .my-order__ft{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #f2f2f2}
+    .my-order__ft a{padding:5px 14px;border:1px solid #cfe0f5;border-radius:4px;color:#0086f6;font-size:12px;cursor:pointer;background:#fff}
+    .my-order__ft a:hover{background:#eaf4ff}
+    .my-empty{text-align:center;color:#999;padding:60px 0}
   </style>
 </head>
 <body>
-<!-- 顶部通栏导航 -->
-<header class="fhy-topbar">
-  <div class="fhy-topbar__inner">
-    <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
-    <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
-    <nav class="fhy-topnav">
-      <a class="fhy-topnav__login" href="login.html">登录</a>
-      <a class="fhy-topnav__reg" href="register.html">注册</a>
-      <a href="orders.html">我的订单 ▾</a><a href="#">联系客服</a>
-      <a href="profile.html">☺</a><a href="profile.html">♡</a>
-    </nav>
-  </div>
-</header>
-<aside class="fhy-sidenav">
-  <a href="index.html" title="首页"><img src="images/hotel.png" alt="首页"></a>
-  <a href="list.html" class="is-active" title="旅游"><img src="images/trip.png" alt="旅游"></a>
-  <a href="list.html" title="机票"><img src="images/flight.png" alt="机票"></a>
-  <a href="orders.html" title="订单"><img src="images/ticket.png" alt="订单"></a>
-  <a href="ai.html" title="AI"><img src="images/insure.png" alt="AI"></a>
-  <a href="admin.html" title="后台"><img src="images/car.png" alt="后台"></a>
-</aside>
-<div class="fhy-main"><div class="fhy-container">
+<!-- 顶部通栏 -->
+<header class="fhy-topbar"><div class="fhy-topbar__inner">
+  <a class="fhy-logo" href="index.html"><img src="images/logo.png" alt="携程旅行"><b>携程旅行<em>Ctrip</em></b></a>
+  <form class="fhy-topsearch" id="fhy-topsearch"><input id="fhy-topkw" placeholder="搜索任何旅游相关"><button type="submit">⌕</button></form>
+  <nav class="fhy-topnav">
+    <a href="index.html">首页</a><a href="profile.html">☺ 阿超</a>
+    <a href="orders.html" style="color:#0086f6">我的订单 ▾</a><a href="#">联系客服</a>
+    <a href="#">通知</a><a href="profile.html">♡</a>
+  </nav>
+</div></header>
+<aside class="fhy-sidenav"></aside>
 
-  <div class="fhy-page-head"><h1>我的订单</h1><a href="index.html">‹ 返回首页</a></div>
+<div class="fhy-container my-wrap">
+  <!-- 左侧个人中心菜单 -->
+  <aside class="my-menu">
+    <a href="profile.html">我的携程首页</a>
+    <a href="orders.html" class="is-active">订单</a>
+    <a href="#">我的消息</a>
+    <a href="#">钱包 <span style="float:right;color:#ccc">▾</span></a>
+    <a href="service.html?type=gift">礼品卡</a>
+    <a href="#">优惠券 <span style="float:right;color:#ccc">▾</span></a>
+    <a href="#">积分</a>
+    <a href="#">我的收藏</a>
+    <a href="#">常用信息 <span style="float:right;color:#ccc">▾</span></a>
+    <a href="profile.html">个人中心 <span style="float:right;color:#ccc">▾</span></a>
+  </aside>
 
+  <div class="my-main">
+    <div class="my-notice">ℹ 您可以查询最近一年的订单，如需查找更久之前的订单，请登录携程App或致电95010。您也可以使用以下功能下载历史所有订单
+      <a href="#">⇩ 下载历史所有订单</a></div>
 
-    <!-- 订单状态筛选 tab（点击切换，JS 效果之一） -->
-    <div class="fhy-order-tabs" id="fhy-order-tabs">
-      <a class="is-active" data-status="全部">全部</a>
-      <a data-status="待出行">待出行</a>
-      <a data-status="已完成">已完成</a>
+    <div class="my-tabs" id="my-tabs">
+      <a class="is-active" data-status="全部">全部订单</a>
+      <a data-status="未出行">未出行</a>
+      <a data-status="待支付">待支付</a>
+      <a data-status="待点评">待点评</a>
     </div>
 
-    <section class="fhy-sec" style="padding-top:12px">
-      <div id="fhy-order-list"></div>
-    </section>
+    <div class="my-filter">
+      <span>订单类型</span><select id="my-type"><option>全部订单</option><option>机票</option><option>火车票</option><option>酒店</option><option>旅游</option></select>
+      <span style="margin-left:12px">更多筛选条件</span><select><option>请选择</option></select>
+      <input placeholder="订单号/产品名称">
+    </div>
 
-  
-  <footer class="fhy-footer">
-    <a href="index.html">首页</a><a href="list.html">旅游</a><a href="ai.html">AI顾问</a>
-    <a href="orders.html">订单</a><a href="admin.html">后台管理</a>
-    <p style="margin-top:8px">姓名：樊宏宇　学号：24001010618　《高级网页设计I》三级项目</p>
-  </footer>
-</div></div>
+    <div class="my-count" id="my-count"></div>
+    <div id="my-list"></div>
+  </div>
+</div>
 
-  <script src="data/local-data.js"></script>
-  <script src="js/fhy-sidenav.js"></script>
-  <script src="js/fhy-common.js"></script>
-  <script>
+<script src="data/local-data.js"></script>
+<script src="js/fhy-sidenav.js"></script>
+<script src="js/fhy-common.js"></script>
+<script>
+  (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();
 
-  // 顶部搜索框
-  (function(){
-    var f = document.getElementById('fhy-topsearch');
-    if (f) f.addEventListener('submit', function(e){
-      e.preventDefault();
-      var kw = document.getElementById('fhy-topkw').value.trim();
-      location.href = kw ? 'search.html?kw=' + encodeURIComponent(kw) : 'search.html';
-    });
-  })();
+  var filter = '全部', typeFilter = '全部订单';
 
-    let fhyFilter = '全部';
-
-    function fhyRender(orders) {
-      const box = document.getElementById('fhy-order-list');
-      const list = fhyFilter === '全部' ? orders : orders.filter(o => o.status === fhyFilter);
-      if (!list.length) {
-        box.innerHTML = '<p class="fhy-empty">这个状态下还没有订单</p>';
-        return;
+  function parseExtra(o) {
+    try { return o.extra ? JSON.parse(o.extra) : null; } catch (e) { return null; }
+  }
+  function orderTitle(o) {
+    var ex = parseExtra(o);
+    if (ex) return ex.title;
+    return o.dest_name || '旅游产品';
+  }
+  function orderImage(o) {
+    var ex = parseExtra(o);
+    if (ex && ex.image) return ex.image;
+    return o.dest_image || 'sanya.png';
+  }
+  function orderBody(o) {
+    var ex = parseExtra(o);
+    if (ex) {
+      var line = '出发日期：' + ex.date;
+      if (ex.type === 'flight' || ex.type === 'train') {
+        line += '　' + ex.dep + ' - ' + ex.arr + '　' + ex.code;
+      } else if (ex.type === 'hotel') {
+        line += '　入住 1 晚';
       }
-      box.innerHTML = list.map(o => `
-        <div class="fhy-order-card fhy-anim-up">
-          <div class="fhy-order-card__head">
-            <span>订单号：CT${String(o.id).padStart(6, '0')}</span>
-            <span class="fhy-order-card__status ${o.status === '已完成' ? 'is-done' : ''}">${o.status}</span>
-          </div>
-          <div class="fhy-order-card__body">
-            <img class="fhy-order-card__pic" src="${fhyImg(o.dest_image)}" alt="${o.dest_name}">
-            <div class="fhy-order-card__info">
-              <p class="fhy-order-card__name">${o.dest_name}</p>
-              <p class="fhy-order-card__sub">${o.city} · ${o.people || 1} 人出行</p>
-              <p class="fhy-order-card__sub">下单时间：${(o.create_time || '').slice(0, 16)}</p>
-            </div>
-          </div>
-          <div class="fhy-order-card__foot">
-            <span>实付款</span><b>¥${o.amount}</b>
-            <a class="fhy-btn fhy-btn--sm fhy-btn--ghost" href="detail.html?id=${o.dest_id}">查看详情</a>
-          </div>
-        </div>`).join('');
+      return '<div class="my-order__title">' + ex.title + (ex.type==='flight'||ex.type==='train' ? '<span class="my-tag">'+ex.label+'</span>' : '') + '</div>' +
+        '<div>' + line + '</div>' +
+        '<div>出行人：' + (ex.passenger || '樊宏宇') + '</div>';
     }
+    return '<div class="my-order__title">' + (o.dest_name || '旅游产品') + '</div>' +
+      '<div>' + (o.city || '') + ' · ' + (o.days || '行程') + '</div>' +
+      '<div>出行人：樊宏宇</div>';
+  }
 
-    async function fhyLoadOrders() {
-      const box = document.getElementById('fhy-order-list');
-      box.innerHTML = '<p class="fhy-loading">加载中…</p>';
-      try {
-        // 订单页公开可见：直接读数据，不强制登录
-        let data;
-        try {
-          data = await fhyRequest('/api/public/orders');
-        } catch (e) {
-          data = { list: (window.FHY_LOCAL_DATA || {}).orders || [] };
-        }
-        fhyRender(data.list || []);
-      } catch (e) {
-        // 极端兜底：从本地数据取
-        fhyRender((window.FHY_LOCAL_DATA || {}).orders || []);
-      }
-    }
-
-    document.querySelectorAll('#fhy-order-tabs a').forEach(a => {
-      a.addEventListener('click', () => {
-        document.querySelectorAll('#fhy-order-tabs a').forEach(x => x.classList.remove('is-active'));
-        a.classList.add('is-active');
-        fhyFilter = a.dataset.status;
-        fhyLoadOrders();
+  function render(list) {
+    var box = document.getElementById('my-list');
+    var cnt = document.getElementById('my-count');
+    // 状态筛选（未出行 tab 对应"待出行"状态）
+    if (filter === '未出行') list = list.filter(function(o){ return o.status === '待出行' || o.status === '已出票'; });
+    else if (filter === '待支付') list = list.filter(function(o){ return o.status === '待支付'; });
+    else if (filter === '待点评') list = list.filter(function(o){ return o.status === '已完成'; });
+    // 类型筛选
+    if (typeFilter !== '全部订单') {
+      list = list.filter(function(o){
+        var ex = parseExtra(o);
+        if (ex) return ex.label === typeFilter || ex.type === ({机票:'flight',火车票:'train',酒店:'hotel'}[typeFilter]);
+        return typeFilter === '旅游';
       });
-    });
+    }
+    cnt.textContent = '共 ' + list.length + ' 笔订单';
+    if (!list.length) { box.innerHTML = '<div class="my-empty">这里还没有订单</div>'; return; }
+    box.innerHTML = list.map(function(o){
+      var status = o.status || '待出行';
+      var okClass = (status==='已完成'||status==='已出票'||status==='预订成功') ? 'my-ok' : 'my-ok is-blue';
+      var btns = (function(){
+        var ex = parseExtra(o);
+        if (ex && (ex.type==='flight'||ex.type==='train'))
+          return '<a>报销凭证</a><a>选座</a><a>改签</a><a>退票</a>';
+        return '<a>查看详情</a><a>评价</a>';
+      })();
+      return '<div class="my-order">'+
+        '<div class="my-order__hd"><input type="checkbox" style="width:13px;height:13px">'+
+          '<span>订单号：'+String(o.id).padStart(10,'0')+'</span>'+
+          '<span>预订日期：'+(o.create_time||'').slice(0,10)+'</span>'+
+          '<a href="javascript:;" onclick="delOrder('+o.id+')">删除订单</a>'+
+          '<span class="'+okClass+'">'+status+'</span></div>'+
+        '<div class="my-order__bd">'+
+          '<img class="my-order__pic" src="images/'+orderImage(o)+'" alt="">'+
+          '<div class="my-order__info">'+orderBody(o)+'</div>'+
+          '<div class="my-order__price"><b>¥'+o.amount+'</b></div></div>'+
+        '<div class="my-order__ft">'+btns+'</div></div>';
+    }).join('');
+  }
 
-    (function fhyInit() {
-      fhyLoadOrders();
-    })();
-  </script>
+  async function load() {
+    try {
+      var data = await fhyRequest('/api/public/orders');
+      render(data.list || []);
+    } catch (e) {
+      render((window.FHY_LOCAL_DATA || {}).orders || []);
+    }
+  }
+
+  document.querySelectorAll('#my-tabs a').forEach(function(a){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#my-tabs a').forEach(function(x){x.classList.remove('is-active');});
+      a.classList.add('is-active'); filter = a.dataset.status; load();
+    });
+  });
+  document.getElementById('my-type').addEventListener('change',function(){ typeFilter=this.value; load(); });
+  window.delOrder = function(id){ if(confirm('确定删除该订单？')){ alert('演示项目：删除功能仅展示'); } };
+
+  load();
+</script>
 </body>
 </html>

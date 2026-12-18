@@ -154,7 +154,7 @@ async function handleApi(req, res, url) {
   // ---------- 前台：公开订单列表（订单页无需登录即可查看） ----------
   if (p === '/api/public/orders' && method === 'GET') {
     const list = db.prepare(`SELECT o.*, d.name AS dest_name, d.image AS dest_image, d.city
-      FROM fhy_orders o JOIN fhy_destinations d ON d.id=o.dest_id ORDER BY o.id DESC`).all();
+      FROM fhy_orders o LEFT JOIN fhy_destinations d ON d.id=o.dest_id ORDER BY o.id DESC`).all();
     return send(res, 0, { list, total: list.length });
   }
 
@@ -230,9 +230,11 @@ async function handleApi(req, res, url) {
   // ---------- 订单：下单 / 我的订单（鉴权） ----------
   if (p === '/api/orders/add' && method === 'POST') {
     const auth = needAuth(req, res); if (!auth) return;
-    const { destId, amount, people } = await parseBody(req);
-    const info = db.prepare('INSERT INTO fhy_orders (user_id,dest_id,amount,people,status,create_time) VALUES (?,?,?,?,?,?)')
-      .run(auth.id, destId, amount, people || 1, '待出行', now());
+    var { destId, amount, people, extra } = await parseBody(req);
+    // extra 允许传对象或字符串，统一转字符串再入库
+    if (extra && typeof extra === 'object') extra = JSON.stringify(extra);
+    const info = db.prepare('INSERT INTO fhy_orders (user_id,dest_id,amount,people,status,create_time,extra) VALUES (?,?,?,?,?,?,?)')
+      .run(auth.id, destId, amount, people || 1, '待出行', now(), extra || '');
     return send(res, 0, { id: Number(info.lastInsertRowid) });
   }
   if (p === '/api/orders/list' && method === 'GET') {

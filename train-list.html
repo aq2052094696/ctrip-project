@@ -98,7 +98,7 @@
     document.querySelectorAll('.tr-row__btn').forEach(function(b){
       b.addEventListener('click',function(){
         var t=list[+b.dataset.i];
-        location.href='booking.html?type=train&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code='+t.no+'&price='+t.price;
+        location.href='booking.html?type=train&from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to)+'&code='+t.no+'&price='+t.price+'&dep='+t.dep+'&arr='+t.arr+'&date=2026-12-14';
       });
     });
   }

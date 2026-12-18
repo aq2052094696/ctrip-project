@@ -854,6 +854,32 @@ window.FHY_LOCAL_DATA = {
       "dest_name": "丽江香格里拉6日游",
       "dest_image": "dest-6.jpg",
       "city": "丽江"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "dest_id": 1,
+      "amount": 590,
+      "people": 1,
+      "status": "待出行",
+      "create_time": "2026-12-18 13:20:00",
+      "dest_name": "",
+      "dest_image": "",
+      "city": "",
+      "extra": "{\"type\":\"flight\",\"title\":\"大连 — 北京\",\"image\":\"flight.png\",\"from\":\"大连\",\"to\":\"北京\",\"code\":\"CZ6121\",\"dep\":\"13:30\",\"arr\":\"14:55\",\"date\":\"2026-12-21\",\"passenger\":\"樊宏宇\",\"label\":\"机票\"}"
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "dest_id": 1,
+      "amount": 294,
+      "people": 1,
+      "status": "待出行",
+      "create_time": "2026-12-17 10:05:00",
+      "dest_name": "",
+      "dest_image": "",
+      "city": "",
+      "extra": "{\"type\":\"train\",\"title\":\"上海 — 北京\",\"image\":\"train.png\",\"from\":\"上海\",\"to\":\"北京\",\"code\":\"D12\",\"dep\":\"21:05\",\"arr\":\"09:24\",\"date\":\"2026-12-19\",\"passenger\":\"樊宏宇\",\"label\":\"火车票\"}"
     }
   ]
 };

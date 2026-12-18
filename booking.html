@@ -81,10 +81,25 @@
     var name = document.getElementById('bk-name').value.trim();
     if(!name){ fhyToast('请填写姓名'); return; }
     var people = parseInt(document.getElementById('bk-people').value);
+    var dep = qs.get('dep') || '13:30', arr = qs.get('arr') || '14:55';
+    var date = qs.get('date') || '2026-12-21';
+    var fromCity = from.replace(/\(.*\)/,''), toCity = to.replace(/\(.*\)/,'');
+    // 构造订单行程详情，订单页按此渲染
+    var titles = { flight: fromCity+' — '+toCity, train: fromCity+' — '+toCity,
+      hotel: name, gift: name };
+    var images = { flight: 'flight.png', train: 'train.png', hotel: 'hotel-real-6.jpg', gift: 'gift-card-3.jpg' };
+    var extra = JSON.stringify({
+      type: type,
+      title: titles[type] || (fromCity+' — '+toCity),
+      image: images[type] || 'flight.png',
+      from: fromCity, to: toCity, code: code,
+      dep: dep, arr: arr, date: date,
+      passenger: name,
+      label: (typeMeta[type] || typeMeta.flight)[1]
+    });
     try {
-      // 用线路id=1占位存档，金额=票价×人数，订单页可见
       // fhyRequest 成功时直接返回 data（不是整个 json），所以判断 data.id
-      var data = await fhyRequest('/api/orders/add',{method:'POST',body:{destId:1,amount:price*people,people:people}});
+      var data = await fhyRequest('/api/orders/add',{method:'POST',body:{destId:1,amount:price*people,people:people,extra:extra}});
       if(data && data.id){ fhyToast('下单成功！'); setTimeout(function(){location.href='orders.html';},800); }
       else fhyToast('下单失败，请重试');
     }catch(e){ fhyToast('下单失败：'+e.message); }
