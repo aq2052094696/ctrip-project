@@ -54,10 +54,12 @@
 
 ## 五（补充）、发布链接
 
-- **Git 仓库地址（Public 公开，可 clone）**：`https://github.com/aq2052094696/ctrip-project`
-- **仓库分支**：master（30 次规范提交，feat/fix/docs 前缀，可查完整开发过程）
-- **本地运行访问地址**：`http://localhost:3000`（真实后端 + 真实 SQLite，双击「启动项目.bat」即可）
-- **在线访问地址**：未部署到网络平台，采用 Git 发布方式（二选一中的 Git 方案）
+- **在线访问地址（Netlify，公开免密码）**：`https://celadon-bublanina-8f02d1.netlify.app`
+  （纯静态部署，含完整本地降级；AI 顾问在此环境走本地规则引擎，真大模型请本地运行）
+- **Gitee 仓库地址（Public 公开，可 clone）**：`https://gitee.com/fan-hong-yu/ctrip-project-gh.git`
+- **GitHub 仓库地址（Public 公开，可 clone）**：`https://github.com/aq2052094696/ctrip-project.git`
+- **仓库分支**：master（31 次规范提交，feat/fix/docs 前缀，可查完整开发过程）
+- **本地运行访问地址**：`http://localhost:3000`（真实后端 + 真实 SQLite + 真大模型，双击「启动项目.bat」即可）
 
 克隆命令：
 ```bash
