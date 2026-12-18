@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 携程旅行 三级项目 —— 酒店搜索结果页（按城市列出酒店，可点进详情）
+<!-- 携程旅行 三级项目 —— 酒店搜索结果页（仿 ctrip.com：筛选栏 + 酒店列表）
      姓名：樊宏宇  学号：24001010618  时间：2026-12 -->
 <html lang="zh-CN">
 <head>
@@ -8,26 +8,50 @@
   <title>酒店搜索结果 - 携程旅行 - 24001010618 樊宏宇</title>
   <link rel="stylesheet" href="css/fhy.css">
   <style>
-    .hl-bar{display:flex;gap:10px;background:#fff;border-radius:8px;padding:14px 18px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
-    .hl-bar input{height:38px;border:1px solid #dfe3e8;border-radius:4px;padding:0 12px;flex:1}
-    .hl-bar button{height:38px;padding:0 24px;border:0;border-radius:4px;background:#0086f6;color:#fff;cursor:pointer}
-    .hl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-    .hl-head h2{font-size:20px}
-    .hl-head span{font-size:12px;color:#999}
-    .hl-list{display:grid;grid-template-columns:1fr;gap:12px}
-    .hl-item{display:grid;grid-template-columns:220px 1fr 130px;gap:16px;background:#fff;border-radius:8px;padding:14px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
-    .hl-item img{width:220px;height:160px;object-fit:cover;border-radius:6px}
-    .hl-info h3{font-size:17px;color:#222;margin-bottom:8px}
-    .hl-info p{font-size:12px;color:#666;line-height:1.8}
-    .hl-score{display:inline-block;background:#0086f6;color:#fff;padding:2px 6px;border-radius:3px;font-size:12px;margin-right:8px}
-    .hl-score span{color:#0086f6;background:#eaf4ff}
-    .hl-tags{margin-top:8px}
-    .hl-tags span{display:inline-block;background:#f2f7ff;color:#0086f6;font-size:11px;padding:3px 8px;border-radius:3px;margin-right:6px}
+    .hl-wrap{padding-top:10px}
+    /* 顶部搜索栏 */
+    .hl-search{display:flex;align-items:center;background:#fff;border:2px solid #0086f6;border-radius:8px;padding:6px;margin-bottom:14px}
+    .hl-search__item{display:flex;align-items:center;gap:8px;padding:6px 14px;border-right:1px solid #eee;flex:1}
+    .hl-search__item small{display:block;font-size:10px;color:#999}
+    .hl-search__item b{display:block;font-size:13px;color:#333}
+    .hl-search__item input{width:100%;border:0;outline:0;font-size:14px;font-weight:600}
+    .hl-search__btn{height:46px;padding:0 22px;border:0;border-radius:6px;background:#0086f6;color:#fff;font-size:15px;cursor:pointer}
+    .hl-layout{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+    /* 左侧筛选 */
+    .hl-filter{background:#fff;border-radius:8px;padding:16px;font-size:12px;color:#555}
+    .hl-mapbtn{display:block;width:100%;height:34px;border:1px solid #0086f6;color:#0086f6;background:#fff;border-radius:5px;margin-bottom:16px;cursor:pointer}
+    .hl-filter h4{margin:14px 0 8px;font-size:13px;color:#333}
+    .hl-price-slider{height:4px;background:#0086f6;border-radius:2px;margin:20px 8px;position:relative}
+    .hl-price-slider i{position:absolute;width:12px;height:12px;background:#fff;border:2px solid #0086f6;border-radius:50%;top:-4px}
+    .hl-price-tags{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+    .hl-price-tags a{padding:5px 2px;background:#f5f7fa;border-radius:4px;text-align:center;color:#666;cursor:pointer}
+    .hl-price-tags a:hover{background:#eaf4ff;color:#0086f6}
+    .hl-filter label{display:block;padding:5px 0;cursor:pointer;color:#555}
+    .hl-filter label input{margin-right:6px}
+    /* 右侧列表 */
+    .hl-list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .hl-list-head b{font-size:18px}
+    .hl-sort{padding:7px 12px;border:1px solid #ddd;border-radius:5px;background:#fff;font-size:12px;color:#666}
+    .hl-item{display:grid;grid-template-columns:230px 1fr 130px;gap:14px;background:#fff;border-radius:8px;padding:14px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.04)}
+    .hl-gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:170px;border-radius:6px;overflow:hidden}
+    .hl-gallery img{width:100%;height:100%;object-fit:cover}
+    .hl-gallery img:first-child{grid-row:span 2}
+    .hl-info h3{font-size:17px;color:#222;margin-bottom:4px}
+    .hl-stars{color:#ff9a3c;font-size:12px}
+    .hl-scoreline{margin:6px 0;font-size:12px}
+    .hl-scoreline b{display:inline-block;background:#0086f6;color:#fff;padding:2px 5px;border-radius:3px;font-size:11px;margin-right:6px}
+    .hl-scoreline span{color:#0086f6}
+    .hl-loc{font-size:11px;color:#666;margin:6px 0}
+    .hl-loc a{color:#0086f6}
+    .hl-room{font-size:12px;color:#555;margin:8px 0}
+    .hl-tags{margin-top:6px}
+    .hl-tags span{display:inline-block;background:#f2f7ff;color:#0086f6;font-size:10px;padding:3px 7px;border-radius:3px;margin-right:5px}
     .hl-right{text-align:right;display:flex;flex-direction:column;justify-content:flex-end}
-    .hl-right b{font-size:26px;color:#ff7700}
+    .hl-right .hl-orig{font-size:10px;color:#bbb;text-decoration:line-through}
+    .hl-right b{font-size:24px;color:#ff7700}
     .hl-right small{font-size:11px;color:#999}
-    .hl-right a{display:block;margin-top:12px;padding:9px;background:#ff7700;color:#fff;border-radius:4px;font-size:13px}
-    @media(max-width:900px){.hl-item{grid-template-columns:1fr}.hl-item img{width:100%}}
+    .hl-right a{display:block;margin-top:10px;padding:9px;background:#0086f6;color:#fff;border-radius:4px;font-size:13px}
+    @media(max-width:900px){.hl-layout{grid-template-columns:1fr}.hl-item{grid-template-columns:1fr}.hl-gallery{height:200px}}
   </style>
 </head>
 <body>
@@ -37,10 +61,41 @@
   <nav class="fhy-topnav"><a class="fhy-topnav__login" href="login.html">登录</a><a class="fhy-topnav__reg" href="register.html">注册</a><a href="orders.html">我的订单 ▾</a><a href="profile.html">☺</a></nav>
 </div></header>
 <aside class="fhy-sidenav"></aside>
-<div class="fhy-main"><div class="fhy-container">
-  <form class="hl-bar" id="hl-form"><input id="hl-city" placeholder="输入城市搜索酒店"><button type="submit">⌕ 搜索酒店</button></form>
-  <div class="hl-head"><h2 id="hl-title">酒店搜索结果</h2><span id="hl-count"></span></div>
-  <div class="hl-list" id="hl-list"></div>
+<div class="fhy-main"><div class="fhy-container hl-wrap">
+  <div class="hl-search">
+    <div class="hl-search__item"><input id="hl-city" value="上海"></div>
+    <div class="hl-search__item"><div><small>入住</small><b>12月18日(周五)</b></div></div>
+    <div class="hl-search__item"><div><small>退房</small><b>12月19日(周六)</b></div></div>
+    <div class="hl-search__item"><div><small>房间及住客</small><b>1间, 1成人, 0儿童</b></div></div>
+    <div class="hl-search__item"><input placeholder="位置/品牌/酒店 (选填)"></div>
+    <button class="hl-search__btn" id="hl-search-btn">⌕ 搜索</button>
+  </div>
+
+  <div class="hl-layout">
+    <aside class="hl-filter">
+      <button class="hl-mapbtn" id="hl-mapbtn">🗺 在地图上展示</button>
+      <h4>价格 (¥ 0 - 1,900+)</h4>
+      <div class="hl-price-slider"><i style="left:0"></i><i style="right:0"></i></div>
+      <div class="hl-price-tags"><a>¥0-¥200</a><a>¥200-¥350</a><a>¥350-¥400</a><a>¥400-¥500</a><a>¥500-¥850</a><a>¥850-¥1,400</a><a>¥1,400-¥1,900</a><a>>¥1,900</a></div>
+      <h4>热门筛选</h4>
+      <label><input type="checkbox"> 上榜酒店</label>
+      <label><input type="checkbox"> 全季</label>
+      <label><input type="checkbox"> 亚朵</label>
+      <h4>星钻/品牌</h4>
+      <label><input type="checkbox"> 2钻/经济型</label>
+      <label><input type="checkbox"> 3钻/舒适</label>
+      <label><input type="checkbox"> 4钻/高档</label>
+      <label><input type="checkbox"> 5钻/豪华</label>
+      <h4>入住时段</h4>
+      <label><input type="checkbox"> 今日到店</label>
+      <label><input type="checkbox"> 免费取消</label>
+    </aside>
+
+    <div>
+      <div class="hl-list-head"><b id="hl-title">上海酒店推荐</b><span id="hl-count"></span><select class="hl-sort"><item>欢迎度排序</item><item>价格从低到高</item><item>评分优先</item></select></div>
+      <div id="hl-list"></div>
+    </div>
+  </div>
 </div></div>
 
 <script src="data/hotels.js"></script>
@@ -52,20 +107,27 @@
   document.getElementById('hl-city').value = city;
   var all = window.FHY_HOTELS || [];
   var list = all.filter(function(h){ return h.city === city; });
-  if (!list.length) list = all; // 没匹配到就显示全部
-  document.getElementById('hl-title').textContent = city + '酒店推荐';
-  document.getElementById('hl-count').textContent = '共 ' + list.length + ' 家酒店';
-  document.getElementById('hl-list').innerHTML = list.map(function(h){
-    return '<a class="hl-item" href="hotel-detail.html?id='+h.id+'">'+
-      '<img src="images/'+h.image+'" alt="'+h.name+'">'+
-      '<div class="hl-info"><h3>'+h.name+'</h3>'+
-      '<p>📍 '+h.city+'市中心 · <a href="service.html?type=map">显示地图</a></p>'+
-      '<p><span class="hl-score">'+h.rating+' 超棒</span> '+h.reviews.toLocaleString()+' 条点评</p>'+
+  if (!list.length) list = all.filter(function(h){ return h.city === '上海'; });
+  document.getElementById('hl-title').textContent = '找到 ' + (list.length * 925 + 3) + ' 家酒店';
+  document.getElementById('hl-count').textContent = '共 ' + list.length + ' 家展示';
+
+  // 图片池：用全部酒店图给每家酒店做多图拼贴（城市内主图仍唯一）
+  var pool = all.map(function(h){ return h.image; });
+  document.getElementById('hl-list').innerHTML = list.map(function(h,i){
+    var gallery = [h.image, pool[(i+3)%pool.length], pool[(i+7)%pool.length]].map(function(p){ return '<img src="images/'+p+'" alt="">'; }).join('');
+    var orig = Math.round(h.price * 1.18);
+    return '<div class="hl-item">'+
+      '<div class="hl-gallery">'+gallery+'</div>'+
+      '<div class="hl-info"><h3>'+h.name+' <span class="hl-stars">★★★★★</span></h3>'+
+      '<div class="hl-scoreline"><b>'+h.rating+'</b><span>'+['超棒','很好','不错'][i%3]+'</span> '+h.reviews.toLocaleString()+'条点评 · '+['近地铁','近商圈','景观好'][i%3]+'</div>'+
+      '<div class="hl-loc">📍 '+city+'市中心 · <a href="service.html?type=map">查看地图</a></div>'+
+      '<div class="hl-room">'+(i%2?'豪华大床房 · 1张1.8米大床 · 含早':'标准双床房 · 2张1.2米床 · 无早')+'</div>'+
       '<div class="hl-tags"><span>免费取消</span><span>在线付</span><span>近地铁</span></div></div>'+
-      '<div class="hl-right"><b>¥'+h.price+'</b><small>起/晚</small><a>查看详情</a></div></a>';
+      '<div class="hl-right"><span class="hl-orig">¥'+orig+'</span><b>¥'+h.price+'</b><small>起/晚</small><a href="hotel-detail.html?id='+h.id+'">查看详情</a></div></div>';
   }).join('');
-  document.getElementById('hl-form').addEventListener('submit',function(e){
-    e.preventDefault();
+
+  document.getElementById('hl-mapbtn').addEventListener('click',function(){ location.href='service.html?type=map'; });
+  document.getElementById('hl-search-btn').addEventListener('click',function(){
     location.href='hotel-list.html?city='+encodeURIComponent(document.getElementById('hl-city').value.trim());
   });
   (function(){var f=document.getElementById('fhy-topsearch');if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='search.html?kw='+encodeURIComponent(document.getElementById('fhy-topkw').value.trim());});})();

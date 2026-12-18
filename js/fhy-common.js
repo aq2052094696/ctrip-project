@@ -72,8 +72,13 @@
       case p === '/api/user/profile':
         return { code: 0, data: { user: { id: 1, username: '618', nickname: '宏宇' }, orderCount: D.orders.length, favCount: 2 } };
       case p === '/api/public/orders':
-      case p === '/api/orders/list':
-        return { code: 0, data: { list: D.orders, total: D.orders.length } };
+      case p === '/api/orders/list': {
+        // 合并降级期间新下的订单（存 localStorage），让订单页能看到
+        var extra = [];
+        try { extra = JSON.parse(localStorage.getItem('fhy_local_orders') || '[]'); } catch (e) {}
+        var merged = extra.concat(D.orders || []);
+        return { code: 0, data: { list: merged, total: merged.length } };
+      }
       case p === '/api/favorites/list': {
         // 收藏以 localStorage 为准，真正反映用户的收藏操作
         var favIds = [];
@@ -96,8 +101,17 @@
         localStorage.setItem('fhy_favs', JSON.stringify(cur));
         return { code: 0, data: { destId: fid } };
       }
-      case p === '/api/orders/add':
-        return { code: 0, data: { id: Date.now() } };
+      case p === '/api/orders/add': {
+        // 后端没启动时也能下单：存到 localStorage，订单页可见
+        var id = Date.now();
+        var extra = [];
+        try { extra = JSON.parse(localStorage.getItem('fhy_local_orders') || '[]'); } catch (e) {}
+        extra.unshift({ id: id, dest_id: b.destId || 1, amount: b.amount || 0,
+          people: b.people || 1, status: '待出行', create_time: new Date().toLocaleString('zh-CN'),
+          _local: true });
+        localStorage.setItem('fhy_local_orders', JSON.stringify(extra));
+        return { code: 0, data: { id: id } };
+      }
       case p === '/api/ai/plan': {
         var c = b.city || '三亚';
         var arr = D.dests.filter(function (x) { return x.city === c; }).slice(0, parseInt(b.days) || 3);

@@ -8,9 +8,16 @@ window.FHY_HOTELS = [
   { id: 3, city: '北京', name: '北京酒仙桥桔子水晶酒店', rating: 4.9, reviews: 6923, price: 422, image: 'hotel-real-3.jpg' },
   { id: 4, city: '北京', name: '北京国贸商务酒店', rating: 4.8, reviews: 3256, price: 528, image: 'hotel-real-9.jpg' },
   // 上海
-  { id: 5, city: '上海', name: '上海外滩华尔道夫酒店', rating: 4.9, reviews: 5210, price: 1680, image: 'hotel-real-6.jpg' },
+  { id: 5, city: '上海', name: '上海外滩华尔道夫酒店', rating: 4.6, reviews: 9319, price: 1866, image: 'hotel-real-6.jpg' },
   { id: 6, city: '上海', name: '上海南京路桔子水晶酒店', rating: 4.8, reviews: 7432, price: 688, image: 'hotel-real-12.jpg' },
   { id: 7, city: '上海', name: '汉庭酒店(上海虹桥火车站店)', rating: 4.7, reviews: 2891, price: 358, image: 'hotel-real-10.jpg' },
+  { id: 17, city: '上海', name: '上海外滩东湖宾馆', rating: 4.6, reviews: 4322, price: 673, image: 'hotel-real-1.jpg' },
+  { id: 18, city: '上海', name: '上海外滩滨江珍宝酒店', rating: 4.7, reviews: 15147, price: 755, image: 'hotel-real-2.jpg' },
+  { id: 19, city: '上海', name: '上海静安瑞吉酒店', rating: 4.9, reviews: 6820, price: 1580, image: 'hotel-real-3.jpg' },
+  { id: 20, city: '上海', name: '上海陆家嘴世纪酒店', rating: 4.8, reviews: 5230, price: 988, image: 'hotel-real-4.jpg' },
+  { id: 21, city: '上海', name: '上海徐家汇禧玥酒店', rating: 4.8, reviews: 7176, price: 745, image: 'hotel-real-7.jpg' },
+  { id: 22, city: '上海', name: '上海新天地朗廷酒店', rating: 4.9, reviews: 3980, price: 1288, image: 'hotel-real-8.jpg' },
+  { id: 23, city: '上海', name: '上海虹桥康得思酒店', rating: 4.7, reviews: 2650, price: 598, image: 'hotel-real-9.jpg' },
   // 广州
   { id: 8, city: '广州', name: '广州珠江新城星巴克酒店', rating: 4.8, reviews: 4120, price: 726, image: 'hotel-real-8.jpg' },
   { id: 9, city: '广州', name: '广州塔附近商务酒店', rating: 4.7, reviews: 2350, price: 468, image: 'hotel-real-13.jpg' },
